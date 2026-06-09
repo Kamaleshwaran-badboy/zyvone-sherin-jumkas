@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Seller Portal – Sherin Jumkas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* ── SELLER HERO ── */
+.seller-hero{background:linear-gradient(135deg,var(--dark) 0%,#3d2a20 60%,#2d1f1a 100%);min-height:56vh;display:flex;align-items:center;padding:7rem 1.5rem 4rem;position:relative;overflow:hidden}
+.seller-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23c9956b' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.hero-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.hero-inner .script{font-size:1.5rem;display:block;margin-bottom:.5rem;color:var(--rg2)}
+.hero-inner h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:white;margin-bottom:1rem}
+.hero-inner h1 em{color:var(--rg2);font-style:italic}
+.hero-inner p{color:rgba(255,255,255,.62);font-size:.98rem;line-height:1.7;max-width:520px;margin:0 auto 2rem}
+.hero-stats-row{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
+.hero-stat .num{font-family:var(--font-display);font-size:2.2rem;font-weight:600;color:var(--rg2)}
+.hero-stat .lbl{font-size:.72rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.1em;margin-top:.1rem}
+
+/* ── HOW IT WORKS ── */
+.how-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:900px;margin:2.5rem auto 0}
+.how-step{text-align:center;padding:1.5rem 1rem}
+.step-num{width:3.5rem;height:3.5rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-size:1.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem}
+.step-title{font-family:var(--font-display);font-size:1.1rem;margin-bottom:.4rem}
+.step-desc{font-size:.83rem;color:var(--soft);line-height:1.6}
+
+/* ── DASHBOARD LAYOUT ── */
+#seller-dashboard{max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
+
+/* ── SELLER TABS ── */
+.s-tabs{display:flex;gap:.4rem;background:white;border-radius:16px;padding:.35rem;box-shadow:var(--shadow2);margin-bottom:2rem;flex-wrap:wrap;overflow-x:auto}
+.s-tab{flex:1;min-width:90px;padding:.65rem .8rem;border-radius:12px;font-size:.82rem;font-weight:500;color:var(--soft);cursor:pointer;transition:var(--transition);text-align:center;border:none;background:none;font-family:var(--font-body);white-space:nowrap}
+.s-tab.active{background:linear-gradient(135deg,var(--rg),var(--gold));color:white;box-shadow:0 4px 16px rgba(201,149,107,.35)}
+.s-tab i{margin-right:.3rem}
+.s-panel{display:none}
+.s-panel.active{display:block}
+
+/* ── STAT CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:white;border-radius:16px;padding:1.4rem;box-shadow:var(--shadow2);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:.08}
+.stat-card.c-gold::before{background:var(--gold)}
+.stat-card.c-pink::before{background:var(--pink)}
+.stat-card.c-lav::before{background:var(--lav)}
+.stat-card.c-rg::before{background:var(--rg)}
+.stat-card .s-ico{font-size:1.4rem;margin-bottom:.5rem}
+.stat-card .s-val{font-family:var(--font-display);font-size:2rem;font-weight:600;color:var(--dark)}
+.stat-card .s-lbl{font-size:.72rem;color:var(--soft);text-transform:uppercase;letter-spacing:.08em;margin-top:.1rem}
+.stat-card .s-trend{font-size:.72rem;margin-top:.4rem;font-weight:500}
+.s-trend.up{color:#2e7d32}.s-trend.dn{color:#c62828}
+
+/* ── SECTION HEADER ── */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.7rem}
+.sec-hd h3{font-family:var(--font-display);font-size:1.35rem;font-weight:400}
+.sec-hd h3 em{color:var(--rg);font-style:italic}
+
+/* ── CHART ── */
+.chart-wrap{background:white;border-radius:16px;padding:1.4rem;box-shadow:var(--shadow2);margin-bottom:2rem}
+.bar-chart{display:flex;align-items:flex-end;gap:.6rem;height:130px;margin-top:.8rem}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.bar{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--rg),var(--gold));cursor:pointer;position:relative;transition:opacity .2s}
+.bar:hover{opacity:.8}
+.bar-lbl{font-size:.65rem;color:var(--soft)}
+.bar-val{font-size:.7rem;color:var(--mid);font-weight:600}
+
+/* ── PRODUCT CARDS ── */
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem;margin-bottom:2rem}
+.prod-card{background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow2);transition:var(--transition)}
+.prod-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.prod-thumb{height:150px;background:linear-gradient(135deg,var(--cream),var(--pink3));display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.status-badge{position:absolute;top:.6rem;left:.6rem;padding:.15rem .55rem;border-radius:20px;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.sb-active{background:#e8f5e9;color:#2e7d32}
+.sb-pending{background:#fff3e0;color:#e65100}
+.sb-paused{background:var(--pink3);color:var(--mid)}
+.prod-info{padding:.9rem}
+.prod-name{font-weight:600;font-size:.88rem;margin-bottom:.25rem}
+.prod-meta{font-size:.73rem;color:var(--soft);display:flex;gap:.7rem}
+.prod-price{font-family:var(--font-display);font-size:1.1rem;color:var(--rg);font-weight:600;margin:.4rem 0}
+.prod-actions{display:flex;gap:.5rem;padding:0 .9rem .9rem}
+.pa{flex:1;padding:.38rem .5rem;border-radius:8px;font-size:.73rem;font-weight:500;cursor:pointer;border:none;font-family:var(--font-body);transition:var(--transition);text-align:center}
+.pa-edit{background:var(--gold3);color:var(--gold)}
+.pa-pause{background:var(--pink3);color:var(--mid)}
+.pa-del{background:#fce4ec;color:#c62828}
+.pa:hover{filter:brightness(.9)}
+
+/* ── TABLES ── */
+.tbl-wrap{background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow2);margin-bottom:2rem;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{text-align:left;padding:.75rem 1rem;background:var(--cream);color:var(--soft);font-weight:500;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+td{padding:.7rem 1rem;border-bottom:1px solid var(--beige);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--ivory)}
+.bs{display:inline-block;padding:.14rem .5rem;border-radius:20px;font-size:.68rem;font-weight:500}
+.bs-delivered{background:#e8f5e9;color:#2e7d32}.bs-processing{background:#e3f2fd;color:#1565c0}
+.bs-shipped{background:#fff3e0;color:#e65100}.bs-cancelled{background:#fce4ec;color:#c62828}
+
+/* ── EARNINGS ── */
+.earn-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:2rem}
+.earn-card{background:white;border-radius:16px;padding:1.4rem;box-shadow:var(--shadow2)}
+.earn-card h4{font-family:var(--font-display);font-weight:400;color:var(--soft);margin-bottom:.5rem;font-size:.95rem}
+.earn-big{font-family:var(--font-display);font-size:2.5rem;font-weight:600;color:var(--rg)}
+
+/* ── ADD PRODUCT FORM ── */
+.add-form{background:white;border-radius:16px;padding:2rem;box-shadow:var(--shadow2)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-full{grid-column:1/-1}
+.upload-zone{border:2px dashed var(--beige);border-radius:12px;padding:2rem;text-align:center;cursor:pointer;transition:var(--transition);margin-bottom:1rem}
+.upload-zone:hover{border-color:var(--rg);background:var(--pink3)}
+.img-preview{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.img-thumb{width:68px;height:68px;border-radius:10px;background:linear-gradient(135deg,var(--cream),var(--pink3));display:flex;align-items:center;justify-content:center;font-size:1.8rem;position:relative;cursor:pointer}
+.img-del{position:absolute;top:-6px;right:-6px;width:18px;height:18px;background:#c62828;border-radius:50%;color:white;font-size:.55rem;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer}
+.tag-input-wrap{display:flex;gap:.4rem;flex-wrap:wrap;border:1.5px solid var(--beige);border-radius:10px;padding:.5rem .8rem;cursor:text;min-height:2.8rem;align-items:center;transition:var(--transition)}
+.tag-input-wrap:focus-within{border-color:var(--rg)}
+.t-chip{display:inline-flex;align-items:center;gap:.3rem;background:var(--pink3);color:var(--mid);border-radius:20px;padding:.15rem .6rem;font-size:.73rem}
+.t-chip button{background:none;border:none;cursor:pointer;color:var(--soft);font-size:.7rem;padding:0}
+.tag-input-wrap input{border:none;outline:none;font-family:var(--font-body);font-size:.85rem;min-width:100px;flex:1;background:transparent}
+
+/* ── SETTINGS ── */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.sett-card{background:white;border-radius:16px;padding:1.5rem;box-shadow:var(--shadow2)}
+.sett-card h4{font-family:var(--font-display);font-weight:400;margin-bottom:1rem;padding-bottom:.6rem;border-bottom:1px solid var(--beige);font-size:1.05rem}
+.sett-card h4 em{color:var(--rg);font-style:italic}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--beige);font-size:.84rem;color:var(--mid)}
+.toggle-row:last-child{border-bottom:none}
+.s-toggle{width:40px;height:22px;border-radius:11px;background:var(--beige);position:relative;cursor:pointer;transition:var(--transition);flex-shrink:0}
+.s-toggle.on{background:linear-gradient(135deg,var(--rg),var(--gold))}
+.s-toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:white;transition:var(--transition)}
+.s-toggle.on::after{left:21px}
+.avatar-circle{width:5rem;height:5rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-weight:700;font-size:1.8rem;display:flex;align-items:center;justify-content:center}
+
+/* ── REGISTER GATE ── */
+.reg-gate{max-width:620px;margin:4rem auto;text-align:center;background:white;border-radius:var(--radius);padding:3rem 2rem;box-shadow:var(--shadow)}
+.reg-gate h2{font-family:var(--font-display);font-size:2rem;font-weight:300;margin:1rem 0 .7rem}
+.reg-gate h2 em{color:var(--rg);font-style:italic}
+.reg-gate p{color:var(--soft);font-size:.9rem;line-height:1.6;max-width:400px;margin:0 auto 1.5rem}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:2rem;text-align:left}
+.benefit{display:flex;align-items:flex-start;gap:.6rem;font-size:.83rem;color:var(--mid)}
+.benefit i{color:var(--rg);margin-top:.1rem;flex-shrink:0}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.nav-links,.nav-search{display:none}.settings-grid,.earn-grid,.form-grid{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .seller-hero{padding:6rem 1rem 2.5rem}
+  .prod-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  #seller-dashboard{padding:1.5rem 1rem 3rem}
+  .benefits{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .s-tabs{gap:.2rem}
+  .s-tab{font-size:.73rem;padding:.55rem .4rem;min-width:60px}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="toast"></div>
+
+<!-- ═══ ANNOUNCE BAR ═══ -->
+<div id="announce-bar"><span id="announce-text">Free delivery on orders above ₹999 · COD available · 7-day easy returns</span></div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <a href="index.html" class="nav-logo">
+      <span class="script">Sherin Jumkas</span>
+      <span class="label">Luxury Jewellery Marketplace</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link" data-page="home">Home</a>
+      <a href="collections.html" class="nav-link" data-page="collections">Collections</a>
+      <a href="design-studio.html" class="nav-link" data-page="design">Design Studio</a>
+      <a href="seller.html" class="nav-link nav-sell-link active" id="nav-sell-link" data-page="seller">Sell</a>
+      <a href="admin.html" class="nav-link" id="nav-admin-link" data-page="admin" style="display:none"><i class="fa-solid fa-shield-halved" style="font-size:.78rem;margin-right:.2rem"></i>Admin</a>
+    </div>
+    <div class="nav-search">
+      <i class="fa-solid fa-magnifying-glass" style="color:var(--soft);font-size:.85rem"></i>
+      <input type="text" placeholder="Search jumkas…"/>
+    </div>
+    <div class="nav-actions">
+      <button id="nav-login-btn" class="btn btn-primary" onclick="openModal('auth-modal')" style="padding:.5rem 1.1rem;font-size:.8rem"><i class="fa-regular fa-user" style="margin-right:.3rem"></i>Login</button>
+      <div id="nav-account-wrap" style="position:relative;display:none">
+        <div class="account-avatar" id="nav-avatar" onclick="toggleAccountMenu()">U</div>
+        <div id="account-menu">
+          <div class="acct-header">
+            <div class="acct-avatar-lg" id="acct-avatar-lg">U</div>
+            <div>
+              <div class="acct-name" id="acct-name">User</div>
+              <div class="acct-role-badge" id="acct-role-badge">Buyer</div>
+            </div>
+          </div>
+          <div id="acct-buyer-items">
+            <div class="acct-item" onclick="showToast('Profile coming soon!')"><i class="fa-regular fa-user"></i> My Profile</div>
+            <div class="acct-divider"></div>
+            <button class="acct-switch" onclick="switchToSeller()"><i class="fa-solid fa-store" style="color:var(--gold)"></i> Switch to Seller</button>
+            <div class="acct-divider"></div>
+          </div>
+          <div id="acct-seller-items" style="display:none">
+            <div class="acct-item" onclick="showTab('dashboard')"><i class="fa-solid fa-gauge"></i> Dashboard</div>
+            <div class="acct-item" onclick="showTab('listings')"><i class="fa-solid fa-gem"></i> My Listings</div>
+            <div class="acct-item" onclick="showTab('earnings')"><i class="fa-solid fa-chart-line"></i> Earnings</div>
+            <div class="acct-divider"></div>
+            <button class="acct-switch" onclick="switchToBuyer()"><i class="fa-solid fa-bag-shopping" style="color:var(--rg)"></i> Switch to Buyer</button>
+            <div class="acct-divider"></div>
+          </div>
+          <div id="acct-admin-item" style="display:none" class="acct-item" onclick="window.location.href='admin.html'"><i class="fa-solid fa-shield-halved"></i> Admin Panel</div>
+          <div class="acct-item" style="color:#c62828" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket" style="color:#c62828"></i> Sign Out</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div id="mobile-menu-backdrop" onclick="toggleMobileMenu()"></div>
+<div id="mobile-menu">
+  <div class="mobile-menu-header">
+    <span class="script" style="font-size:1.5rem">Sherin Jumkas</span>
+    <button onclick="toggleMobileMenu()" style="font-size:1.1rem;background:var(--pink3);border:none;cursor:pointer;width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mid)"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="mobile-menu-body">
+    <div class="mobile-section-label">Navigation</div>
+    <a href="index.html" class="mobile-link"><i class="fa-solid fa-house" style="color:var(--rg)"></i>Home</a>
+    <a href="collections.html" class="mobile-link"><i class="fa-solid fa-gem" style="color:var(--rg)"></i>Collections</a>
+    <a href="design-studio.html" class="mobile-link"><i class="fa-solid fa-palette" style="color:var(--rg)"></i>Design Studio</a>
+    <a href="seller.html" class="mobile-link" style="color:var(--rg)" id="mobile-sell-link"><i class="fa-solid fa-store" style="color:var(--rg)"></i>Seller Portal</a>
+    <a href="admin.html" class="mobile-link" id="mobile-admin-link" style="display:none"><i class="fa-solid fa-shield-halved" style="color:var(--rg)"></i>Admin Panel</a>
+    <div class="mobile-divider"></div>
+    <div id="mobile-auth-section">
+      <button class="btn btn-primary w-full" style="justify-content:center;margin-top:.5rem" onclick="openModal('auth-modal');toggleMobileMenu()"><i class="fa-regular fa-user" style="margin-right:.4rem"></i>Login / Register</button>
+    </div>
+    <div id="mobile-user-section" style="display:none">
+      <div class="mobile-user-card">
+        <div class="account-avatar" style="width:2.6rem;height:2.6rem;font-size:1rem" id="mobile-avatar">U</div>
+        <div>
+          <div style="font-weight:600;font-size:.9rem" id="mobile-user-name">User</div>
+          <div class="acct-role-badge" id="mobile-role-badge">Seller</div>
+        </div>
+      </div>
+      <div class="mobile-section-label">Seller Menu</div>
+      <a href="#" class="mobile-link" id="mobile-seller-dashboard" onclick="showTab('dashboard');toggleMobileMenu()"><i class="fa-solid fa-gauge" style="color:var(--soft)"></i>Dashboard</a>
+      <a href="#" class="mobile-link" id="mobile-my-listings" onclick="showTab('listings');toggleMobileMenu()"><i class="fa-solid fa-gem" style="color:var(--soft)"></i>My Listings</a>
+      <a href="#" class="mobile-link" id="mobile-earnings" onclick="showTab('earnings');toggleMobileMenu()"><i class="fa-solid fa-chart-line" style="color:var(--soft)"></i>Earnings</a>
+      <div style="margin-top:.5rem">
+        <button id="mobile-switch-btn" class="acct-switch" style="margin:0;width:100%;border-radius:10px"></button>
+      </div>
+      <a href="#" class="mobile-link" onclick="logoutUser()" style="color:#c62828;margin-top:.3rem"><i class="fa-solid fa-right-from-bracket" style="color:#c62828"></i>Sign Out</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="seller-hero">
+  <div class="hero-inner">
+    <span class="script">Artisan Partner Programme</span>
+    <h1>Sell Your <em>Jumkas</em> to India</h1>
+    <p>Join 500+ artisan sellers reaching 2M+ jewellery lovers. Zero commission for the first 3 months. Your craft, our platform.</p>
+    <div id="hero-cta-guest">
+      <button class="btn btn-primary" style="font-size:1rem;padding:.85rem 2.2rem" onclick="openModal('seller-reg-modal')"><i class="fa-solid fa-store"></i> Start Selling Today</button>
+      <a href="#how-it-works" class="btn btn-ghost" style="color:rgba(255,255,255,.7);margin-left:.5rem">How it works <i class="fa-solid fa-arrow-down"></i></a>
+    </div>
+    <div id="hero-cta-seller" style="display:none">
+      <button class="btn btn-primary" style="font-size:1rem;padding:.85rem 2.2rem" onclick="showTab('dashboard')"><i class="fa-solid fa-gauge"></i> Go to Dashboard</button>
+    </div>
+    <div class="hero-stats-row">
+      <div class="hero-stat"><div class="num">500+</div><div class="lbl">Active Sellers</div></div>
+      <div class="hero-stat"><div class="num">₹0</div><div class="lbl">Commission (3 Months)</div></div>
+      <div class="hero-stat"><div class="num">2M+</div><div class="lbl">Monthly Shoppers</div></div>
+      <div class="hero-stat"><div class="num">48hr</div><div class="lbl">Payout Cycle</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how-it-works" style="background:white;padding:3.5rem 1.5rem">
+  <div style="max-width:900px;margin:0 auto;text-align:center">
+    <span class="label">Simple Process</span>
+    <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:300;margin:.5rem 0 0">How it <em style="color:var(--rg);font-style:italic">Works</em></h2>
+    <div class="how-steps">
+      <div class="how-step"><div class="step-num">1</div><div class="step-title">Register</div><div class="step-desc">Fill shop details, GST & bank info. Verified in 24 hours.</div></div>
+      <div class="how-step"><div class="step-num">2</div><div class="step-title">List Products</div><div class="step-desc">Upload your jumkas with photos, descriptions and pricing.</div></div>
+      <div class="how-step"><div class="step-num">3</div><div class="step-title">Receive Orders</div><div class="step-desc">Get instant alerts. Ship using our logistics partners.</div></div>
+      <div class="how-step"><div class="step-num">4</div><div class="step-title">Get Paid</div><div class="step-desc">Earnings deposited to your bank every 48 hours.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ REGISTER GATE (when not a seller) ═══ -->
+<div id="register-gate-section" style="padding:3rem 1.5rem;display:none">
+  <div class="reg-gate">
+    <div style="font-size:4rem"></div>
+    <h2>Become a <em>Seller</em></h2>
+    <p>Join India's largest handcrafted jumka marketplace and reach millions of buyers.</p>
+    <div class="benefits">
+      <div class="benefit"><i class="fa-solid fa-check-circle"></i><span>Zero commission for 3 months</span></div>
+      <div class="benefit"><i class="fa-solid fa-check-circle"></i><span>48-hour payout cycle</span></div>
+      <div class="benefit"><i class="fa-solid fa-check-circle"></i><span>Pan-India logistics support</span></div>
+      <div class="benefit"><i class="fa-solid fa-check-circle"></i><span>AI-powered product visibility</span></div>
+      <div class="benefit"><i class="fa-solid fa-check-circle"></i><span>Dedicated seller support</span></div>
+      <div class="benefit"><i class="fa-solid fa-check-circle"></i><span>Real-time analytics dashboard</span></div>
+    </div>
+    <button class="btn btn-primary" style="font-size:1rem;padding:.85rem 2.5rem" onclick="openModal('seller-reg-modal')"><i class="fa-solid fa-store"></i> Register as Seller</button>
+    <div style="margin-top:1rem;font-size:.82rem;color:var(--soft)">Already have an account? <a href="#" style="color:var(--rg)" onclick="openModal('auth-modal')">Login here</a></div>
+  </div>
+</div>
+
+<!-- ═══ SELLER DASHBOARD ═══ -->
+<div id="seller-dashboard" style="display:none">
+  <div style="max-width:1200px;margin:0 auto;padding:2rem 1.5rem 0">
+    <div class="s-tabs">
+      <button class="s-tab active" onclick="showTab('dashboard')" id="tab-dashboard"><i class="fa-solid fa-gauge"></i>Dashboard</button>
+      <button class="s-tab" onclick="showTab('listings')" id="tab-listings"><i class="fa-solid fa-gem"></i>Listings</button>
+      <button class="s-tab" onclick="showTab('add')" id="tab-add"><i class="fa-solid fa-plus"></i>Add Product</button>
+      <button class="s-tab" onclick="showTab('orders')" id="tab-orders"><i class="fa-solid fa-box"></i>Orders</button>
+      <button class="s-tab" onclick="showTab('earnings')" id="tab-earnings"><i class="fa-solid fa-chart-line"></i>Earnings</button>
+      <button class="s-tab" onclick="showTab('settings')" id="tab-settings"><i class="fa-solid fa-gear"></i>Settings</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="panel-dashboard" class="s-panel active" style="max-width:1200px;margin:0 auto;padding:0 1.5rem 4rem">
+    <div class="sec-hd" style="margin-bottom:1.5rem">
+      <h3>Welcome back, <em id="seller-name-disp">Seller</em> </h3>
+      <span style="font-size:.82rem;color:var(--soft)" id="seller-date-disp"></span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card c-gold"><div class="s-ico"></div><div class="s-val">₹48,200</div><div class="s-lbl">Total Earnings</div><div class="s-trend up">↑ 18% this month</div></div>
+      <div class="stat-card c-pink"><div class="s-ico"></div><div class="s-val">234</div><div class="s-lbl">Total Orders</div><div class="s-trend up">↑ 12 this week</div></div>
+      <div class="stat-card c-lav"><div class="s-ico"></div><div class="s-val">12</div><div class="s-lbl">Active Listings</div><div class="s-trend up">+2 this month</div></div>
+      <div class="stat-card c-rg"><div class="s-ico">⭐</div><div class="s-val">4.8</div><div class="s-lbl">Shop Rating</div><div class="s-trend up">347 reviews</div></div>
+      <div class="stat-card c-gold"><div class="s-ico">️</div><div class="s-val">12.4K</div><div class="s-lbl">Monthly Views</div><div class="s-trend up">↑ 32%</div></div>
+      <div class="stat-card c-pink"><div class="s-ico"></div><div class="s-val">6.2%</div><div class="s-lbl">Conversion</div><div class="s-trend dn">↓ 0.3%</div></div>
+    </div>
+    <div class="chart-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h4 style="font-family:var(--font-display);font-weight:400">Monthly <em style="color:var(--rg);font-style:italic">Revenue</em></h4>
+        <span style="font-size:.75rem;color:var(--soft)">Last 6 months</span>
+      </div>
+      <div class="bar-chart" id="rev-chart"></div>
+      <div style="display:flex;gap:.6rem;margin-top:.2rem" id="rev-labels"></div>
+    </div>
+    <div class="sec-hd"><h3>Recent <em>Orders</em></h3><button class="btn btn-ghost" style="font-size:.8rem" onclick="showTab('orders')">View All →</button></div>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>Order ID</th><th>Product</th><th>Customer</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+      <tbody id="dash-orders-tbody"></tbody></table>
+    </div>
+    <div class="sec-hd"><h3>Top <em>Products</em></h3><button class="btn btn-ghost" style="font-size:.8rem" onclick="showTab('listings')">All Listings →</button></div>
+    <div class="prod-grid" id="top-prod-grid"></div>
+  </div>
+
+  <!-- LISTINGS -->
+  <div id="panel-listings" class="s-panel" style="max-width:1200px;margin:0 auto;padding:0 1.5rem 4rem">
+    <div class="sec-hd">
+      <h3>My <em>Listings</em></h3>
+      <button class="btn btn-primary" style="font-size:.82rem;padding:.5rem 1.2rem" onclick="showTab('add')"><i class="fa-solid fa-plus"></i> Add New</button>
+    </div>
+    <div style="display:flex;gap:.8rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <input type="text" placeholder="Search listings…" style="flex:1;min-width:180px;padding:.55rem 1rem;border:1.5px solid var(--beige);border-radius:30px;font-family:var(--font-body);font-size:.84rem;outline:none" onfocus="this.style.borderColor='var(--rg)'" onblur="this.style.borderColor='var(--beige)'" oninput="filterListings(this.value)">
+      <select style="padding:.55rem 1rem;border:1.5px solid var(--beige);border-radius:30px;font-family:var(--font-body);font-size:.84rem;outline:none;background:white" onchange="filterListings(null,this.value)">
+        <option value="">All Status</option><option>Active</option><option>Pending</option><option>Paused</option>
+      </select>
+    </div>
+    <div class="prod-grid" id="all-prod-grid"></div>
+  </div>
+
+  <!-- ADD PRODUCT -->
+  <div id="panel-add" class="s-panel" style="max-width:900px;margin:0 auto;padding:0 1.5rem 4rem">
+    <div class="sec-hd"><h3>Add New <em>Product</em></h3></div>
+    <div class="add-form">
+      <div class="upload-zone" onclick="fakeUpload()">
+        <div style="font-size:2.5rem;margin-bottom:.5rem;color:var(--beige)"></div>
+        <p style="font-size:.83rem;color:var(--soft)">Click to upload product photos</p>
+        <small style="font-size:.73rem;color:var(--beige)">JPG, PNG up to 5MB · Min 800×800px · Up to 8 images</small>
+      </div>
+      <div class="img-preview" id="img-preview"></div>
+      <div class="form-grid">
+        <div class="form-group form-full"><label>Product Name *</label><input type="text" id="p-name" placeholder="e.g. 22K Gold Temple Jumka with Ruby"/></div>
+        <div class="form-group"><label>Category *</label>
+          <select id="p-cat"><option>Temple Jumkas</option><option>Bridal Jumkas</option><option>Chandbali</option><option>Oxidised Silver</option><option>Kundan</option><option>Polki</option><option>Everyday Wear</option><option>Antique</option><option>Terracotta</option></select>
+        </div>
+        <div class="form-group"><label>Metal Type *</label>
+          <select id="p-metal"><option>22K Gold</option><option>18K Gold</option><option>Gold Plated</option><option>Sterling Silver 925</option><option>Oxidised Silver</option><option>Rose Gold</option><option>Brass</option><option>Terracotta</option></select>
+        </div>
+        <div class="form-group"><label>MRP Price (₹) *</label><input type="number" id="p-mrp" placeholder="2500"/></div>
+        <div class="form-group"><label>Selling Price (₹) *</label><input type="number" id="p-price" placeholder="1999"/></div>
+        <div class="form-group"><label>Stock Quantity *</label><input type="number" id="p-stock" placeholder="10"/></div>
+        <div class="form-group"><label>Weight (grams)</label><input type="number" id="p-wt" placeholder="12"/></div>
+        <div class="form-group"><label>Drop Length (cm)</label><input type="number" step="0.5" id="p-size" placeholder="5"/></div>
+        <div class="form-group"><label>Stone / Gem</label>
+          <select id="p-stone"><option>No Stone</option><option>Ruby</option><option>Emerald</option><option>Sapphire</option><option>Pearl</option><option>Turquoise</option><option>Kundan (Glass)</option><option>CZ / Zirconia</option><option>Polki Diamond</option><option>Coral</option><option>Amethyst</option></select>
+        </div>
+        <div class="form-group"><label>Purity / Hallmark</label>
+          <select id="p-purity"><option>BIS Hallmarked 916</option><option>BIS Hallmarked 750</option><option>925 Sterling Silver</option><option>Gold Plated (3µ)</option><option>No Certification</option></select>
+        </div>
+        <div class="form-group"><label>Processing Time</label>
+          <select id="p-proc"><option>Ready to Ship (1-2 days)</option><option>Made to Order (3-5 days)</option><option>Custom Made (7-10 days)</option><option>Pre-order (15+ days)</option></select>
+        </div>
+        <div class="form-group"><label>Material Details</label>
+          <select id="p-material"><option>Solid Gold</option><option>Hollow Gold</option><option>Panchaloha</option><option>Brass Core Gold Plated</option><option>Pure Silver</option><option>German Silver</option></select>
+        </div>
+        <div class="form-group form-full"><label>Description *</label><textarea id="p-desc" rows="4" placeholder="Describe craftsmanship, occasion, inspiration behind the design…"></textarea></div>
+        <div class="form-group form-full">
+          <label>Tags (press Enter to add)</label>
+          <div class="tag-input-wrap" id="tag-wrap" onclick="document.getElementById('tag-field').focus()">
+            <div id="tag-chips"></div>
+            <input type="text" id="tag-field" placeholder="bridal, gold, temple…" onkeydown="addTag(event)"/>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-top:1.5rem;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="submitProduct()"><i class="fa-solid fa-upload"></i> Publish Listing</button>
+        <button class="btn btn-outline" onclick="showToast('Draft saved! ')"><i class="fa-solid fa-floppy-disk"></i> Save Draft</button>
+        <button class="btn btn-ghost" onclick="resetForm()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDERS -->
+  <div id="panel-orders" class="s-panel" style="max-width:1200px;margin:0 auto;padding:0 1.5rem 4rem">
+    <div class="sec-hd">
+      <h3>My <em>Orders</em></h3>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <select style="padding:.5rem .9rem;border:1.5px solid var(--beige);border-radius:30px;font-family:var(--font-body);font-size:.82rem;outline:none;background:white">
+          <option>All Orders</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option>
+        </select>
+        <button class="btn btn-outline" style="font-size:.8rem;padding:.5rem 1rem" onclick="showToast('CSV downloaded! ')"><i class="fa-solid fa-download"></i> Export CSV</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>Order ID</th><th>Product</th><th>Customer</th><th>City</th><th>Amount</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+      <tbody id="all-orders-tbody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- EARNINGS -->
+  <div id="panel-earnings" class="s-panel" style="max-width:1200px;margin:0 auto;padding:0 1.5rem 4rem">
+    <div class="sec-hd"><h3>Earnings & <em>Payouts</em></h3></div>
+    <div class="earn-grid">
+      <div class="earn-card"><h4>Total Earned (All Time)</h4><div class="earn-big">₹1,24,800</div><div style="font-size:.8rem;color:var(--soft);margin-top:.3rem">Since you joined</div></div>
+      <div class="earn-card"><h4>Available Balance</h4><div class="earn-big" style="color:var(--gold)">₹8,340</div><button class="btn btn-primary" style="margin-top:.8rem;font-size:.8rem;padding:.5rem 1.2rem" onclick="showToast('Withdrawal initiated! ₹8,340 in your bank within 48hrs ')"><i class="fa-solid fa-bank"></i> Withdraw Now</button></div>
+      <div class="earn-card"><h4>This Month</h4><div class="earn-big" style="color:var(--mid)">₹12,600</div><div class="s-trend up" style="margin-top:.3rem">↑ 18% vs last month</div></div>
+      <div class="earn-card"><h4>Commission Rate</h4><div class="earn-big" style="color:#2e7d32">0%</div><div style="font-size:.8rem;color:var(--soft);margin-top:.3rem">Free for 3 months · Normal rate 8%</div></div>
+    </div>
+    <div class="sec-hd"><h3>Payout <em>History</em></h3></div>
+    <div class="tbl-wrap">
+      <table><thead><tr><th>Payout ID</th><th>Period</th><th>Orders</th><th>Gross</th><th>Commission</th><th>Net Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--rg);font-weight:500">PO-341</td><td>May 2026</td><td>18</td><td>₹28,400</td><td>₹0</td><td style="font-weight:600">₹28,400</td><td><span class="bs bs-delivered">Paid</span></td></tr>
+        <tr><td style="color:var(--rg);font-weight:500">PO-298</td><td>Apr 2026</td><td>22</td><td>₹34,100</td><td>₹0</td><td style="font-weight:600">₹34,100</td><td><span class="bs bs-delivered">Paid</span></td></tr>
+        <tr><td style="color:var(--rg);font-weight:500">PO-255</td><td>Mar 2026</td><td>15</td><td>₹21,800</td><td>₹0</td><td style="font-weight:600">₹21,800</td><td><span class="bs bs-delivered">Paid</span></td></tr>
+        <tr><td style="color:var(--rg);font-weight:500">PO-212</td><td>Feb 2026</td><td>19</td><td>₹25,300</td><td>₹2,024</td><td style="font-weight:600">₹23,276</td><td><span class="bs bs-delivered">Paid</span></td></tr>
+      </tbody></table>
+    </div>
+    <div style="background:white;border-radius:16px;padding:1.5rem;box-shadow:var(--shadow2)">
+      <h4 style="font-family:var(--font-display);font-weight:400;margin-bottom:1rem">Bank Account <em style="color:var(--rg);font-style:italic">Details</em></h4>
+      <div class="form-grid">
+        <div class="form-group"><label>Account Holder Name</label><input type="text" value="Priya Jumkas Crafts"/></div>
+        <div class="form-group"><label>Bank Name</label><input type="text" value="State Bank of India"/></div>
+        <div class="form-group"><label>Account Number</label><input type="text" value="••••••••4821"/></div>
+        <div class="form-group"><label>IFSC Code</label><input type="text" value="SBIN0001234"/></div>
+      </div>
+      <button class="btn btn-primary" style="font-size:.82rem;padding:.5rem 1.2rem" onclick="showToast('Bank details updated! ')"><i class="fa-solid fa-floppy-disk"></i> Update Details</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="panel-settings" class="s-panel" style="max-width:1200px;margin:0 auto;padding:0 1.5rem 4rem">
+    <div class="sec-hd"><h3>Shop <em>Settings</em></h3></div>
+    <div class="settings-grid">
+      <div class="sett-card" style="grid-column:1/-1">
+        <h4>Shop <em>Profile</em></h4>
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem">
+          <div class="avatar-circle" id="sett-avatar">PJ</div>
+          <div><button class="btn btn-outline" style="font-size:.8rem;padding:.45rem 1rem" onclick="showToast('Photo upload coming soon!')"><i class="fa-solid fa-camera"></i> Change Logo</button></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Shop Name</label><input type="text" id="shop-name" value="Priya Jumkas Crafts"/></div>
+          <div class="form-group"><label>Tagline</label><input type="text" value="Handcrafted with Love from Chennai"/></div>
+          <div class="form-group"><label>GST Number</label><input type="text" value="33ABCDE1234F1Z5"/></div>
+          <div class="form-group"><label>Phone</label><input type="tel" value="+91 98400 12345"/></div>
+          <div class="form-group form-full"><label>Shop Description</label><textarea rows="3">Traditional handcrafted jumkas from South India, specialising in temple and bridal jewellery. Each piece made with 22K BIS hallmarked gold.</textarea></div>
+        </div>
+        <button class="btn btn-primary" style="font-size:.82rem;padding:.5rem 1.2rem" onclick="showToast('Shop profile saved! ')"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+      </div>
+      <div class="sett-card">
+        <h4>Notifications</h4>
+        <div class="toggle-row"><span>New Order Alert</span><div class="s-toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="toggle-row"><span>Order Shipped</span><div class="s-toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="toggle-row"><span>Payment Received</span><div class="s-toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="toggle-row"><span>New Review</span><div class="s-toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="toggle-row"><span>Promotional Emails</span><div class="s-toggle" onclick="this.classList.toggle('on')"></div></div>
+        <div class="toggle-row"><span>SMS Alerts</span><div class="s-toggle on" onclick="this.classList.toggle('on')"></div></div>
+      </div>
+      <div class="sett-card">
+        <h4>Shop <em>Policies</em></h4>
+        <div class="form-group"><label>Return Policy</label><select><option>7-day return</option><option>No returns (custom)</option><option>14-day return</option><option>30-day return</option></select></div>
+        <div class="form-group"><label>Shipping Handled By</label><select><option>Sherin Logistics</option><option>Self Ship</option><option>Both</option></select></div>
+        <div class="form-group"><label>COD Available</label><select><option>Yes</option><option>No</option></select></div>
+        <div class="form-group"><label>Vacation Mode</label><select onchange="showToast(this.value==='on'?'Vacation mode ON ️':'Shop is now active ')"><option value="off">Active (taking orders)</option><option value="on">Vacation Mode (paused)</option></select></div>
+        <button class="btn btn-primary" style="font-size:.82rem;padding:.5rem 1.2rem;margin-top:.5rem" onclick="showToast('Policies updated! ')"><i class="fa-solid fa-floppy-disk"></i> Save Policies</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AUTH MODAL ═══ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal">
+    <div class="modal-close" onclick="closeModal('auth-modal')"><i class="fa-solid fa-xmark"></i></div>
+    <h2>Sign In to <em style="color:var(--rg);font-style:italic">Sell</em></h2>
+    <div class="form-group"><label>Email</label><input type="email" id="login-email" placeholder="your@email.com (type 'admin' for admin)"/></div>
+    <div class="form-group"><label>Password</label><input type="password" id="login-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <button class="btn btn-primary w-full" style="justify-content:center;margin-bottom:.8rem" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+    <div style="text-align:center;font-size:.83rem;color:var(--soft)">Don't have an account? <a href="#" style="color:var(--rg)" onclick="closeModal('auth-modal');openModal('seller-reg-modal')">Register as Seller</a></div>
+  </div>
+</div>
+
+<!-- ═══ SELLER REGISTRATION MODAL ═══ -->
+<div class="modal-overlay" id="seller-reg-modal">
+  <div class="modal" style="max-width:600px">
+    <div class="modal-close" onclick="closeModal('seller-reg-modal')"><i class="fa-solid fa-xmark"></i></div>
+    <h2>Become a <em style="color:var(--rg);font-style:italic">Seller</em></h2>
+    <p style="color:var(--soft);font-size:.85rem;margin-bottom:1.5rem">Join India's largest handcrafted jumka marketplace</p>
+    <div class="form-grid">
+      <div class="form-group"><label>Full Name *</label><input type="text" id="reg-name" placeholder="Priya Sharma"/></div>
+      <div class="form-group"><label>Shop Name *</label><input type="text" id="reg-shop" placeholder="Priya Jumkas Crafts"/></div>
+      <div class="form-group"><label>Email *</label><input type="email" id="reg-email" placeholder="priya@shop.com"/></div>
+      <div class="form-group"><label>Mobile *</label><input type="tel" placeholder="+91 98400 12345"/></div>
+      <div class="form-group"><label>City *</label><input type="text" placeholder="Chennai"/></div>
+      <div class="form-group"><label>GST Number</label><input type="text" placeholder="33ABCDE1234F1Z5"/></div>
+      <div class="form-group form-full"><label>Jewellery Type *</label>
+        <select><option>Temple Jumkas</option><option>Bridal Jewellery</option><option>Oxidised Silver</option><option>Kundan / Polki</option><option>Terracotta</option><option>Mixed / All Types</option></select>
+      </div>
+      <div class="form-group form-full"><label>Tell us about your craft *</label>
+        <textarea rows="3" placeholder="How long have you been making jewellery? What makes your pieces special?"></textarea>
+      </div>
+    </div>
+    <div style="background:var(--gold3);border-radius:10px;padding:.8rem 1rem;font-size:.8rem;color:var(--mid);margin-bottom:1.2rem">
+      <i class="fa-solid fa-gift" style="color:var(--gold);margin-right:.4rem"></i><strong>Special Offer:</strong> Zero commission for your first 3 months. Normal platform fee is 8% per sale.
+    </div>
+    <button class="btn btn-primary w-full" style="justify-content:center" onclick="doSellerRegister()"><i class="fa-solid fa-store"></i> Create Seller Account</button>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+window._activePage = 'seller';
+
+// ── DATA ──────────────────────────────────────────────────────
+const demoOrders = [
+  {id:'SJ-8821',product:'Temple Jumka – 22K',customer:'Ananya R.',city:'Mumbai',amount:'₹3,499',status:'Delivered',date:'28 May 2026'},
+  {id:'SJ-8820',product:'Chandbali – Ruby',customer:'Deepika M.',city:'Bangalore',amount:'₹2,199',status:'Shipped',date:'27 May 2026'},
+  {id:'SJ-8817',product:'Kundan Cluster',customer:'Radhika S.',city:'Delhi',amount:'₹4,850',status:'Processing',date:'25 May 2026'},
+  {id:'SJ-8812',product:'Oxidised Drop',customer:'Meera T.',city:'Chennai',amount:'₹899',status:'Delivered',date:'22 May 2026'},
+  {id:'SJ-8810',product:'Bridal Chandbali',customer:'Sneha P.',city:'Hyderabad',amount:'₹6,200',status:'Cancelled',date:'20 May 2026'},
+  {id:'SJ-8808',product:'Gold Tassel Jumka',customer:'Preethi N.',city:'Pune',amount:'₹1,750',status:'Delivered',date:'18 May 2026'},
+];
+const demoProds = [
+  {name:'Temple Jumka 22K Gold',price:'₹3,499',mrp:'₹4,200',icon:'️',orders:48,rating:'4.9',status:'Active'},
+  {name:'Chandbali Ruby Stone',price:'₹2,199',mrp:'₹2,800',icon:'',orders:32,rating:'4.8',status:'Active'},
+  {name:'Kundan Cluster Jumka',price:'₹4,850',mrp:'₹5,999',icon:'',orders:21,rating:'4.9',status:'Active'},
+  {name:'Oxidised Silver Drop',price:'₹899',mrp:'₹1,100',icon:'',orders:67,rating:'4.7',status:'Active'},
+  {name:'Bridal Chandbali Set',price:'₹6,200',mrp:'₹7,500',icon:'',orders:14,rating:'5.0',status:'Pending'},
+  {name:'Gold Tassel Jumka',price:'₹1,750',mrp:'₹2,100',icon:'',orders:29,rating:'4.8',status:'Paused'},
+];
+const revData = [{m:'Dec',v:18400},{m:'Jan',v:22000},{m:'Feb',v:21800},{m:'Mar',v:28900},{m:'Apr',v:34100},{m:'May',v:28400}];
+const tags = [];
+
+// ── TABS ──────────────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.s-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.s-panel').forEach(p=>p.classList.remove('active'));
+  const tab = document.getElementById('tab-'+name);
+  const panel = document.getElementById('panel-'+name);
+  if(tab) tab.classList.add('active');
+  if(panel) panel.classList.add('active');
+  const dash = document.getElementById('seller-dashboard');
+  if(dash) window.scrollTo({top:dash.offsetTop-80,behavior:'smooth'});
+}
+
+// ── RENDER ────────────────────────────────────────────────────
+function prodCardHTML(p) {
+  const sc = p.status==='Active'?'sb-active':p.status==='Pending'?'sb-pending':'sb-paused';
+  return `<div class="prod-card">
+    <div class="prod-thumb"><span>${p.icon}</span><span class="status-badge ${sc}">${p.status}</span></div>
+    <div class="prod-info">
+      <div class="prod-name">${p.name}</div>
+      <div class="prod-meta"><span>⭐ ${p.rating}</span><span>${p.orders} orders</span></div>
+      <div class="prod-price">${p.price} <span style="font-size:.75rem;color:var(--soft);text-decoration:line-through">${p.mrp}</span></div>
+    </div>
+    <div class="prod-actions">
+      <button class="pa pa-edit" onclick="showToast('Opening editor…')">Edit</button>
+      <button class="pa pa-pause" onclick="showToast('Listing paused')">Pause</button>
+      <button class="pa pa-del" onclick="showToast('Listing deleted')">Delete</button>
+    </div>
+  </div>`;
+}
+
+function renderAll() {
+  // Chart
+  const chart = document.getElementById('rev-chart'), labels = document.getElementById('rev-labels');
+  if(chart) {
+    const max = Math.max(...revData.map(r=>r.v));
+    chart.innerHTML = revData.map(r=>`<div class="bar-col"><div class="bar-val">₹${(r.v/1000).toFixed(1)}K</div><div class="bar" style="height:${(r.v/max*100)}%" title="₹${r.v.toLocaleString('en-IN')}"></div></div>`).join('');
+    if(labels) labels.innerHTML = revData.map(r=>`<div style="flex:1;text-align:center;font-size:.65rem;color:var(--soft)">${r.m}</div>`).join('');
+  }
+  // Orders
+  const dot = document.getElementById('dash-orders-tbody');
+  if(dot) dot.innerHTML = demoOrders.slice(0,5).map(o=>`<tr>
+    <td style="color:var(--rg);font-weight:500">${o.id}</td>
+    <td>${o.product}</td><td>${o.customer}</td>
+    <td>${o.amount}</td>
+    <td><span class="bs bs-${o.status.toLowerCase()}">${o.status}</span></td>
+    <td style="color:var(--soft);font-size:.78rem">${o.date}</td>
+  </tr>`).join('');
+  const aot = document.getElementById('all-orders-tbody');
+  if(aot) aot.innerHTML = demoOrders.map(o=>`<tr>
+    <td style="color:var(--rg);font-weight:500">${o.id}</td>
+    <td>${o.product}</td><td>${o.customer}</td><td>${o.city}</td>
+    <td>${o.amount}</td>
+    <td><span class="bs bs-${o.status.toLowerCase()}">${o.status}</span></td>
+    <td style="color:var(--soft);font-size:.78rem">${o.date}</td>
+    <td><button style="background:var(--gold3);color:var(--gold);border:none;border-radius:7px;padding:.28rem .65rem;font-size:.72rem;cursor:pointer" onclick="showToast('Viewing order ${o.id}…')">View</button></td>
+  </tr>`).join('');
+  // Products
+  const tpg = document.getElementById('top-prod-grid');
+  if(tpg) tpg.innerHTML = demoProds.slice(0,4).map(p=>prodCardHTML(p)).join('');
+  const alg = document.getElementById('all-prod-grid');
+  if(alg) alg.innerHTML = demoProds.map(p=>prodCardHTML(p)).join('');
+  // Date
+  const sd = document.getElementById('seller-date-disp');
+  if(sd) sd.textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+
+function filterListings(search, status) {
+  let f = demoProds;
+  if(search) f = f.filter(p=>p.name.toLowerCase().includes(search.toLowerCase()));
+  if(status && status!=='') f = f.filter(p=>p.status===status);
+  const g = document.getElementById('all-prod-grid');
+  if(g) g.innerHTML = f.length ? f.map(p=>prodCardHTML(p)).join('') : '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--soft)">No products found</div>';
+}
+
+// ── PRODUCT FORM ──────────────────────────────────────────────
+function addTag(e) {
+  if(e.key!=='Enter') return; e.preventDefault();
+  const val = e.target.value.trim();
+  if(val && !tags.includes(val)) { tags.push(val); renderTags(); }
+  e.target.value = '';
+}
+function renderTags() {
+  document.getElementById('tag-chips').innerHTML = tags.map(t=>`<span class="t-chip">${t}<button onclick="removeTag('${t}')"></button></span>`).join('');
+}
+function removeTag(t) { const i=tags.indexOf(t); if(i>-1){tags.splice(i,1);renderTags();} }
+function fakeUpload() {
+  const preview = document.getElementById('img-preview');
+  if(preview.children.length>=8){showToast('Max 8 images');return;}
+  const icons=['️','','','','','','',''];
+  const d=document.createElement('div'); d.className='img-thumb';
+  d.innerHTML=`<span>${icons[preview.children.length]}</span><button class="img-del" onclick="this.parentElement.remove()"></button>`;
+  preview.appendChild(d); showToast('Photo uploaded! ');
+}
+function submitProduct() {
+  const name = document.getElementById('p-name').value.trim();
+  const price = document.getElementById('p-price').value.trim();
+  if(!name||!price){showToast('Please fill in product name and price ️');return;}
+  showToast(`"${name}" published! `);
+  resetForm();
+  setTimeout(()=>showTab('listings'),800);
+}
+function resetForm() {
+  ['p-name','p-desc','p-mrp','p-price','p-stock','p-wt','p-size'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  tags.length=0; renderTags();
+  document.getElementById('img-preview').innerHTML='';
+}
+
+// ── AUTH ──────────────────────────────────────────────────────
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id);}));
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim() || 'seller@example.com';
+  const isAdmin = email.toLowerCase().includes('admin');
+  const name = isAdmin ? 'Admin User' : 'Priya Sharma';
+  const role = isAdmin ? 'admin' : 'seller';
+  const shop = isAdmin ? '' : 'Priya Jumkas Crafts';
+  loginAs(name, role, shop);
+  closeModal('auth-modal');
+  showToast('Welcome back! ');
+  setTimeout(()=>{ buildNavbar('seller'); updateSellerView(); }, 100);
+}
+function doSellerRegister() {
+  const name = document.getElementById('reg-name').value.trim() || 'New Seller';
+  const shop = document.getElementById('reg-shop').value.trim() || 'My Jumka Shop';
+  loginAs(name, 'seller', shop);
+  closeModal('seller-reg-modal');
+  showToast('Seller account created! ');
+  setTimeout(()=>{ buildNavbar('seller'); updateSellerView(); }, 100);
+}
+
+function updateSellerView() {
+  const u = getUser();
+  const isSeller = u?.role === 'seller';
+  const isAdmin = u?.role === 'admin';
+  const hasDash = isSeller || isAdmin;
+
+  document.getElementById('seller-dashboard').style.display = hasDash ? 'block' : 'none';
+  document.getElementById('register-gate-section').style.display = (!u) ? 'none' : (!hasDash ? 'block' : 'none');
+  document.getElementById('hero-cta-guest').style.display = hasDash ? 'none' : 'block';
+  document.getElementById('hero-cta-seller').style.display = hasDash ? 'block' : 'none';
+
+  if(u) {
+    const sn = document.getElementById('seller-name-disp');
+    if(sn) sn.textContent = u.name.split(' ')[0];
+    const sa = document.getElementById('sett-avatar');
+    if(sa) sa.textContent = u.initials || u.name.slice(0,2).toUpperCase();
+  }
+  // Show register gate for logged-in buyers
+  const navSell = document.getElementById('nav-sell-link');
+  if(navSell) navSell.style.display = hasDash ? '' : 'none';
+  renderAll();
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  buildNavbar('seller');
+  updateSellerView();
+});
+function togglePw(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  inp.type = inp.type==='password' ? 'text' : 'password';
+  const icon = btn.querySelector('i');
+  if (icon) icon.className = inp.type==='text' ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+}
+</script>
+</body>
+</html>

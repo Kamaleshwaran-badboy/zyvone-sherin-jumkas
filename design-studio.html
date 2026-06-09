@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Design Studio – Sherin Jumkas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rg:#c9956b;--rg2:#e8b4a0;--rg3:#f5d5c8;
+  --gold:#c9a84c;--gold2:#e8d5a3;--gold3:#fdf6e3;
+  --pink:#e8a0b4;--pink2:#f5d0dc;--pink3:#fdf0f4;
+  --lav:#c4b0d8;--lav2:#e8dff0;
+  --ivory:#faf7f2;--cream:#f5efe8;--beige:#e8ddd0;
+  --dark:#2d1f1a;--mid:#6b4c3b;--soft:#a07860;
+  --white:#ffffff;
+  --shadow:0 8px 40px rgba(180,120,80,.13);
+  --shadow2:0 2px 16px rgba(180,120,80,.10);
+  --radius:18px;--radius2:12px;
+  --font-display:'Cormorant Garamond',serif;
+  --font-script:'Great Vibes',cursive;
+  --font-body:'Jost',sans-serif;
+  --transition:.35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--ivory);color:var(--dark);min-height:100vh;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:var(--font-body)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--ivory)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--rg),var(--gold));border-radius:3px}
+
+/* UTILITY */
+.flex{display:flex}.items-center{align-items:center}.w-full{width:100%}
+.text-center{text-align:center}.hidden{display:none!important}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.7rem;border-radius:50px;font-size:.9rem;font-weight:500;transition:var(--transition);letter-spacing:.04em}
+.btn-primary{background:linear-gradient(135deg,var(--rg),var(--gold));color:white;box-shadow:0 4px 20px rgba(201,149,107,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,149,107,.5)}
+.btn-outline{border:1.5px solid var(--rg);color:var(--rg);background:transparent}
+.btn-outline:hover{background:var(--rg);color:white}
+.btn-ghost{color:var(--mid);padding:.5rem 1rem}
+.btn-ghost:hover{color:var(--rg)}
+.btn-icon{width:2.4rem;height:2.4rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:var(--transition)}
+.btn-icon:hover{background:var(--pink3);color:var(--rg)}
+
+/* TYPOGRAPHY */
+.script{font-family:var(--font-script);color:var(--rg)}
+.label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:500}
+.badge{position:absolute;top:-6px;right:-6px;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;border-radius:50%;width:1.3rem;height:1.3rem;font-size:.68rem;display:flex;align-items:center;justify-content:center;font-weight:600}
+.tag{display:inline-block;padding:.2rem .7rem;border-radius:20px;font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.tag-ai{background:linear-gradient(135deg,var(--lav2),var(--pink3));color:#7a5c9a;border:1px solid var(--lav)}
+
+/* NAVBAR */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;transition:var(--transition)}
+#navbar.scrolled{background:rgba(250,247,242,.96);backdrop-filter:blur(20px);box-shadow:0 2px 30px rgba(180,120,80,.12)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{display:flex;flex-direction:column;line-height:1;flex-shrink:0}
+.nav-logo .script{font-size:2rem}
+.nav-logo .label{font-size:.58rem;margin-top:-.15rem}
+.nav-links{display:flex;gap:.1rem;align-items:center}
+.nav-link{padding:.5rem .75rem;font-size:.83rem;font-weight:500;color:var(--mid);border-radius:30px;transition:var(--transition);position:relative;white-space:nowrap}
+.nav-link:hover,.nav-link.active{color:var(--rg)}
+.nav-link.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;background:var(--rg);border-radius:50%}
+.nav-actions{display:flex;align-items:center;gap:.4rem;flex-shrink:0}
+.nav-search{display:flex;align-items:center;background:rgba(232,180,160,.15);border:1.5px solid rgba(232,180,160,.35);border-radius:30px;padding:.4rem .9rem;gap:.4rem;transition:var(--transition);max-width:180px}
+.nav-search:focus-within{background:white;border-color:var(--rg)}
+.nav-search input{border:none;background:transparent;outline:none;font-size:.83rem;font-family:var(--font-body);color:var(--dark);width:100%;min-width:0}
+.nav-search input::placeholder{color:var(--soft)}
+.hamburger{display:flex;flex-direction:column;gap:5px;padding:.5rem;cursor:pointer;flex-shrink:0}
+.hamburger span{display:block;width:22px;height:2px;background:var(--mid);border-radius:2px;transition:var(--transition)}
+.account-avatar{width:2.2rem;height:2.2rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+#account-menu{position:absolute;top:calc(100% + .5rem);right:0;background:white;border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.14);width:250px;z-index:2000;opacity:0;pointer-events:none;transform:translateY(-8px);transition:all .25s;border:1px solid var(--beige)}
+#account-menu.open{opacity:1;pointer-events:all;transform:translateY(0)}
+.acct-header{padding:1rem;border-bottom:1px solid var(--beige);display:flex;align-items:center;gap:.8rem}
+.acct-avatar-lg{width:2.4rem;height:2.4rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acct-name{font-weight:600;font-size:.88rem}
+.acct-role-badge{font-size:.67rem;background:var(--pink3);color:var(--rg);border-radius:10px;padding:.1rem .5rem;font-weight:500;display:inline-block;margin-top:.15rem}
+.acct-role-badge.seller{background:var(--gold3);color:var(--mid)}
+.acct-item{display:flex;align-items:center;gap:.7rem;padding:.65rem 1.1rem;font-size:.83rem;color:var(--mid);cursor:pointer;transition:var(--transition)}
+.acct-item:hover{background:var(--cream);color:var(--rg)}
+.acct-item i{width:.9rem;color:var(--soft);font-size:.82rem}
+.acct-divider{height:1px;background:var(--beige);margin:.25rem 0}
+.acct-switch{background:linear-gradient(135deg,var(--gold3),var(--pink3));margin:.4rem .8rem;border-radius:10px;padding:.55rem .9rem;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:.5rem;color:var(--mid);font-weight:500;border:none;width:calc(100% - 1.6rem)}
+
+/* MOBILE MENU */
+#mobile-menu{position:fixed;top:0;left:0;bottom:0;width:min(300px,82vw);background:var(--ivory);z-index:1200;transform:translateX(-100%);transition:transform .4s cubic-bezier(.4,0,.2,1);padding:4.5rem 1.5rem 2rem;display:flex;flex-direction:column;gap:.2rem;overflow-y:auto;box-shadow:4px 0 40px rgba(0,0,0,.18)}
+#mobile-menu.open{transform:translateX(0)}
+#mobile-menu-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1199;display:none}
+#mobile-menu-backdrop.open{display:block}
+.mobile-link{font-size:1rem;font-family:var(--font-body);font-weight:500;color:var(--dark);padding:.7rem .5rem;border-bottom:1px solid var(--beige);display:flex;align-items:center;gap:.6rem;transition:var(--transition)}
+.mobile-link:hover{color:var(--rg)}
+
+/* MISC */
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--rg),var(--gold));z-index:1001;width:0;transition:width .1s}
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:white;padding:.7rem 1.5rem;border-radius:30px;font-size:.88rem;z-index:3000;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* PAGE HERO */
+.studio-hero{background:linear-gradient(135deg,var(--pink3),var(--gold3),var(--lav2));padding:7rem 1.5rem 3rem;text-align:center;position:relative;overflow:hidden}
+.studio-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9956b' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.studio-hero .script{font-size:1.4rem;display:block;margin-bottom:.5rem}
+.studio-hero h1{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,4rem);font-weight:300;color:var(--dark)}
+.studio-hero h1 em{color:var(--rg);font-style:italic}
+.studio-hero p{color:var(--soft);font-size:.98rem;margin-top:.7rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+/* MODE TABS */
+.mode-tabs{max-width:1200px;margin:0 auto;padding:2.5rem 1.5rem 0;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.mode-tab{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.4rem 1.8rem;background:white;border:2px solid var(--beige);border-radius:20px;cursor:pointer;transition:var(--transition);text-align:center;min-width:140px;flex:1;max-width:200px;box-shadow:var(--shadow2)}
+.mode-tab:hover{border-color:var(--rg);transform:translateY(-4px);box-shadow:var(--shadow)}
+.mode-tab.active{border-color:var(--rg);background:linear-gradient(135deg,var(--rg3),var(--gold3));box-shadow:0 6px 25px rgba(201,149,107,.25)}
+.mode-tab .icon{font-size:2rem}
+.mode-tab .title{font-weight:600;font-size:.9rem;color:var(--dark)}
+.mode-tab .sub{font-size:.73rem;color:var(--soft);line-height:1.4}
+
+/* STUDIO CONTENT */
+.studio-content{max-width:1200px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+/* ─── AI PANEL ─── */
+.ai-panel{background:white;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.ai-panel-header{background:linear-gradient(135deg,#7a5c9a,#5c3b8a);padding:2rem;color:white}
+.ai-panel-header h2{font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:.3rem}
+.ai-panel-body{padding:2rem}
+.ai-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.ai-suggestion-tag{padding:.35rem .9rem;border-radius:25px;border:1.5px solid var(--lav);color:#7a5c9a;background:var(--lav2);font-size:.78rem;cursor:pointer;transition:var(--transition)}
+.ai-suggestion-tag:hover{background:#7a5c9a;color:white;border-color:#7a5c9a}
+.ai-prompt-box{display:flex;gap:.8rem;margin-top:.5rem;flex-wrap:wrap}
+.ai-prompt-box input{flex:1;min-width:200px;padding:.8rem 1.2rem;border:1.5px solid var(--beige);border-radius:14px;font-family:var(--font-body);font-size:.9rem;outline:none;transition:var(--transition)}
+.ai-prompt-box input:focus{border-color:var(--rg);box-shadow:0 0 0 3px rgba(201,149,107,.1)}
+.ai-output{margin-top:1.2rem;display:none;background:linear-gradient(135deg,var(--lav2),var(--pink3));border-radius:16px;padding:1.4rem;border:1px solid var(--lav)}
+.ai-style-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.7rem;margin-top:1rem}
+.ai-style-chip{background:white;border-radius:12px;padding:.8rem .7rem;text-align:center;cursor:pointer;border:1.5px solid var(--beige);transition:var(--transition);font-size:.78rem;color:var(--mid)}
+.ai-style-chip:hover{border-color:var(--rg);background:var(--pink3)}
+.ai-style-chip.sel{border-color:var(--rg);background:linear-gradient(135deg,var(--rg3),var(--gold3))}
+.ai-style-chip .ico{font-size:1.4rem;margin-bottom:.3rem}
+
+/* ─── UPLOAD PANEL ─── */
+.upload-panel{background:white;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.upload-panel-header{background:linear-gradient(135deg,#2d6a4f,#1b4332);padding:2rem;color:white}
+.upload-panel-header h2{font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:.3rem}
+.upload-zone{border:2.5px dashed var(--beige);border-radius:20px;padding:3rem 2rem;text-align:center;cursor:pointer;transition:var(--transition);margin-top:1.5rem;background:var(--ivory)}
+.upload-zone:hover{border-color:var(--rg);background:var(--pink3)}
+.upload-zone.drag{border-color:var(--rg);background:var(--rg3)}
+.upload-zone .icon{font-size:3rem;color:var(--beige);margin-bottom:1rem}
+.upload-zone:hover .icon{color:var(--rg)}
+.upload-types{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.upload-type-chip{padding:.3rem .8rem;border-radius:20px;background:var(--cream);color:var(--mid);font-size:.75rem;font-weight:500}
+.upload-preview{display:none;margin-top:1.5rem;padding:1.2rem;background:var(--cream);border-radius:16px}
+.upload-actions{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.2rem}
+.upload-action-btn{padding:1rem;border-radius:14px;border:1.5px solid var(--beige);background:white;color:var(--mid);cursor:pointer;transition:var(--transition);text-align:center;font-size:.82rem;font-weight:500}
+.upload-action-btn:hover{border-color:var(--rg);background:var(--pink3);color:var(--rg)}
+.upload-action-btn .ico{font-size:1.4rem;display:block;margin-bottom:.3rem}
+.upload-action-btn .title{font-weight:600;margin-bottom:.15rem}
+.upload-action-btn .sub{font-size:.72rem;color:var(--soft)}
+
+/* ─── MANUAL PANEL ─── */
+.manual-panel{background:white;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.manual-panel-header{background:linear-gradient(135deg,var(--dark),#3d2a20);padding:2rem;color:white}
+.manual-panel-header h2{font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:.3rem}
+.manual-steps{padding:2rem}
+.step-section{margin-bottom:2.2rem}
+.step-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:2px solid var(--cream)}
+.step-num{width:2rem;height:2rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-title{font-family:var(--font-display);font-size:1.15rem;font-weight:400;color:var(--dark)}
+.step-sub{font-size:.78rem;color:var(--soft);margin-left:.5rem}
+
+/* Option Grid — used across many steps */
+.opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:.6rem}
+.opt-grid.wide{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.opt-grid.narrow{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
+.opt-chip{border:1.5px solid var(--beige);border-radius:14px;padding:.7rem .5rem;text-align:center;cursor:pointer;transition:var(--transition);background:var(--ivory);position:relative}
+.opt-chip:hover{border-color:var(--rg);background:var(--pink3);transform:translateY(-2px)}
+.opt-chip.sel{border-color:var(--rg);background:linear-gradient(135deg,var(--rg3),var(--gold3));box-shadow:0 4px 15px rgba(201,149,107,.25)}
+.opt-chip .ico{font-size:1.5rem;margin-bottom:.3rem;display:block}
+.opt-chip .name{font-size:.74rem;font-weight:500;color:var(--dark);line-height:1.3}
+.opt-chip .detail{font-size:.66rem;color:var(--soft);margin-top:.15rem}
+
+/* Color swatches */
+.color-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+.color-swatch{width:2.4rem;height:2.4rem;border-radius:50%;cursor:pointer;transition:var(--transition);border:2.5px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.1);position:relative;flex-shrink:0}
+.color-swatch:hover{transform:scale(1.15)}
+.color-swatch.sel{border-color:var(--dark);transform:scale(1.2)}
+.color-swatch.sel::after{content:'';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:white;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+
+/* Size slider */
+.size-slider-wrap{display:flex;align-items:center;gap:1rem;padding:.5rem 0}
+.size-slider{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--beige);outline:none;cursor:pointer}
+.size-slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));cursor:pointer;box-shadow:0 2px 8px rgba(201,149,107,.5)}
+.size-val{font-weight:600;color:var(--rg);font-size:.9rem;min-width:3rem;text-align:right}
+.size-presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.size-preset{padding:.3rem .8rem;border-radius:20px;border:1.5px solid var(--beige);background:white;color:var(--mid);font-size:.78rem;cursor:pointer;transition:var(--transition)}
+.size-preset:hover,.size-preset.sel{border-color:var(--rg);background:var(--rg3);color:var(--rg)}
+
+/* Preview panel */
+.preview-panel{background:linear-gradient(135deg,var(--cream),var(--pink3));border-radius:20px;padding:2rem;margin-top:2rem;display:flex;gap:2rem;align-items:flex-start;flex-wrap:wrap}
+.preview-visual{width:160px;height:160px;background:white;border-radius:20px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:5rem;flex-shrink:0;position:relative}
+.preview-details{flex:1;min-width:200px}
+.preview-details h3{font-family:var(--font-display);font-size:1.4rem;margin-bottom:1rem}
+.preview-spec{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:.82rem}
+.preview-spec .key{color:var(--soft)}
+.preview-spec .val{color:var(--dark);font-weight:500}
+.preview-price{font-size:1.3rem;font-weight:600;color:var(--rg);margin-top:.8rem}
+.preview-actions{display:flex;gap:.7rem;margin-top:1rem;flex-wrap:wrap}
+
+/* ─── STYLIST PANEL ─── */
+.stylist-panel{background:white;border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.stylist-panel-header{background:linear-gradient(135deg,#b5451b,#8b1a1a);padding:2rem;color:white}
+.stylist-panel-header h2{font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:.3rem}
+.stylist-grid{padding:2rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.stylist-card{border:1.5px solid var(--beige);border-radius:18px;padding:1.4rem;transition:var(--transition);cursor:pointer}
+.stylist-card:hover{border-color:var(--rg);transform:translateY(-4px);box-shadow:var(--shadow)}
+.stylist-avatar{width:3.5rem;height:3.5rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-weight:700;font-size:1.1rem;display:flex;align-items:center;justify-content:center;margin-bottom:.8rem}
+.stylist-name{font-weight:600;margin-bottom:.2rem}
+.stylist-specialty{font-size:.78rem;color:var(--rg);font-weight:500;margin-bottom:.4rem}
+.stylist-info{font-size:.75rem;color:var(--soft);line-height:1.5;margin-bottom:.8rem}
+.stylist-rating{font-size:.78rem;color:var(--gold)}
+.stylist-badge{font-size:.7rem;padding:.15rem .5rem;background:var(--gold3);color:var(--gold);border-radius:10px;border:1px solid var(--gold2);margin-left:.4rem}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:white;border-radius:24px;padding:2rem;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.9);transition:transform .3s;position:relative}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--pink3);border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.82rem;font-weight:500;color:var(--mid);margin-bottom:.4rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.7rem 1rem;border:1.5px solid var(--beige);border-radius:10px;font-family:var(--font-body);font-size:.9rem;outline:none;transition:var(--transition)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--rg);box-shadow:0 0 0 3px rgba(201,149,107,.1)}
+.divider{display:flex;align-items:center;gap:1rem;margin:1rem 0;color:var(--soft);font-size:.8rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--beige)}
+.role-selector{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem}
+.role-btn{border:2px solid var(--beige);border-radius:14px;padding:1rem;text-align:center;cursor:pointer;transition:var(--transition);background:white}
+.role-btn:hover{border-color:var(--rg);background:var(--pink3)}
+.role-btn.selected{border-color:var(--rg);background:linear-gradient(135deg,var(--rg3),var(--gold3))}
+.role-btn i{font-size:1.4rem;color:var(--rg);margin-bottom:.3rem;display:block}
+.role-btn strong{display:block;font-size:.88rem;color:var(--dark);margin-bottom:.2rem}
+.role-btn span{font-size:.72rem;color:var(--soft)}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,.7);padding:3rem 1.5rem 2rem}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem;margin-bottom:2rem}
+.footer-brand .script{font-size:2rem;line-height:1}
+.footer-brand p{font-size:.82rem;line-height:1.7;margin-top:.8rem;max-width:260px}
+.footer-col h4{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.9);margin-bottom:1rem}
+.footer-col a{display:block;font-size:.82rem;padding:.22rem 0;transition:var(--transition)}
+.footer-col a:hover{color:var(--rg2)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.2rem;display:flex;justify-content:space-between;font-size:.78rem;flex-wrap:wrap;gap:.5rem}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.nav-links{display:none}.nav-search{display:none}}
+@media(max-width:768px){.opt-grid{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}.preview-panel{flex-direction:column}.upload-actions{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.mode-tabs{gap:.6rem}.mode-tab{min-width:0;padding:1rem}.mode-tab .icon{font-size:1.5rem}.opt-grid{grid-template-columns:repeat(3,1fr)}.stylist-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" style="background:rgba(250,247,242,.96);backdrop-filter:blur(20px);box-shadow:0 2px 30px rgba(180,120,80,.12)">
+  <div class="nav-inner">
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">
+      <span class="script">Sherin Jumkas</span>
+      <span class="label">Luxury Jewellery Marketplace</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="collections.html" class="nav-link">Collections</a>
+      <a href="design-studio.html" class="nav-link active">Design Studio</a>
+      <a href="admin.html" class="nav-link" id="nav-admin-link" data-page="admin" style="display:none"><i class="fa-solid fa-shield-halved" style="font-size:.78rem;margin-right:.2rem"></i>Admin</a>
+      <a href="seller.html" class="nav-link" id="nav-sell-link" style="display:none">Sell</a>
+    </div>
+    <div class="nav-search">
+      <i class="fa-solid fa-magnifying-glass" style="color:var(--soft);font-size:.85rem"></i>
+      <input type="text" placeholder="Search jumkas…"/>
+    </div>
+    <div class="nav-actions">
+      <div style="position:relative">
+        <a href="collections.html" class="btn-icon" title="Collections" style="color:var(--soft);display:inline-flex"><i class="fa-solid fa-bag-shopping" style="font-size:1.1rem"></i></a>
+      </div>
+      <button id="nav-login-btn" class="btn btn-primary" onclick="openModal('auth-modal')" style="padding:.5rem 1.1rem;font-size:.8rem"><i class="fa-regular fa-user" style="margin-right:.3rem"></i>Login</button>
+      <div id="nav-account-wrap" style="position:relative;display:none">
+        <div class="account-avatar" id="nav-avatar" onclick="toggleAccountMenu()">U</div>
+        <div id="account-menu">
+          <div class="acct-header">
+            <div class="acct-avatar-lg" id="acct-avatar-lg">U</div>
+            <div><div class="acct-name" id="acct-name">User</div><div class="acct-role-badge" id="acct-role-badge">Buyer</div></div>
+          </div>
+          <div class="acct-item" onclick="showToast('Go to collections to view cart')"><i class="fa-solid fa-box"></i> My Orders</div>
+          <div class="acct-divider"></div>
+          <div class="acct-item" style="color:#c62828" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket" style="color:#c62828"></i> Sign Out</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu-backdrop" onclick="toggleMobileMenu()"></div>
+<div id="mobile-menu">
+  <div style="display:flex;justify-content:space-between;align-items:center;position:absolute;top:0;left:0;right:0;padding:.9rem 1.2rem;border-bottom:1px solid var(--beige);background:var(--ivory)">
+    <span class="script" style="font-size:1.5rem;color:var(--rg)">Sherin Jumkas</span>
+    <button onclick="toggleMobileMenu()" style="font-size:1.1rem;background:var(--pink3);border:none;cursor:pointer;width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <a href="index.html" class="mobile-link"><i class="fa-solid fa-house" style="color:var(--rg)"></i>Home</a>
+  <a href="collections.html" class="mobile-link"><i class="fa-solid fa-gem" style="color:var(--rg)"></i>Collections</a>
+  <a href="design-studio.html" class="mobile-link"><i class="fa-solid fa-palette" style="color:var(--rg)"></i>Design Studio</a>
+  <a href="admin.html" class="mobile-link" id="mobile-admin-link" style="display:none"><i class="fa-solid fa-shield-halved" style="color:var(--rg)"></i>Admin Panel</a>
+  <div id="mobile-auth-section" style="margin-top:.8rem">
+    <button class="btn btn-primary w-full" style="justify-content:center" onclick="openModal('auth-modal');toggleMobileMenu()"><i class="fa-regular fa-user" style="margin-right:.4rem"></i>Login</button>
+  </div>
+  <div id="mobile-user-section" style="display:none;margin-top:.8rem;border-top:1px solid var(--beige);padding-top:.8rem">
+    <div style="display:flex;align-items:center;gap:.7rem;padding:.5rem 0;margin-bottom:.5rem">
+      <div class="account-avatar" style="width:2.2rem;height:2.2rem;font-size:.85rem" id="mobile-avatar">U</div>
+      <div><div style="font-weight:600;font-size:.88rem" id="mobile-user-name">User</div><div class="acct-role-badge" id="mobile-role-badge">Buyer</div></div>
+    </div>
+    <a href="#" class="mobile-link" onclick="logoutUser();toggleMobileMenu()" style="color:#c62828;font-size:.88rem"><i class="fa-solid fa-right-from-bracket" style="color:#c62828"></i>Sign Out</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="studio-hero">
+  <span class="script">Sherin Jumkas</span>
+  <h1>Custom Design <em>Studio</em></h1>
+  <p>Create your dream jumka with AI-powered tools, manual builder, or work with our expert stylists</p>
+  <div style="display:flex;gap:.8rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap">
+    <span class="tag tag-ai"><i class="fa-solid fa-sparkles"></i> AI Powered</span>
+    <span style="display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.6);padding:.3rem .9rem;border-radius:20px;font-size:.78rem;color:var(--mid);border:1px solid rgba(255,255,255,.8)"><i class="fa-solid fa-palette" style="color:var(--rg)"></i> 500+ Materials</span>
+    <span style="display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.6);padding:.3rem .9rem;border-radius:20px;font-size:.78rem;color:var(--mid);border:1px solid rgba(255,255,255,.8)"><i class="fa-solid fa-gem" style="color:var(--gold)"></i> 80+ Stone Types</span>
+    <span style="display:inline-flex;align-items:center;gap:.3rem;background:rgba(255,255,255,.6);padding:.3rem .9rem;border-radius:20px;font-size:.78rem;color:var(--mid);border:1px solid rgba(255,255,255,.8)"><i class="fa-solid fa-user-tie" style="color:var(--mid)"></i> Expert Stylists</span>
+  </div>
+</div>
+
+<!-- MODE TABS -->
+<div class="mode-tabs">
+  <div class="mode-tab active" onclick="setMode('ai')" id="tab-ai">
+    <div class="icon"></div>
+    <div class="title">AI Generator</div>
+    <div class="sub">Describe & let AI create</div>
+  </div>
+  <div class="mode-tab" onclick="setMode('upload')" id="tab-upload">
+    <div class="icon"></div>
+    <div class="title">Upload Image</div>
+    <div class="sub">Recreate from a photo</div>
+  </div>
+  <div class="mode-tab" onclick="setMode('manual')" id="tab-manual">
+    <div class="icon">️</div>
+    <div class="title">Manual Builder</div>
+    <div class="sub">Choose every detail</div>
+  </div>
+  <div class="mode-tab" onclick="setMode('stylist')" id="tab-stylist">
+    <div class="icon"></div>
+    <div class="title">Request Stylist</div>
+    <div class="sub">Chat with our experts</div>
+  </div>
+</div>
+
+<!-- STUDIO CONTENT -->
+<div class="studio-content">
+
+  <!-- ═══ AI PANEL ═══ -->
+  <div id="panel-ai">
+    <div class="ai-panel">
+      <div class="ai-panel-header">
+        <h2> AI Design <em style="font-style:italic;color:var(--lav2)">Generator</em></h2>
+        <p style="color:rgba(255,255,255,.65);font-size:.88rem;margin-top:.3rem">Describe your dream jumka and our AI brings it to life</p>
+      </div>
+      <div class="ai-panel-body">
+        <p style="font-size:.85rem;color:var(--soft);margin-bottom:.5rem"><i class="fa-solid fa-lightbulb" style="color:var(--gold)"></i> Try one of these popular prompts:</p>
+        <div class="ai-tags">
+          <span class="ai-suggestion-tag" onclick="fillPrompt(this)">Gold temple jumka with ruby stones</span>
+          <span class="ai-suggestion-tag" onclick="fillPrompt(this)">Oxidized peacock jumka with turquoise</span>
+          <span class="ai-suggestion-tag" onclick="fillPrompt(this)">Bridal kundan chandbali in pink and gold</span>
+          <span class="ai-suggestion-tag" onclick="fillPrompt(this)">Minimalist silver stud jumka for daily wear</span>
+          <span class="ai-suggestion-tag" onclick="fillPrompt(this)">Meenakari drop earrings in green and gold</span>
+          <span class="ai-suggestion-tag" onclick="fillPrompt(this)">Boho tribal jumka with shells and beads</span>
+          <span class="ai-suggestion-tag" onclick="fillPrompt(this)">Contemporary rose gold ear cuff jumka</span>
+          <span class="ai-suggestion-tag" onclick="fillPrompt(this)">Pearl cluster chandbali for wedding</span>
+        </div>
+        <div class="ai-prompt-box">
+          <input type="text" id="ai-prompt-input" placeholder="e.g. 22K gold bridal chandbali with ruby stone and peacock design…"/>
+          <button class="btn btn-primary" onclick="runAIGenerate()"><i class="fa-solid fa-sparkles"></i> Generate</button>
+        </div>
+
+        <div style="margin-top:1.5rem">
+          <p style="font-size:.82rem;font-weight:600;color:var(--dark);margin-bottom:.6rem"><i class="fa-solid fa-sliders" style="color:var(--rg);margin-right:.3rem"></i>Refine your style:</p>
+          <div class="ai-style-grid">
+            <div class="ai-style-chip" onclick="toggleAiStyle(this,'Traditional')"><div class="ico">️</div>Traditional</div>
+            <div class="ai-style-chip" onclick="toggleAiStyle(this,'Bridal')"><div class="ico"></div>Bridal</div>
+            <div class="ai-style-chip" onclick="toggleAiStyle(this,'Festive')"><div class="ico"></div>Festive</div>
+            <div class="ai-style-chip" onclick="toggleAiStyle(this,'Contemporary')"><div class="ico"></div>Contemporary</div>
+            <div class="ai-style-chip" onclick="toggleAiStyle(this,'Minimalist')"><div class="ico"></div>Minimalist</div>
+            <div class="ai-style-chip" onclick="toggleAiStyle(this,'Boho')"><div class="ico"></div>Boho</div>
+            <div class="ai-style-chip" onclick="toggleAiStyle(this,'Royal')"><div class="ico"></div>Royal</div>
+            <div class="ai-style-chip" onclick="toggleAiStyle(this,'Office Wear')"><div class="ico"></div>Office Wear</div>
+          </div>
+        </div>
+
+        <div class="ai-output" id="ai-output"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ UPLOAD PANEL ═══ -->
+  <div id="panel-upload" style="display:none">
+    <div class="upload-panel">
+      <div class="upload-panel-header">
+        <h2> Upload <em style="font-style:italic;color:#86efac">Inspiration</em></h2>
+        <p style="color:rgba(255,255,255,.65);font-size:.88rem;margin-top:.3rem">Upload a photo and our AI recreates the jumka design for you</p>
+      </div>
+      <div style="padding:2rem">
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" ondragleave="handleDragLeave(event)">
+          <div class="icon"><i class="fa-solid fa-cloud-arrow-up" style="color:var(--beige)"></i></div>
+          <p style="font-weight:600;color:var(--dark);margin-bottom:.3rem">Drop your image here or click to browse</p>
+          <p style="font-size:.82rem;color:var(--soft)">Upload a reference photo — magazine cut, screenshot, or your own jewellery</p>
+          <div class="upload-types">
+            <span class="upload-type-chip">JPG</span>
+            <span class="upload-type-chip">PNG</span>
+            <span class="upload-type-chip">WEBP</span>
+            <span class="upload-type-chip">HEIC</span>
+            <span class="upload-type-chip">Max 10MB</span>
+          </div>
+        </div>
+        <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleFileSelect(event)"/>
+
+        <div class="upload-preview" id="upload-preview">
+          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+            <div id="preview-thumb" style="width:80px;height:80px;border-radius:12px;overflow:hidden;flex-shrink:0;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:2.5rem"></div>
+            <div style="flex:1">
+              <div style="font-weight:600;margin-bottom:.2rem" id="preview-filename">image.jpg</div>
+              <div style="font-size:.78rem;color:var(--soft)" id="preview-filesize">—</div>
+              <div style="display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap">
+                <button class="btn btn-primary" style="font-size:.8rem;padding:.45rem 1rem" onclick="analyzeUpload()"><i class="fa-solid fa-magnifying-glass-plus"></i> Analyse Design</button>
+                <button class="btn btn-outline" style="font-size:.8rem;padding:.45rem 1rem" onclick="resetUpload()"><i class="fa-solid fa-rotate-left"></i> Change</button>
+              </div>
+            </div>
+          </div>
+          <div id="analyse-output" style="margin-top:1.2rem;display:none;background:white;border-radius:12px;padding:1rem;font-size:.85rem;color:var(--mid)"></div>
+        </div>
+
+        <div class="upload-actions" style="margin-top:1.5rem">
+          <div class="upload-action-btn" onclick="showToast('Open camera — works on mobile devices')">
+            <span class="ico"></span>
+            <div class="title">Take a Photo</div>
+            <div class="sub">Use your camera directly</div>
+          </div>
+          <div class="upload-action-btn" onclick="showToast('Pinterest import coming soon!')">
+            <span class="ico" style="color:#e60023"></span>
+            <div class="title">From Pinterest</div>
+            <div class="sub">Paste a Pinterest link</div>
+          </div>
+          <div class="upload-action-btn" onclick="showToast('Instagram import coming soon!')">
+            <span class="ico"></span>
+            <div class="title">From Instagram</div>
+            <div class="sub">Paste a post link</div>
+          </div>
+          <div class="upload-action-btn" onclick="showToast('Google Image import coming soon!')">
+            <span class="ico"></span>
+            <div class="title">From Google</div>
+            <div class="sub">Paste an image URL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ MANUAL PANEL ═══ -->
+  <div id="panel-manual" style="display:none">
+    <div class="manual-panel">
+      <div class="manual-panel-header">
+        <h2>️ Manual <em style="font-style:italic;color:var(--rg2)">Builder</em></h2>
+        <p style="color:rgba(255,255,255,.55);font-size:.88rem;margin-top:.3rem">Choose every detail — base, metal, stones, finish and more</p>
+      </div>
+      <div class="manual-steps">
+
+        <!-- STEP 1: Jumka Style / Base Shape -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">1</div>
+            <div class="step-title">Base Style & Shape</div>
+            <span class="step-sub">Choose your jumka type</span>
+          </div>
+          <div class="opt-grid wide" id="step-base">
+            <div class="opt-chip" onclick="selectOpt('base',this,'Classic Bell')"><span class="ico"></span><span class="name">Classic Bell</span><span class="detail">Traditional dome</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Chandbali')"><span class="ico"></span><span class="name">Chandbali</span><span class="detail">Crescent moon</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Jhumka Flat')"><span class="ico">⭕</span><span class="name">Jhumka Flat</span><span class="detail">Flat disc base</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Drop / Dangle')"><span class="ico"></span><span class="name">Drop / Dangle</span><span class="detail">Elongated hang</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Stud Jumka')"><span class="ico"></span><span class="name">Stud Jumka</span><span class="detail">Stud + bell</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Ear Cuff')"><span class="ico"></span><span class="name">Ear Cuff</span><span class="detail">Cuff + charm</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Cluster')"><span class="ico">️</span><span class="name">Cluster</span><span class="detail">Multi-drop</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Tassel')"><span class="ico"></span><span class="name">Tassel</span><span class="detail">Fringe drops</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Hoop Jumka')"><span class="ico">⭕</span><span class="name">Hoop Jumka</span><span class="detail">Hoop with bell</span></div>
+            <div class="opt-chip" onclick="selectOpt('base',this,'Layered')"><span class="ico"></span><span class="name">Layered</span><span class="detail">Multi-tier</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Metal Type -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">2</div>
+            <div class="step-title">Metal & Material</div>
+            <span class="step-sub">Primary base material</span>
+          </div>
+          <div class="opt-grid wide" id="step-metal">
+            <div class="opt-chip" onclick="selectOpt('metal',this,'22K Gold')"><span class="ico"></span><span class="name">22K Gold</span><span class="detail">Pure gold</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'18K Gold')"><span class="ico"></span><span class="name">18K Gold</span><span class="detail">Strong alloy</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Gold Plated')"><span class="ico"></span><span class="name">Gold Plated</span><span class="detail">Brass + gold</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Rose Gold')"><span class="ico"></span><span class="name">Rose Gold</span><span class="detail">Warm pink hue</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Sterling Silver')"><span class="ico"></span><span class="name">Sterling Silver</span><span class="detail">925 silver</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Oxidized Silver')"><span class="ico"></span><span class="name">Oxidized Silver</span><span class="detail">Dark antique</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'White Gold')"><span class="ico"></span><span class="name">White Gold</span><span class="detail">Rhodium plate</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Brass')"><span class="ico"></span><span class="name">Brass</span><span class="detail">Affordable base</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Copper')"><span class="ico"></span><span class="name">Copper</span><span class="detail">Warm reddish</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Platinum')"><span class="ico">⬜</span><span class="name">Platinum</span><span class="detail">Premium white</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Terracotta')"><span class="ico"></span><span class="name">Terracotta</span><span class="detail">Clay earthy</span></div>
+            <div class="opt-chip" onclick="selectOpt('metal',this,'Wooden')"><span class="ico">🪵</span><span class="name">Wooden</span><span class="detail">Eco-friendly</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 3: Stone Type -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">3</div>
+            <div class="step-title">Stones & Gems</div>
+            <span class="step-sub">Primary stone (pick up to 2)</span>
+          </div>
+          <div class="opt-grid wide" id="step-stone">
+            <div class="opt-chip" onclick="selectOpt('stone',this,'No Stone')"><span class="ico">⬜</span><span class="name">No Stone</span><span class="detail">Plain metal</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Ruby')"><span class="ico"></span><span class="name">Ruby</span><span class="detail">Deep red</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Emerald')"><span class="ico"></span><span class="name">Emerald</span><span class="detail">Rich green</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Sapphire')"><span class="ico"></span><span class="name">Sapphire</span><span class="detail">Royal blue</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Diamond')"><span class="ico"></span><span class="name">Diamond</span><span class="detail">White sparkle</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Pearl')"><span class="ico"></span><span class="name">Pearl</span><span class="detail">Lustrous white</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Turquoise')"><span class="ico"></span><span class="name">Turquoise</span><span class="detail">Sky blue</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Amethyst')"><span class="ico"></span><span class="name">Amethyst</span><span class="detail">Purple gem</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Coral')"><span class="ico">🪸</span><span class="name">Coral</span><span class="detail">Orange-red</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Kundan')"><span class="ico"></span><span class="name">Kundan</span><span class="detail">Foil-set</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Polki')"><span class="ico"></span><span class="name">Polki</span><span class="detail">Uncut diamond</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Tanzanite')"><span class="ico">🫐</span><span class="name">Tanzanite</span><span class="detail">Blue-violet</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Topaz')"><span class="ico"></span><span class="name">Topaz</span><span class="detail">Sky to orange</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Garnet')"><span class="ico">️</span><span class="name">Garnet</span><span class="detail">Deep crimson</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Opal')"><span class="ico"></span><span class="name">Opal</span><span class="detail">Rainbow play</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Onyx')"><span class="ico">⬛</span><span class="name">Onyx</span><span class="detail">Jet black</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Rose Quartz')"><span class="ico"></span><span class="name">Rose Quartz</span><span class="detail">Blush pink</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Lapis Lazuli')"><span class="ico"></span><span class="name">Lapis Lazuli</span><span class="detail">Deep blue</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Moonstone')"><span class="ico"></span><span class="name">Moonstone</span><span class="detail">Glowing white</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Citrine')"><span class="ico"></span><span class="name">Citrine</span><span class="detail">Golden yellow</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Jade')"><span class="ico"></span><span class="name">Jade</span><span class="detail">Lush green</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Aquamarine')"><span class="ico"></span><span class="name">Aquamarine</span><span class="detail">Ocean blue</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Peridot')"><span class="ico"></span><span class="name">Peridot</span><span class="detail">Lime green</span></div>
+            <div class="opt-chip" onclick="selectOpt('stone',this,'Zircon')"><span class="ico"></span><span class="name">Zircon</span><span class="detail">Brilliant clear</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Stone Setting -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">4</div>
+            <div class="step-title">Stone Setting Style</div>
+            <span class="step-sub">How the stone is held</span>
+          </div>
+          <div class="opt-grid" id="step-setting">
+            <div class="opt-chip" onclick="selectOpt('setting',this,'Prong Set')"><span class="ico">️</span><span class="name">Prong Set</span><span class="detail">Claw holds</span></div>
+            <div class="opt-chip" onclick="selectOpt('setting',this,'Bezel Set')"><span class="ico"></span><span class="name">Bezel Set</span><span class="detail">Metal rim</span></div>
+            <div class="opt-chip" onclick="selectOpt('setting',this,'Pave Set')"><span class="ico">🫧</span><span class="name">Pavé</span><span class="detail">Stone bed</span></div>
+            <div class="opt-chip" onclick="selectOpt('setting',this,'Channel Set')"><span class="ico"></span><span class="name">Channel</span><span class="detail">Rail groove</span></div>
+            <div class="opt-chip" onclick="selectOpt('setting',this,'Kundan Set')"><span class="ico"></span><span class="name">Kundan</span><span class="detail">Foil embed</span></div>
+            <div class="opt-chip" onclick="selectOpt('setting',this,'Flush Set')"><span class="ico">⬛</span><span class="name">Flush Set</span><span class="detail">Stone level</span></div>
+            <div class="opt-chip" onclick="selectOpt('setting',this,'Cluster Set')"><span class="ico">️</span><span class="name">Cluster</span><span class="detail">Group set</span></div>
+            <div class="opt-chip" onclick="selectOpt('setting',this,'Tension Set')"><span class="ico"></span><span class="name">Tension</span><span class="detail">Spring hold</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 5: Surface Finish & Texture -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">5</div>
+            <div class="step-title">Surface Finish & Texture</div>
+            <span class="step-sub">Metal surface treatment</span>
+          </div>
+          <div class="opt-grid wide" id="step-finish">
+            <div class="opt-chip" onclick="selectOpt('finish',this,'High Polish')"><span class="ico"></span><span class="name">High Polish</span><span class="detail">Mirror shine</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Matte')"><span class="ico"></span><span class="name">Matte</span><span class="detail">Flat no shine</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Antique')"><span class="ico"></span><span class="name">Antique</span><span class="detail">Aged patina</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Hammered')"><span class="ico"></span><span class="name">Hammered</span><span class="detail">Texture dents</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Satin')"><span class="ico"></span><span class="name">Satin</span><span class="detail">Soft sheen</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Engraved')"><span class="ico">️</span><span class="name">Engraved</span><span class="detail">Carved design</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Filigree')"><span class="ico">️</span><span class="name">Filigree</span><span class="detail">Wire lacework</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Meenakari')"><span class="ico"></span><span class="name">Meenakari</span><span class="detail">Enamel colour</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Rhodium')"><span class="ico"></span><span class="name">Rhodium</span><span class="detail">White protect</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Oxidized Dark')"><span class="ico"></span><span class="name">Oxidized Dark</span><span class="detail">Black patina</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Brushed')"><span class="ico">🪮</span><span class="name">Brushed</span><span class="detail">Linear grain</span></div>
+            <div class="opt-chip" onclick="selectOpt('finish',this,'Granulated')"><span class="ico"></span><span class="name">Granulated</span><span class="detail">Tiny beads</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 6: Enamel / Meenakari Colour -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">6</div>
+            <div class="step-title">Enamel & Colour Accents</div>
+            <span class="step-sub">Optional colour work</span>
+          </div>
+          <div style="margin-bottom:.8rem">
+            <p style="font-size:.8rem;color:var(--soft);margin-bottom:.6rem">Primary enamel colour (optional):</p>
+            <div class="color-grid" id="step-color">
+              <div class="color-swatch sel" style="background:#c9a84c" onclick="selectColor(this,'Classic Gold')" title="Classic Gold"></div>
+              <div class="color-swatch" style="background:#e84393" onclick="selectColor(this,'Rose Pink')" title="Rose Pink"></div>
+              <div class="color-swatch" style="background:#2e7d32" onclick="selectColor(this,'Emerald Green')" title="Emerald Green"></div>
+              <div class="color-swatch" style="background:#1565c0" onclick="selectColor(this,'Royal Blue')" title="Royal Blue"></div>
+              <div class="color-swatch" style="background:#c62828" onclick="selectColor(this,'Deep Red')" title="Deep Red"></div>
+              <div class="color-swatch" style="background:#6a1b9a" onclick="selectColor(this,'Purple')" title="Purple"></div>
+              <div class="color-swatch" style="background:#e65100" onclick="selectColor(this,'Orange')" title="Orange"></div>
+              <div class="color-swatch" style="background:#00838f" onclick="selectColor(this,'Teal')" title="Teal"></div>
+              <div class="color-swatch" style="background:#f5f5f5;border:1px solid var(--beige)" onclick="selectColor(this,'White')" title="White"></div>
+              <div class="color-swatch" style="background:#212121" onclick="selectColor(this,'Black')" title="Black"></div>
+              <div class="color-swatch" style="background:#4dd0e1" onclick="selectColor(this,'Turquoise')" title="Turquoise"></div>
+              <div class="color-swatch" style="background:#f48fb1" onclick="selectColor(this,'Blush Pink')" title="Blush Pink"></div>
+              <div class="color-swatch" style="background:#a5d6a7" onclick="selectColor(this,'Mint Green')" title="Mint Green"></div>
+              <div class="color-swatch" style="background:#ffcc80" onclick="selectColor(this,'Peach')" title="Peach"></div>
+              <div class="color-swatch" style="background:#b0bec5" onclick="selectColor(this,'Silver Grey')" title="Silver Grey"></div>
+              <div class="color-swatch" style="background:#ffe0b2" onclick="selectColor(this,'Cream')" title="Cream"></div>
+            </div>
+          </div>
+          <div style="margin-top:.8rem">
+            <p style="font-size:.8rem;color:var(--soft);margin-bottom:.6rem">Enamel work style:</p>
+            <div class="opt-grid narrow" id="step-enamel">
+              <div class="opt-chip" onclick="selectOpt('enamel',this,'None')"><span class="ico">⬜</span><span class="name">None</span></div>
+              <div class="opt-chip" onclick="selectOpt('enamel',this,'Full Fill')"><span class="ico"></span><span class="name">Full Fill</span></div>
+              <div class="opt-chip" onclick="selectOpt('enamel',this,'Border')"><span class="ico">⬛</span><span class="name">Border</span></div>
+              <div class="opt-chip" onclick="selectOpt('enamel',this,'Floral')"><span class="ico"></span><span class="name">Floral</span></div>
+              <div class="opt-chip" onclick="selectOpt('enamel',this,'Peacock')"><span class="ico"></span><span class="name">Peacock</span></div>
+              <div class="opt-chip" onclick="selectOpt('enamel',this,'Geometric')"><span class="ico"></span><span class="name">Geometric</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 7: Motif / Design Pattern -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">7</div>
+            <div class="step-title">Motif & Design Pattern</div>
+            <span class="step-sub">Carved or embossed pattern</span>
+          </div>
+          <div class="opt-grid wide" id="step-motif">
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Plain')"><span class="ico">⬜</span><span class="name">Plain</span><span class="detail">No motif</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Floral')"><span class="ico"></span><span class="name">Floral</span><span class="detail">Flower vine</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Peacock')"><span class="ico"></span><span class="name">Peacock</span><span class="detail">Classic bird</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Lotus')"><span class="ico">🪷</span><span class="name">Lotus</span><span class="detail">Sacred flower</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Leaf')"><span class="ico"></span><span class="name">Leaf</span><span class="detail">Nature motif</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Paisley')"><span class="ico"></span><span class="name">Paisley</span><span class="detail">Mango shape</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Temple Arch')"><span class="ico">️</span><span class="name">Temple Arch</span><span class="detail">Gopuram style</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Geometric')"><span class="ico"></span><span class="name">Geometric</span><span class="detail">Shapes grid</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Tribal')"><span class="ico"></span><span class="name">Tribal</span><span class="detail">Ethnic lines</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Butterfly')"><span class="ico"></span><span class="name">Butterfly</span><span class="detail">Wings charm</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Bird')"><span class="ico"></span><span class="name">Bird</span><span class="detail">Sparrow motif</span></div>
+            <div class="opt-chip" onclick="selectOpt('motif',this,'Mandala')"><span class="ico"></span><span class="name">Mandala</span><span class="detail">Sacred circle</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 8: Additional Elements -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">8</div>
+            <div class="step-title">Additional Elements</div>
+            <span class="step-sub">Add on details (multi-select)</span>
+          </div>
+          <div class="opt-grid wide" id="step-extras">
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Ghungru Bells')"><span class="ico"></span><span class="name">Ghungru Bells</span><span class="detail">Tinkling drops</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Seed Beads')"><span class="ico">🫙</span><span class="name">Seed Beads</span><span class="detail">Tiny beads</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Tassels')"><span class="ico"></span><span class="name">Tassels</span><span class="detail">Silk threads</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Chains')"><span class="ico">️</span><span class="name">Chains</span><span class="detail">Hanging links</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Charms')"><span class="ico"></span><span class="name">Charms</span><span class="detail">Lucky drops</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Pearl Drops')"><span class="ico"></span><span class="name">Pearl Drops</span><span class="detail">Dangling pearl</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Thread Work')"><span class="ico"></span><span class="name">Thread Work</span><span class="detail">Silk thread</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Feathers')"><span class="ico">🪶</span><span class="name">Feathers</span><span class="detail">Boho style</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Shell Pieces')"><span class="ico"></span><span class="name">Shell Pieces</span><span class="detail">Beach vibe</span></div>
+            <div class="opt-chip" onclick="toggleMulti(this,'extras','Resin Drops')"><span class="ico"></span><span class="name">Resin Drops</span><span class="detail">Coloured drop</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 9: Earring Hook / Closure -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">9</div>
+            <div class="step-title">Hook & Closure Type</div>
+            <span class="step-sub">How it attaches to the ear</span>
+          </div>
+          <div class="opt-grid wide" id="step-hook">
+            <div class="opt-chip" onclick="selectOpt('hook',this,'Fish Hook')"><span class="ico"></span><span class="name">Fish Hook</span><span class="detail">Standard wire</span></div>
+            <div class="opt-chip" onclick="selectOpt('hook',this,'Screw Back')"><span class="ico"></span><span class="name">Screw Back</span><span class="detail">Threaded lock</span></div>
+            <div class="opt-chip" onclick="selectOpt('hook',this,'Push Back')"><span class="ico"></span><span class="name">Push Back</span><span class="detail">Butterfly post</span></div>
+            <div class="opt-chip" onclick="selectOpt('hook',this,'Lever Back')"><span class="ico"></span><span class="name">Lever Back</span><span class="detail">Snap close</span></div>
+            <div class="opt-chip" onclick="selectOpt('hook',this,'Clip On')"><span class="ico"></span><span class="name">Clip On</span><span class="detail">No piercing</span></div>
+            <div class="opt-chip" onclick="selectOpt('hook',this,'Stud Post')"><span class="ico"></span><span class="name">Stud Post</span><span class="detail">Straight post</span></div>
+            <div class="opt-chip" onclick="selectOpt('hook',this,'Huggie Hoop')"><span class="ico">⭕</span><span class="name">Huggie Hoop</span><span class="detail">Tight hoop</span></div>
+            <div class="opt-chip" onclick="selectOpt('hook',this,'French Wire')"><span class="ico"></span><span class="name">French Wire</span><span class="detail">Curved wire</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 10: Size -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">10</div>
+            <div class="step-title">Size & Weight</div>
+            <span class="step-sub">Dimensions and feel</span>
+          </div>
+          <p style="font-size:.82rem;color:var(--soft);margin-bottom:.7rem">Overall drop length (bell to tip):</p>
+          <div class="size-slider-wrap">
+            <span style="font-size:.78rem;color:var(--soft)">1 cm</span>
+            <input type="range" min="1" max="10" value="4" step="0.5" class="size-slider" id="size-slider" oninput="updateSize(this.value)"/>
+            <span style="font-size:.78rem;color:var(--soft)">10 cm</span>
+            <span class="size-val" id="size-val">4 cm</span>
+          </div>
+          <div class="size-presets">
+            <span class="size-preset sel" onclick="setSize(this,2)">Tiny — 2 cm</span>
+            <span class="size-preset" onclick="setSize(this,3.5)">Small — 3.5 cm</span>
+            <span class="size-preset" onclick="setSize(this,5)">Medium — 5 cm</span>
+            <span class="size-preset" onclick="setSize(this,7)">Large — 7 cm</span>
+            <span class="size-preset" onclick="setSize(this,9)">Statement — 9 cm</span>
+          </div>
+          <p style="font-size:.82rem;color:var(--soft);margin-top:1.2rem;margin-bottom:.7rem">Weight preference:</p>
+          <div class="opt-grid narrow" id="step-weight">
+            <div class="opt-chip" onclick="selectOpt('weight',this,'Ultra Light')"><span class="ico">🪶</span><span class="name">Ultra Light</span><span class="detail">&lt; 5g</span></div>
+            <div class="opt-chip sel" onclick="selectOpt('weight',this,'Light')"><span class="ico">️</span><span class="name">Light</span><span class="detail">5–10g</span></div>
+            <div class="opt-chip" onclick="selectOpt('weight',this,'Medium')"><span class="ico">️</span><span class="name">Medium</span><span class="detail">10–20g</span></div>
+            <div class="opt-chip" onclick="selectOpt('weight',this,'Heavy')"><span class="ico">️</span><span class="name">Heavy</span><span class="detail">20g+</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 11: Occasion -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">11</div>
+            <div class="step-title">Occasion & Purpose</div>
+            <span class="step-sub">When will you wear it?</span>
+          </div>
+          <div class="opt-grid wide" id="step-occasion">
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Daily Wear')"><span class="ico">️</span><span class="name">Daily Wear</span><span class="detail">Everyday comfort</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Office')"><span class="ico"></span><span class="name">Office</span><span class="detail">Professional look</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Festive')"><span class="ico"></span><span class="name">Festive</span><span class="detail">Diwali / Puja</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Bridal')"><span class="ico"></span><span class="name">Bridal</span><span class="detail">Wedding day</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Engagement')"><span class="ico"></span><span class="name">Engagement</span><span class="detail">Ring ceremony</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Reception')"><span class="ico"></span><span class="name">Reception</span><span class="detail">Evening gala</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Party')"><span class="ico"></span><span class="name">Party</span><span class="detail">Night out</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Temple Visit')"><span class="ico"></span><span class="name">Temple</span><span class="detail">Sacred wear</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Gift')"><span class="ico"></span><span class="name">Gift</span><span class="detail">For someone</span></div>
+            <div class="opt-chip" onclick="selectOpt('occasion',this,'Photoshoot')"><span class="ico"></span><span class="name">Photoshoot</span><span class="detail">Camera ready</span></div>
+          </div>
+        </div>
+
+        <!-- STEP 12: Budget -->
+        <div class="step-section">
+          <div class="step-header">
+            <div class="step-num">12</div>
+            <div class="step-title">Budget Range</div>
+            <span class="step-sub">Your investment in this piece</span>
+          </div>
+          <div class="opt-grid" id="step-budget">
+            <div class="opt-chip" onclick="selectOpt('budget',this,'Under ₹500')"><span class="ico"></span><span class="name">Under ₹500</span><span class="detail">Budget friendly</span></div>
+            <div class="opt-chip" onclick="selectOpt('budget',this,'₹500–1,500')"><span class="ico"></span><span class="name">₹500–1,500</span><span class="detail">Mid range</span></div>
+            <div class="opt-chip" onclick="selectOpt('budget',this,'₹1,500–3,000')"><span class="ico"></span><span class="name">₹1,500–3K</span><span class="detail">Premium</span></div>
+            <div class="opt-chip" onclick="selectOpt('budget',this,'₹3,000–8,000')"><span class="ico"></span><span class="name">₹3K–8K</span><span class="detail">Luxury</span></div>
+            <div class="opt-chip" onclick="selectOpt('budget',this,'Above ₹8,000')"><span class="ico"></span><span class="name">Above ₹8K</span><span class="detail">Fine jewellery</span></div>
+          </div>
+        </div>
+
+        <!-- PREVIEW + SUBMIT -->
+        <div class="preview-panel">
+          <div class="preview-visual" id="preview-icon-wrap">
+            <span id="preview-icon" style="font-size:5rem"></span>
+          </div>
+          <div class="preview-details">
+            <h3><i class="fa-solid fa-eye" style="color:var(--rg);margin-right:.4rem;font-size:1rem"></i>Your Design Preview</h3>
+            <div class="preview-spec"><span class="key">Base Style</span><span class="val" id="pv-base">—</span></div>
+            <div class="preview-spec"><span class="key">Metal</span><span class="val" id="pv-metal">—</span></div>
+            <div class="preview-spec"><span class="key">Stone</span><span class="val" id="pv-stone">—</span></div>
+            <div class="preview-spec"><span class="key">Setting</span><span class="val" id="pv-setting">—</span></div>
+            <div class="preview-spec"><span class="key">Finish</span><span class="val" id="pv-finish">—</span></div>
+            <div class="preview-spec"><span class="key">Motif</span><span class="val" id="pv-motif">—</span></div>
+            <div class="preview-spec"><span class="key">Size</span><span class="val" id="pv-size">4 cm</span></div>
+            <div class="preview-spec"><span class="key">Occasion</span><span class="val" id="pv-occasion">—</span></div>
+            <div class="preview-spec"><span class="key">Budget</span><span class="val" id="pv-budget">—</span></div>
+            <div class="preview-spec" id="pv-extras-row" style="display:none"><span class="key">Extras</span><span class="val" id="pv-extras">—</span></div>
+            <div class="preview-actions">
+              <button class="btn btn-primary" style="font-size:.88rem;padding:.6rem 1.4rem" onclick="submitManualDesign()"><i class="fa-solid fa-paper-plane"></i> Request Quote</button>
+              <button class="btn btn-outline" style="font-size:.88rem;padding:.6rem 1.2rem" onclick="saveDesign()"><i class="fa-solid fa-floppy-disk"></i> Save Design</button>
+              <button class="btn btn-ghost" style="font-size:.84rem" onclick="resetManual()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /manual-steps -->
+    </div>
+  </div>
+
+  <!-- ═══ STYLIST PANEL ═══ -->
+  <div id="panel-stylist" style="display:none">
+    <div class="stylist-panel">
+      <div class="stylist-panel-header">
+        <h2> Request a <em style="font-style:italic;color:#fca5a5">Stylist</em></h2>
+        <p style="color:rgba(255,255,255,.65);font-size:.88rem;margin-top:.3rem">Our expert jewellery stylists are here to help you create the perfect piece</p>
+      </div>
+      <div class="stylist-grid">
+        <div class="stylist-card" onclick="bookStylest('Preethi Nair')">
+          <div class="stylist-avatar">PN</div>
+          <div class="stylist-name">Preethi Nair <span class="stylist-badge">⭐ Top</span></div>
+          <div class="stylist-specialty">Bridal & Temple Specialist</div>
+          <div class="stylist-info">12 years experience in South Indian bridal jewellery. Expert in Kundan, Polki and Temple designs. Based in Chennai.</div>
+          <div class="stylist-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 5.0 · 347 consultations</div>
+        </div>
+        <div class="stylist-card" onclick="bookStylest('Meera Joshi')">
+          <div class="stylist-avatar" style="background:linear-gradient(135deg,#7a5c9a,#5c3b8a)">MJ</div>
+          <div class="stylist-name">Meera Joshi <span class="stylist-badge"> Pro</span></div>
+          <div class="stylist-specialty">Contemporary & Fusion Expert</div>
+          <div class="stylist-info">Specialises in modern fusion designs, contemporary wearable art and Indo-western jewellery. Based in Mumbai.</div>
+          <div class="stylist-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> 4.8 · 219 consultations</div>
+        </div>
+        <div class="stylist-card" onclick="bookStylest('Lakshmi Devi')">
+          <div class="stylist-avatar" style="background:linear-gradient(135deg,#b5451b,#8b1a1a)">LD</div>
+          <div class="stylist-name">Lakshmi Devi</div>
+          <div class="stylist-specialty">Rajasthani & Meenakari Expert</div>
+          <div class="stylist-info">Master of Rajasthani crafts — Meenakari, Kundankari, and filigree work. Has worked with major designers. Based in Jaipur.</div>
+          <div class="stylist-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 4.9 · 284 consultations</div>
+        </div>
+        <div class="stylist-card" onclick="bookStylest('Ananya Krishnan')">
+          <div class="stylist-avatar" style="background:linear-gradient(135deg,#1565c0,#0d47a1)">AK</div>
+          <div class="stylist-name">Ananya Krishnan</div>
+          <div class="stylist-specialty">Tribal & Oxidized Specialist</div>
+          <div class="stylist-info">Expert in tribal jewellery, dhokra craft, oxidized silver and sustainable handmade designs from Northeast and central India.</div>
+          <div class="stylist-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i> 4.6 · 132 consultations</div>
+        </div>
+        <div class="stylist-card" onclick="bookStylest('Divya Menon')">
+          <div class="stylist-avatar" style="background:linear-gradient(135deg,#2e7d32,#1b5e20)">DM</div>
+          <div class="stylist-name">Divya Menon <span class="stylist-badge"> New</span></div>
+          <div class="stylist-specialty">Budget & Everyday Jewellery</div>
+          <div class="stylist-info">Helps customers find beautiful, affordable pieces for daily and office wear. Expert in gold plated, oxidised and terracotta jewellery.</div>
+          <div class="stylist-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i> 4.7 · 89 consultations</div>
+        </div>
+        <div class="stylist-card" onclick="bookStylest('Shreya Kapoor')">
+          <div class="stylist-avatar" style="background:linear-gradient(135deg,#d81b60,#880e4f)">SK</div>
+          <div class="stylist-name">Shreya Kapoor</div>
+          <div class="stylist-specialty">Gemstone & Fine Jewellery</div>
+          <div class="stylist-info">GIA certified gemologist specialising in diamond, ruby, emerald and sapphire selections. Helps with investment jewellery decisions.</div>
+          <div class="stylist-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i> 5.0 · 178 consultations</div>
+        </div>
+      </div>
+      <div style="padding:0 2rem 2rem">
+        <div style="background:var(--cream);border-radius:20px;padding:1.5rem">
+          <h4 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:.8rem"><i class="fa-solid fa-comments" style="color:var(--rg);margin-right:.4rem"></i>Send a general request</h4>
+          <div class="form-group"><label>What kind of jewellery are you looking for?</label><textarea rows="3" placeholder="Describe your dream jumka — material, occasion, budget, style preference…" style="width:100%;padding:.7rem 1rem;border:1.5px solid var(--beige);border-radius:10px;font-family:var(--font-body);font-size:.88rem;outline:none;resize:none" onfocus="this.style.borderColor='var(--rg)'" onblur="this.style.borderColor='var(--beige)'" id="stylist-query"></textarea></div>
+          <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+            <div class="form-group" style="flex:1;min-width:160px;margin-bottom:0"><label>Budget</label><select style="width:100%;padding:.65rem 1rem;border:1.5px solid var(--beige);border-radius:10px;font-family:var(--font-body);font-size:.85rem;outline:none"><option>Under ₹500</option><option>₹500 – ₹1,500</option><option>₹1,500 – ₹3,000</option><option>₹3,000 – ₹8,000</option><option>Above ₹8,000</option></select></div>
+            <div class="form-group" style="flex:1;min-width:160px;margin-bottom:0"><label>Occasion</label><select style="width:100%;padding:.65rem 1rem;border:1.5px solid var(--beige);border-radius:10px;font-family:var(--font-body);font-size:.85rem;outline:none"><option>Daily Wear</option><option>Office</option><option>Festive</option><option>Bridal</option><option>Gift</option><option>Party</option></select></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:1rem;font-size:.88rem" onclick="sendStylistRequest()"><i class="fa-solid fa-paper-plane"></i> Send Request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /studio-content -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="script" style="font-size:2rem;color:var(--rg2)">Sherin Jumkas</div>
+        <p>India's premier luxury jumka marketplace with AI-powered custom design studio.</p>
+      </div>
+      <div class="footer-col"><h4>Design Tools</h4><a href="design-studio.html">AI Generator</a><a href="design-studio.html">Manual Builder</a><a href="design-studio.html">Upload Image</a><a href="design-studio.html">Request Stylist</a></div>
+      <div class="footer-col"><h4>Links</h4><a href="index.html">Home</a><a href="collections.html">Collections</a><a href="#">About Us</a><a href="#">Help Centre</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Sherin Jumkas. All rights reserved.</span>
+      <span><i class="fa-solid fa-lock"></i> SSL Secured · <i class="fa-solid fa-box"></i> PAN India Delivery</span>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-close" onclick="closeModal('auth-modal')"><i class="fa-solid fa-xmark"></i></div>
+    <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:1rem">Welcome to Sherin Jumkas</h2>
+    <div style="display:flex;gap:.4rem;background:var(--cream);border-radius:30px;padding:.3rem;width:fit-content;margin:0 auto 1.2rem">
+      <button onclick="authTab('login')" id="tab-login" style="padding:.4rem 1.3rem;border-radius:24px;font-size:.82rem;font-weight:500;cursor:pointer;border:none;background:white;color:var(--rg);box-shadow:0 2px 10px rgba(180,120,80,.1)">Sign In</button>
+      <button onclick="authTab('register')" id="tab-register" style="padding:.4rem 1.3rem;border-radius:24px;font-size:.82rem;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--soft)">Register</button>
+    </div>
+    <div id="auth-login-pane">
+      <div class="form-group"><label>Email / Phone</label><input type="text" id="login-email" placeholder="Enter email or mobile"/></div>
+      <div class="form-group"><label>Password</label><div style="position:relative"><input type="password" id="ds-login-pass" placeholder="Enter password" style="padding-right:2.8rem;width:100%"/>
+        <button type="button" onclick="togglePw('ds-login-pass',this)" style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--soft);padding:.25rem"><i class="fa-regular fa-eye" style="font-size:.95rem"></i></button></div></div>
+      <button class="btn btn-primary w-full" style="justify-content:center;margin-top:.3rem" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+      <div class="divider">or</div>
+      <div style="display:flex;gap:.7rem">
+        <button class="btn btn-outline w-full" style="justify-content:center;font-size:.82rem" onclick="socialLogin('Google')"><i class="fa-brands fa-google"></i> Google</button>
+        <button class="btn btn-outline w-full" style="justify-content:center;font-size:.82rem" onclick="socialLogin('Facebook')"><i class="fa-brands fa-facebook-f"></i> Facebook</button>
+      </div>
+    </div>
+    <div id="auth-register-pane" style="display:none">
+      <div class="role-selector">
+        <div class="role-btn" id="role-buyer" onclick="selectRole('buyer')"><i class="fa-solid fa-bag-shopping"></i><strong>Buyer</strong><span>Shop &amp; discover</span></div>
+        <div class="role-btn" id="role-seller" onclick="selectRole('seller')"><i class="fa-solid fa-store"></i><strong>Seller</strong><span>List &amp; sell</span></div>
+      </div>
+      <div id="register-buyer-form" style="display:none">
+        <div class="form-group"><label>Full Name</label><input type="text" id="reg-name" placeholder="Your name"/></div>
+        <div class="form-group"><label>Email</label><input type="email" id="reg-email" placeholder="email@example.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Create password"/></div>
+        <button class="btn btn-primary w-full" style="justify-content:center;margin-top:.3rem" onclick="doRegister('buyer')"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+      </div>
+      <div id="register-seller-form" style="display:none">
+        <div class="form-group"><label>Name</label><input type="text" id="reg-seller-name" placeholder="Your name"/></div>
+        <div class="form-group"><label>Shop Name</label><input type="text" id="reg-shop" placeholder="Shop name"/></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="business@example.com"/></div>
+        <div class="form-group"><label>Password</label><input type="password" placeholder="Create password"/></div>
+        <button class="btn btn-primary w-full" style="justify-content:center;margin-top:.3rem" onclick="doRegister('seller')"><i class="fa-solid fa-store"></i> Create Seller Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+// ═══ MODE TABS ═══
+let activeMode = 'ai';
+function setMode(m) {
+  activeMode = m;
+  ['ai','upload','manual','stylist'].forEach(id => {
+    document.getElementById('panel-'+id).style.display = id===m ? 'block' : 'none';
+    document.getElementById('tab-'+id).classList.toggle('active', id===m);
+  });
+  window.scrollTo({top: document.querySelector('.mode-tabs').getBoundingClientRect().bottom + window.scrollY - 80, behavior:'smooth'});
+}
+
+// ═══ MANUAL BUILDER STATE ═══
+const manualState = {base:null,metal:null,stone:null,setting:null,finish:null,motif:null,hook:null,weight:null,occasion:null,budget:null,enamel:null,color:'Classic Gold',extras:[],size:'4 cm'};
+const stoneIcons = {Ruby:'',Emerald:'',Sapphire:'',Diamond:'',Pearl:'',Turquoise:'',Amethyst:'',Coral:'🪸',Kundan:'',Polki:'','No Stone':'⬜','Classic Bell':'',Chandbali:'','Jhumka Flat':'⭕','Drop / Dangle':'','Stud Jumka':'','Ear Cuff':'',Cluster:'️',Tassel:'','Hoop Jumka':'⭕',Layered:''};
+
+function selectOpt(type, el, val) {
+  const parent = el.parentElement;
+  parent.querySelectorAll('.opt-chip').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  manualState[type] = val;
+  updatePreview();
+}
+function toggleMulti(el, type, val) {
+  el.classList.toggle('sel');
+  const idx = manualState.extras.indexOf(val);
+  if (idx > -1) manualState.extras.splice(idx, 1);
+  else manualState.extras.push(val);
+  updatePreview();
+}
+function selectColor(el, val) {
+  document.querySelectorAll('.color-swatch').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  manualState.color = val;
+  updatePreview();
+}
+function updateSize(v) {
+  const s = v + ' cm';
+  document.getElementById('size-val').textContent = s;
+  manualState.size = s;
+  document.querySelectorAll('.size-preset').forEach(p => p.classList.remove('sel'));
+  updatePreview();
+}
+function setSize(el, v) {
+  document.querySelectorAll('.size-preset').forEach(p => p.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('size-slider').value = v;
+  updateSize(v);
+}
+function updatePreview() {
+  const set = v => v || '—';
+  document.getElementById('pv-base').textContent = set(manualState.base);
+  document.getElementById('pv-metal').textContent = set(manualState.metal);
+  document.getElementById('pv-stone').textContent = set(manualState.stone);
+  document.getElementById('pv-setting').textContent = set(manualState.setting);
+  document.getElementById('pv-finish').textContent = set(manualState.finish);
+  document.getElementById('pv-motif').textContent = set(manualState.motif);
+  document.getElementById('pv-size').textContent = manualState.size;
+  document.getElementById('pv-occasion').textContent = set(manualState.occasion);
+  document.getElementById('pv-budget').textContent = set(manualState.budget);
+  const ex = manualState.extras;
+  document.getElementById('pv-extras-row').style.display = ex.length ? 'flex' : 'none';
+  document.getElementById('pv-extras').textContent = ex.join(', ') || '—';
+  // Update icon
+  const key = manualState.base || manualState.stone || 'Classic Bell';
+  document.getElementById('preview-icon').textContent = stoneIcons[key] || '';
+}
+function submitManualDesign() {
+  const filled = Object.values(manualState).filter(v => v && v !== null && (Array.isArray(v) ? v.length : true)).length;
+  if (filled < 4) { showToast('Please fill in at least a few options first!'); return; }
+  showToast(' Design submitted! An artisan will contact you within 24 hours.');
+}
+function saveDesign() { showToast(' Design saved to your profile!'); }
+function resetManual() {
+  Object.keys(manualState).forEach(k => { if (Array.isArray(manualState[k])) manualState[k]=[]; else if(k==='size') manualState[k]='4 cm'; else if(k==='color') manualState[k]='Classic Gold'; else manualState[k]=null; });
+  document.querySelectorAll('#panel-manual .opt-chip').forEach(c => c.classList.remove('sel'));
+  document.querySelectorAll('.size-preset').forEach(p => p.classList.remove('sel'));
+  document.querySelectorAll('.color-swatch').forEach(c => c.classList.remove('sel'));
+  document.querySelector('.color-swatch').classList.add('sel');
+  document.getElementById('size-slider').value = 4;
+  document.getElementById('size-val').textContent = '4 cm';
+  updatePreview();
+  showToast('Design reset!');
+}
+
+// ═══ AI GENERATOR ═══
+function fillPrompt(el) { document.getElementById('ai-prompt-input').value = el.textContent; }
+function toggleAiStyle(el, style) { el.classList.toggle('sel'); }
+function runAIGenerate() {
+  const val = document.getElementById('ai-prompt-input').value.trim();
+  if (!val) { showToast('Please describe your design first!'); return; }
+  const out = document.getElementById('ai-output');
+  out.style.display = 'block';
+  out.innerHTML = `<div style="display:flex;align-items:center;gap:.6rem;color:#7a5c9a"><i class="fa-solid fa-spinner fa-spin"></i> <em>AI is designing your jumka…</em></div>`;
+  setTimeout(() => {
+    const styles = [...document.querySelectorAll('.ai-style-chip.sel')].map(c=>c.textContent.trim()).join(', ');
+    out.innerHTML = `
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.8rem">
+        <span style="font-size:1.5rem"></span>
+        <div><strong>Design Ready!</strong> <span style="font-size:.78rem;color:var(--soft)">Based on: "${val}"${styles?' · Styles: '+styles:''}</span></div>
+      </div>
+      <div style="background:white;border-radius:12px;padding:1rem;margin-bottom:.8rem;font-size:.85rem;color:var(--mid);line-height:1.7">
+        A stunning <strong>22K gold-plated chandbali</strong> featuring intricate filigree work and hand-set Kundan stones in deep crimson. The <strong>temple-inspired arch base</strong> is adorned with peacock motif enamel in emerald green and gold. A string of freshwater pearls cascades from the bell, finished with a secure lever-back closure. Approx. <strong>6.5 cm drop</strong>, weight ~14g.<br/>
+        <span style="color:var(--rg);font-weight:600">Estimated price: ₹1,800 – ₹2,400</span>
+      </div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn btn-primary" style="font-size:.8rem;padding:.5rem 1.2rem" onclick="showToast('Design saved! ')"><i class="fa-solid fa-floppy-disk"></i> Save Design</button>
+        <button class="btn btn-outline" style="font-size:.8rem;padding:.5rem 1.2rem" onclick="showToast('Sending to artisans…')"><i class="fa-solid fa-paper-plane"></i> Request Quote</button>
+        <button class="btn btn-ghost" style="font-size:.8rem" onclick="setMode('manual')"><i class="fa-solid fa-sliders"></i> Customise Further</button>
+      </div>`;
+  }, 2200);
+}
+
+// ═══ UPLOAD ═══
+function handleDragOver(e) { e.preventDefault(); document.getElementById('upload-zone').classList.add('drag'); }
+function handleDragLeave() { document.getElementById('upload-zone').classList.remove('drag'); }
+function handleDrop(e) { e.preventDefault(); document.getElementById('upload-zone').classList.remove('drag'); const f=e.dataTransfer.files[0]; if(f&&f.type.startsWith('image/')) processFile(f); }
+function handleFileSelect(e) { const f=e.target.files[0]; if(f) processFile(f); }
+function processFile(f) {
+  document.getElementById('preview-filename').textContent = f.name;
+  document.getElementById('preview-filesize').textContent = (f.size/1024).toFixed(1)+' KB';
+  document.getElementById('upload-preview').style.display = 'block';
+  const r=new FileReader(); r.onload=e=>{const t=document.getElementById('preview-thumb');t.innerHTML='';const img=document.createElement('img');img.src=e.target.result;img.style='width:100%;height:100%;object-fit:cover';t.appendChild(img);}; r.readAsDataURL(f);
+}
+function resetUpload() { document.getElementById('upload-preview').style.display='none'; document.getElementById('preview-thumb').innerHTML=''; document.getElementById('file-input').value=''; document.getElementById('analyse-output').style.display='none'; }
+function analyzeUpload() {
+  const ao=document.getElementById('analyse-output'); ao.style.display='block';
+  ao.innerHTML=`<i class="fa-solid fa-spinner fa-spin" style="color:var(--rg)"></i> Analysing your image…`;
+  setTimeout(()=>{ao.innerHTML=`<strong> Design Analysis Complete!</strong><br/><span style="color:var(--soft);font-size:.82rem">Detected elements:</span><br/>
+    <ul style="margin-top:.5rem;padding-left:1.2rem;font-size:.83rem;color:var(--mid);line-height:2">
+      <li>Base: <strong>Chandbali style</strong></li>
+      <li>Metal: <strong>Gold tone</strong></li>
+      <li>Stone: <strong>Green emerald-type</strong></li>
+      <li>Finish: <strong>Polished with engraving</strong></li>
+      <li>Motif: <strong>Floral with peacock elements</strong></li>
+    </ul>
+    <div style="display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap">
+      <button class="btn btn-primary" style="font-size:.78rem;padding:.45rem 1rem" onclick="showToast('Recreating design…')"><i class="fa-solid fa-wand-magic-sparkles"></i> Recreate This Design</button>
+      <button class="btn btn-outline" style="font-size:.78rem;padding:.45rem 1rem" onclick="setMode('manual')"><i class="fa-solid fa-sliders"></i> Customise in Builder</button>
+    </div>`;
+  },2000);
+}
+
+// ═══ STYLIST ═══
+function bookStylest(name) { showToast(`Booking call with ${name}… We'll confirm within 2 hours!`); }
+function sendStylistRequest() { const q=document.getElementById('stylist-query').value.trim(); if(!q){showToast('Please describe what you are looking for!');return;} showToast(' Request sent! A stylist will reply within 4 hours.'); document.getElementById('stylist-query').value=''; }
+
+// ═══ AUTH — all state managed by shared auth.js (loaded via script tag above) ═══
+// getUser(), saveUser(), clearUser(), loginAs(), logoutUser(), buildNavbar() all come from auth.js.
+// User session persists in localStorage key 'sj_user' across all pages and browser restarts.
+let selectedRole='';
+function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+function authTab(tab) {
+  document.getElementById('auth-login-pane').style.display=tab==='login'?'block':'none';
+  document.getElementById('auth-register-pane').style.display=tab==='register'?'block':'none';
+  const tl=document.getElementById('tab-login'),tr=document.getElementById('tab-register');
+  tl.style.background=tab==='login'?'white':'transparent';tl.style.color=tab==='login'?'var(--rg)':'var(--soft)';
+  tr.style.background=tab==='register'?'white':'transparent';tr.style.color=tab==='register'?'var(--rg)':'var(--soft)';
+}
+function selectRole(role) {
+  selectedRole=role;
+  document.getElementById('role-buyer').classList.toggle('selected',role==='buyer');
+  document.getElementById('role-seller').classList.toggle('selected',role==='seller');
+  document.getElementById('register-buyer-form').style.display=role==='buyer'?'block':'none';
+  document.getElementById('register-seller-form').style.display=role==='seller'?'block':'none';
+}
+function doLogin() {
+  const email = document.getElementById('login-email')?.value.trim();
+  if (!email) { showToast('Please enter your email'); return; }
+  const users = typeof getUsers==='function' ? getUsers() : [];
+  const match = users.find(u => u.email && u.email.toLowerCase()===email.toLowerCase());
+  if (match) {
+    loginAs(match.name, match.role, match.shop||'');
+    closeModal('auth-modal');
+    showToast('Welcome back, '+match.name+'!');
+    buildNavbar('design-studio');
+  } else {
+    showToast('Account not found. Please register first.');
+  }
+}
+function doRegister(role) {
+  const name = role==='buyer'
+    ? (document.getElementById('reg-name')?.value.trim()||'')
+    : (document.getElementById('reg-seller-name')?.value.trim()||'');
+  const email = role==='buyer'
+    ? (document.getElementById('reg-email')?.value.trim()||'')
+    : (document.getElementById('reg-seller-email')?.value.trim()||'');
+  if (!name) { showToast('Please enter your name'); return; }
+  const users = typeof getUsers==='function' ? getUsers() : [];
+  if (email && users.find(u=>u.email&&u.email.toLowerCase()===email.toLowerCase())) {
+    showToast('Email already registered. Please sign in.'); return;
+  }
+  const newU = { id:Date.now(), name, email, role, shop:'', status:'active', orders:0,
+    joined:new Date().toLocaleDateString('en-IN',{month:'short',year:'numeric'}) };
+  users.push(newU);
+  if (typeof saveUsers==='function') saveUsers(users);
+  loginAs(name, role, '');
+  closeModal('auth-modal');
+  showToast('Account created! Welcome, '+name+'!');
+  buildNavbar('design-studio');
+}
+function socialLogin(provider) {
+  loginAs('Priya Sharma','buyer','');
+  closeModal('auth-modal');
+  showToast('Signed in with '+provider+'!');
+  buildNavbar('design-studio');
+}
+
+// ═══ MOBILE MENU, SCROLL, TOAST provided by auth.js ═══
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id);}));
+
+function togglePw(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  inp.type = inp.type==='password' ? 'text' : 'password';
+  const icon = btn.querySelector('i');
+  if (icon) icon.className = inp.type==='text' ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+}
+
+// ═══ PAGE INIT ═══
+window._activePage = 'design-studio';
+function loadSavedDesigns() {
+  const u = getUser();
+  const key = 'sj_designs_' + (u?.name||'guest');
+  try {
+    const saved = JSON.parse(localStorage.getItem(key)||'[]');
+    const el = document.getElementById('saved-designs-list');
+    if (el && saved.length) {
+      el.innerHTML = saved.map((d,i)=>`<div style="padding:.5rem .75rem;background:var(--cream);border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;margin-bottom:.35rem">
+        <span>${d.name||'Design '+(i+1)}</span>
+        <span style="color:var(--soft);font-size:.75rem">${d.date||''}</span>
+      </div>`).join('');
+    }
+  } catch(e){}
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  buildNavbar('design-studio');
+  loadSavedDesigns();
+});
+</script>
+</body>
+</html>

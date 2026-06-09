@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Panel – Sherin Jumkas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rg:#c9956b;--gold:#c9a84c;--pink:#e8a0b4;--lav:#c4b0d8;
+  --font-display:'Cormorant Garamond',serif;
+  --font-script:'Great Vibes',cursive;
+  --font-body:'Jost',sans-serif;
+  --transition:.35s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:#140e0b;color:white;min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;font-family:var(--font-body)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:rgba(255,255,255,.04)}
+::-webkit-scrollbar-thumb{background:var(--rg);border-radius:3px}
+
+/* ── LOGIN GATE ── */
+#login-gate{position:fixed;inset:0;background:linear-gradient(135deg,#140e0b,#2d1f1a,#140e0b);display:flex;align-items:center;justify-content:center;z-index:9999;padding:1rem}
+#login-gate.hidden{display:none!important}
+.login-box{background:rgba(255,255,255,.05);border:1px solid rgba(201,149,107,.2);border-radius:22px;padding:2.5rem;width:100%;max-width:420px;text-align:center;backdrop-filter:blur(20px)}
+.login-box .script{font-family:var(--font-script);font-size:2rem;color:#e8b4a0;display:block;margin-bottom:.3rem}
+.login-box h2{font-family:var(--font-display);font-size:1.7rem;font-weight:300;margin-bottom:.3rem}
+.login-box p{font-size:.83rem;color:rgba(255,255,255,.4);margin-bottom:1.8rem}
+.d-input{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.11);border-radius:10px;padding:.72rem 1rem;color:white;font-family:var(--font-body);font-size:.9rem;outline:none;transition:var(--transition);margin-bottom:.8rem}
+.d-input:focus{border-color:var(--rg);background:rgba(255,255,255,.11)}
+.d-input::placeholder{color:rgba(255,255,255,.28)}
+.login-err{color:#f48fb1;font-size:.8rem;margin-bottom:.7rem;display:none}
+
+/* ── LAYOUT ── */
+#wrap{display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+#sidebar{width:235px;background:#0e0907;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:200;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.sb-brand{padding:1.4rem 1.4rem .9rem;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-brand .script{font-family:var(--font-script);font-size:1.6rem;color:#e8b4a0;display:block}
+.sb-brand small{font-size:.6rem;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase}
+.sb-sec{padding:.7rem 0 .3rem;border-bottom:1px solid rgba(255,255,255,.04)}
+.sb-lbl{padding:.1rem 1.2rem .45rem;font-size:.6rem;color:rgba(255,255,255,.23);text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+.sb-item{display:flex;align-items:center;gap:.75rem;padding:.6rem 1.2rem;font-size:.8rem;color:rgba(255,255,255,.5);cursor:pointer;transition:var(--transition);border-left:3px solid transparent;margin:0 0 .05rem}
+.sb-item:hover{background:rgba(255,255,255,.04);color:rgba(255,255,255,.8)}
+.sb-item.active{background:rgba(201,149,107,.11);color:#e8b4a0;border-left-color:var(--rg)}
+.sb-item i{width:.9rem;text-align:center;font-size:.8rem}
+.sb-item .pill{margin-left:auto;background:var(--rg);color:white;border-radius:20px;padding:.05rem .45rem;font-size:.63rem;font-weight:600}
+.sb-footer{margin-top:auto;padding:1rem;border-top:1px solid rgba(255,255,255,.06)}
+.sb-user{display:flex;align-items:center;gap:.65rem;margin-bottom:.65rem}
+.sb-av{width:2.1rem;height:2.1rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-uname{font-size:.82rem;font-weight:600;color:white}
+.sb-urole{font-size:.65rem;color:rgba(255,255,255,.35)}
+.sb-logout{display:flex;align-items:center;gap:.6rem;width:100%;padding:.5rem .8rem;border-radius:10px;font-size:.78rem;color:rgba(255,100,100,.7);background:rgba(255,100,100,.06);border:1px solid rgba(255,100,100,.12);cursor:pointer;transition:var(--transition)}
+.sb-logout:hover{background:rgba(255,100,100,.12);color:#f48fb1}
+
+/* ── MAIN ── */
+#main{margin-left:235px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{background:#1a1008;border-bottom:1px solid rgba(255,255,255,.06);padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:100}
+.topbar-l{display:flex;align-items:center;gap:.7rem}
+.ham-btn{display:none;flex-direction:column;gap:4px;padding:.4rem;cursor:pointer;background:none;border:none}
+.ham-btn span{display:block;width:20px;height:2px;background:rgba(255,255,255,.55);border-radius:2px}
+.page-hd{font-family:var(--font-display);font-size:1.4rem;font-weight:300}
+.page-hd em{color:#e8b4a0;font-style:italic}
+.topbar-r{display:flex;align-items:center;gap:.7rem}
+.live-badge{background:rgba(201,149,107,.13);border:1px solid rgba(201,149,107,.24);border-radius:20px;padding:.28rem .75rem;font-size:.73rem;color:#e8b4a0}
+.view-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .8rem;background:rgba(100,181,246,.1);border:1px solid rgba(100,181,246,.2);border-radius:8px;color:#90caf9;font-size:.75rem;cursor:pointer;transition:var(--transition)}
+.view-btn:hover{background:rgba(100,181,246,.18)}
+
+/* ── CONTENT ── */
+.content{padding:2rem;flex:1}
+.a-panel{display:none}
+.a-panel.active{display:block}
+
+/* ── STAT ROW ── */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;margin-bottom:2rem}
+.a-stat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.3rem;position:relative;overflow:hidden}
+.a-stat::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;opacity:.12}
+.a-stat.g::before{background:var(--gold)}.a-stat.p::before{background:var(--pink)}.a-stat.l::before{background:var(--lav)}.a-stat.r::before{background:var(--rg)}
+.a-stat .ico{font-size:1.35rem;margin-bottom:.5rem}
+.a-stat .val{font-family:var(--font-display);font-size:1.95rem;font-weight:600}
+.a-stat .lbl{font-size:.7rem;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.08em;margin-top:.15rem}
+.a-stat .tr{font-size:.7rem;margin-top:.35rem;font-weight:500}
+.tr.up{color:#66bb6a}.tr.dn{color:#ef5350}
+
+/* ── SECTION HEADER ── */
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;flex-wrap:wrap;gap:.7rem}
+.sec-hd h3{font-family:var(--font-display);font-size:1.25rem;font-weight:300;color:white}
+.sec-hd h3 em{color:#e8b4a0;font-style:italic}
+
+/* ── TABLES ── */
+.tbl{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;margin-bottom:1.5rem;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+th{text-align:left;padding:.72rem 1rem;background:rgba(255,255,255,.04);color:rgba(255,255,255,.38);font-weight:500;font-size:.68rem;text-transform:uppercase;letter-spacing:.09em;white-space:nowrap}
+td{padding:.68rem 1rem;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.78);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.03)}
+.bs{display:inline-block;padding:.14rem .52rem;border-radius:20px;font-size:.67rem;font-weight:500}
+.bs-ok{background:rgba(102,187,106,.14);color:#66bb6a;border:1px solid rgba(102,187,106,.28)}
+.bs-warn{background:rgba(255,183,77,.14);color:#ffcc80;border:1px solid rgba(255,183,77,.28)}
+.bs-info{background:rgba(100,181,246,.14);color:#90caf9;border:1px solid rgba(100,181,246,.28)}
+.bs-err{background:rgba(239,83,80,.14);color:#f48fb1;border:1px solid rgba(239,83,80,.28)}
+.bs-gold{background:rgba(201,168,76,.14);color:#e8d5a3;border:1px solid rgba(201,168,76,.28)}
+.bs-lav{background:rgba(196,176,216,.14);color:#c4b0d8;border:1px solid rgba(196,176,216,.28)}
+
+/* ── ACTION BUTTONS ── */
+.ab{display:inline-flex;align-items:center;gap:.22rem;padding:.26rem .6rem;border-radius:7px;font-size:.7rem;cursor:pointer;border:none;transition:var(--transition);font-family:var(--font-body)}
+.ab:hover{filter:brightness(1.2)}
+.ab-edit{background:rgba(201,149,107,.17);color:#e8b4a0}
+.ab-del{background:rgba(239,83,80,.14);color:#f48fb1}
+.ab-ok{background:rgba(102,187,106,.14);color:#66bb6a}
+.ab-view{background:rgba(100,181,246,.11);color:#90caf9}
+
+/* ── CARDS ── */
+.a-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.4rem;margin-bottom:1.4rem}
+.a-card h4{font-family:var(--font-display);font-size:1.05rem;font-weight:300;color:white;margin-bottom:1.1rem;padding-bottom:.65rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.a-card h4 em{color:#e8b4a0;font-style:italic}
+
+/* ── FORMS ── */
+.fg{margin-bottom:.85rem}
+.fg label{display:block;font-size:.73rem;color:rgba(255,255,255,.42);margin-bottom:.32rem;font-weight:500}
+.df{width:100%;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1);border-radius:10px;padding:.62rem .9rem;color:white;font-family:var(--font-body);font-size:.86rem;outline:none;transition:var(--transition)}
+.df:focus{border-color:var(--rg);background:rgba(255,255,255,.1)}
+.df::placeholder{color:rgba(255,255,255,.24)}
+select.df option{background:#1a1008;color:white}
+textarea.df{resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.f2 .fg:only-child,.f-full{grid-column:1/-1}
+
+/* ── BUTTONS ── */
+.btn-a{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem 1.3rem;border-radius:30px;font-size:.81rem;font-weight:500;cursor:pointer;border:none;font-family:var(--font-body);transition:var(--transition)}
+.btn-a-pri{background:linear-gradient(135deg,var(--rg),var(--gold));color:white}
+.btn-a-pri:hover{box-shadow:0 4px 20px rgba(201,149,107,.4)}
+.btn-a-out{border:1.5px solid rgba(201,149,107,.38);color:#e8b4a0;background:transparent}
+.btn-a-out:hover{background:rgba(201,149,107,.1)}
+.btn-a-danger{border:1.5px solid rgba(239,83,80,.28);color:#f48fb1;background:rgba(239,83,80,.07)}
+.btn-a-danger:hover{background:rgba(239,83,80,.14)}
+.btn-a-ghost{color:rgba(255,255,255,.48);background:none}
+.btn-a-ghost:hover{color:white}
+
+/* ── TOGGLE ── */
+.tr-row{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.82rem;color:rgba(255,255,255,.68)}
+.tr-row:last-child{border-bottom:none}
+.a-tgl{width:41px;height:22px;border-radius:11px;background:rgba(255,255,255,.14);position:relative;cursor:pointer;transition:var(--transition);flex-shrink:0}
+.a-tgl.on{background:linear-gradient(135deg,var(--rg),var(--gold))}
+.a-tgl::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:white;transition:var(--transition)}
+.a-tgl.on::after{left:22px}
+
+/* ── CHART ── */
+.bar-chart{display:flex;align-items:flex-end;gap:.45rem;height:100px;margin-top:.7rem}
+.b-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.b-bar{width:100%;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--rg),var(--gold));cursor:pointer;position:relative;transition:opacity .2s}
+.b-bar:hover{opacity:.78}
+.b-lbl{font-size:.62rem;color:rgba(255,255,255,.33)}
+.b-val{font-size:.68rem;color:rgba(255,255,255,.55);font-weight:600}
+
+/* ── COLOUR SWATCHES ── */
+.sw-row{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.5rem}
+.sw{width:2.1rem;height:2.1rem;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:var(--transition)}
+.sw.sel{border-color:white;transform:scale(1.13)}
+.sw:hover{transform:scale(1.08)}
+
+/* ── POPUP ── */
+.pop-ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:600;display:none;align-items:center;justify-content:center;padding:1rem}
+.pop-ov.open{display:flex}
+.pop{background:#1a1008;border:1px solid rgba(201,149,107,.22);border-radius:22px;padding:2rem;width:100%;max-width:500px;position:relative;animation:pIn .3s cubic-bezier(.4,0,.2,1)}
+@keyframes pIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.pop-close{position:absolute;top:.9rem;right:.9rem;background:rgba(255,255,255,.08);border-radius:50%;width:1.8rem;height:1.8rem;display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,.55);font-size:.8rem;border:none}
+
+/* ── TOAST ── */
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1008;color:white;padding:.68rem 1.5rem;border-radius:30px;font-size:.86rem;z-index:9000;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center;border:1px solid rgba(201,149,107,.28)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── LOYALTY TIERS ── */
+.tier-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:1.1rem;margin-bottom:.7rem}
+.tier-hd{display:flex;align-items:center;gap:.7rem;margin-bottom:.75rem}
+.tier-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem}
+
+/* ── CATEGORY CHIPS ── */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:.75rem}
+.cat-chip{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:.9rem;display:flex;align-items:center;gap:.6rem;justify-content:space-between}
+.cat-info{display:flex;align-items:center;gap:.55rem;font-size:.8rem}
+
+/* ── BANNER PREVIEW ── */
+.ban-prev{border-radius:12px;padding:1.4rem;text-align:center;margin-bottom:.9rem;transition:background .3s}
+.ban-prev h3{font-family:var(--font-display);font-size:1.5rem;font-weight:300}
+.ban-prev p{font-size:.83rem;opacity:.72;margin-top:.3rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){#sidebar{transform:translateX(-100%)}#sidebar.open{transform:none}#main{margin-left:0}.ham-btn{display:flex}.f2{grid-template-columns:1fr}.tier-form{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.stat-row{grid-template-columns:1fr 1fr}.topbar{padding:.8rem 1rem}.content{padding:1.2rem 1rem}.tier-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+
+<!-- ═══ LOGIN GATE ═══ -->
+<div id="login-gate">
+  <div class="login-box">
+    <span class="script">Sherin Jumkas</span>
+    <h2>Admin Access</h2>
+    <p>Enter your admin credentials to access the dashboard</p>
+    <input class="d-input" type="text" id="adm-u" placeholder="Username"/>
+    <div style="position:relative">
+    <input class="d-input" type="password" id="adm-p" placeholder="Password" onkeydown="if(event.key==='Enter')tryLogin()" style="padding-right:2.8rem;width:100%"/>
+    <button type="button" onclick="toggleAdmPw()" style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,.5);padding:.25rem">
+      <i id="adm-eye" class="fa-regular fa-eye" style="font-size:.95rem"></i></button></div>
+    <div class="login-err" id="login-err"><i class="fa-solid fa-triangle-exclamation"></i> Invalid credentials</div>
+    <button class="btn-a btn-a-pri" style="width:100%;justify-content:center;margin-top:.4rem" onclick="tryLogin()">
+      <i class="fa-solid fa-lock-open"></i> Access Dashboard
+    </button>
+    <a href="index.html" style="display:block;margin-top:1rem;font-size:.75rem;color:rgba(201,149,107,.5);text-decoration:none">← Back to Marketplace</a>
+  </div>
+</div>
+
+<!-- ═══ APP WRAPPER ═══ -->
+<div id="wrap" style="display:none">
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-brand">
+    <span class="script">Sherin Jumkas</span>
+    <small>Admin Control Panel</small>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Overview</div>
+    <div class="sb-item active" onclick="showPanel('dashboard',this)"><i class="fa-solid fa-gauge"></i> Dashboard</div>
+    <div class="sb-item" onclick="showPanel('analytics',this)"><i class="fa-solid fa-chart-line"></i> Analytics</div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Users & Sellers</div>
+    <div class="sb-item" onclick="showPanel('users',this)"><i class="fa-solid fa-users"></i> Users <span class="pill" id="sb-users-pill">–</span></div>
+    <div class="sb-item" onclick="showPanel('sellers',this)"><i class="fa-solid fa-store"></i> Sellers <span class="pill" id="sb-sellers-pill">–</span></div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Catalogue</div>
+    <div class="sb-item" onclick="showPanel('products',this)"><i class="fa-solid fa-gem"></i> Products</div>
+    <div class="sb-item" onclick="showPanel('categories',this)"><i class="fa-solid fa-tags"></i> Categories</div>
+    <div class="sb-item" onclick="showPanel('orders',this)"><i class="fa-solid fa-box"></i> Orders</div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Site Management</div>
+    <div class="sb-item" onclick="showPanel('site',this)"><i class="fa-solid fa-pencil"></i> Site Content</div>
+    <div class="sb-item" onclick="showPanel('banners',this)"><i class="fa-solid fa-images"></i> Banners & Promos</div>
+    <div class="sb-item" onclick="showPanel('theme',this)"><i class="fa-solid fa-palette"></i> Theme & Branding</div>
+    <div class="sb-item" onclick="showPanel('loyalty',this)"><i class="fa-solid fa-award"></i> Loyalty Tiers</div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">System</div>
+    <div class="sb-item" onclick="showPanel('admins',this)"><i class="fa-solid fa-user-shield"></i> Admin Accounts</div>
+    <div class="sb-item" onclick="showPanel('audit',this)"><i class="fa-solid fa-clipboard-list"></i> Audit Logs</div>
+    <div class="sb-item" onclick="showPanel('settings',this)"><i class="fa-solid fa-sliders"></i> Settings</div>
+    <div class="sb-item" onclick="showPanel('notif',this)"><i class="fa-solid fa-bell"></i> Notifications</div>
+  </div>
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-av" id="sb-av">A</div>
+      <div><div class="sb-uname" id="sb-uname">Admin</div><div class="sb-urole">Super Administrator</div></div>
+    </div>
+    <button class="sb-logout" onclick="adminLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="topbar">
+    <div class="topbar-l">
+      <button class="ham-btn" onclick="document.getElementById('sidebar').classList.toggle('open')"><span></span><span></span><span></span></button>
+      <div class="page-hd" id="page-hd">Dashboard <em>Overview</em></div>
+    </div>
+    <div class="topbar-r">
+      <div class="live-badge"><i class="fa-solid fa-circle" style="font-size:.4rem;color:#66bb6a;margin-right:.3rem"></i>Live</div>
+      <button class="view-btn" onclick="window.open('index.html','_blank')"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Site</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <div id="panel-dashboard" class="a-panel active">
+      <div class="stat-row" id="dash-stats"></div>
+      <div class="a-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h4 style="margin-bottom:0;border-bottom:none;padding-bottom:0">Revenue <em>Trend</em> (6 months)</h4>
+          <span style="font-size:.73rem;color:rgba(255,255,255,.33)">₹ INR</span>
+        </div>
+        <div class="bar-chart" id="dash-chart"></div>
+        <div style="display:flex;gap:.45rem;margin-top:.2rem" id="dash-chart-lbl"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.4rem">
+        <div>
+          <div class="sec-hd"><h3>Recent <em>Orders</em></h3><button class="btn-a btn-a-ghost" style="font-size:.75rem" onclick="showPanel('orders',null)">View All →</button></div>
+          <div class="tbl"><table><thead><tr><th>ID</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead><tbody id="dash-orders"></tbody></table></div>
+        </div>
+        <div>
+          <div class="sec-hd"><h3>Pending <em>Sellers</em></h3><button class="btn-a btn-a-ghost" style="font-size:.75rem" onclick="showPanel('sellers',null)">View All →</button></div>
+          <div class="tbl"><table><thead><tr><th>Shop</th><th>City</th><th>Action</th></tr></thead><tbody id="dash-pending"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ANALYTICS ═══ -->
+    <div id="panel-analytics" class="a-panel">
+      <div class="stat-row">
+        <div class="a-stat g"><div class="ico">️</div><div class="val">1.2M</div><div class="lbl">Monthly Views</div><div class="tr up">↑ 18%</div></div>
+        <div class="a-stat p"><div class="ico">⏱️</div><div class="val">4m 12s</div><div class="lbl">Avg Session</div><div class="tr up">↑ 0.5m</div></div>
+        <div class="a-stat l"><div class="ico"></div><div class="val">68%</div><div class="lbl">Mobile Traffic</div><div class="tr up">↑ 5%</div></div>
+        <div class="a-stat r"><div class="ico"></div><div class="val">42%</div><div class="lbl">Return Visitors</div><div class="tr up">↑ 3%</div></div>
+      </div>
+      <div class="a-card"><h4>Top <em>Categories</em> by Revenue</h4><div id="cat-analytics" style="display:grid;gap:.55rem"></div></div>
+      <div class="a-card"><h4>Traffic <em>Sources</em></h4><div id="traffic" style="display:grid;gap:.55rem"></div></div>
+    </div>
+
+    <!-- ═══ USERS ═══ -->
+    <div id="panel-users" class="a-panel">
+      <div class="sec-hd"><h3>All <em>Users</em></h3>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <input type="text" class="df" placeholder="Search…" style="width:180px;border-radius:30px;padding:.42rem .9rem" oninput="filterUsers(this.value)"/>
+          <select class="df" style="border-radius:30px;padding:.42rem .9rem;width:auto" onchange="filterUsers(null,this.value)"><option>All Roles</option><option>buyer</option><option>seller</option><option>admin</option></select>
+          <button class="btn-a btn-a-out" onclick="showToast('CSV exported! ')"><i class="fa-solid fa-download"></i> Export</button>
+        </div>
+      </div>
+      <div class="tbl"><table><thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Orders</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead><tbody id="users-tbody"></tbody></table></div>
+    </div>
+
+    <!-- ═══ SELLERS ═══ -->
+    <div id="panel-sellers" class="a-panel">
+      <div class="sec-hd"><h3>Seller <em>Management</em></h3>
+        <button class="btn-a btn-a-pri" onclick="openPop('pop-add-seller')"><i class="fa-solid fa-plus"></i> Add Seller</button>
+      </div>
+      <div class="tbl"><table><thead><tr><th>#</th><th>Shop</th><th>Owner</th><th>City</th><th>Products</th><th>Revenue</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead><tbody id="sellers-tbody"></tbody></table></div>
+    </div>
+
+    <!-- ═══ PRODUCTS ═══ -->
+    <div id="panel-products" class="a-panel">
+      <div class="sec-hd"><h3>Product <em>Catalogue</em></h3>
+        <button class="btn-a btn-a-pri" onclick="openPop('pop-add-product')"><i class="fa-solid fa-plus"></i> Add Product</button>
+      </div>
+      <div class="tbl"><table><thead><tr><th>#</th><th>Product</th><th>Seller</th><th>Category</th><th>Price</th><th>Stock</th><th>Orders</th><th>Status</th><th>Actions</th></tr></thead><tbody id="products-tbody"></tbody></table></div>
+    </div>
+
+    <!-- ═══ CATEGORIES ═══ -->
+    <div id="panel-categories" class="a-panel">
+      <div class="sec-hd"><h3>Categories & <em>Tags</em></h3>
+        <button class="btn-a btn-a-pri" onclick="openPop('pop-add-cat')"><i class="fa-solid fa-plus"></i> New Category</button>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+
+    <!-- ═══ ORDERS ═══ -->
+    <div id="panel-orders" class="a-panel">
+      <div class="sec-hd"><h3>All <em>Orders</em></h3>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <select class="df" style="border-radius:30px;padding:.42rem .9rem;width:auto"><option>All Status</option><option>Processing</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
+          <button class="btn-a btn-a-out" onclick="showToast('CSV exported! ')"><i class="fa-solid fa-download"></i> Export CSV</button>
+        </div>
+      </div>
+      <div class="tbl"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Seller</th><th>Product</th><th>Amount</th><th>Status</th><th>Date</th><th>Action</th></tr></thead><tbody id="orders-tbody"></tbody></table></div>
+    </div>
+
+    <!-- ═══ SITE CONTENT ═══ -->
+    <div id="panel-site" class="a-panel">
+      <div class="a-card">
+        <h4>Hero Section <em>Content</em></h4>
+        <div class="f2">
+          <div class="fg f-full"><label>Hero Headline</label><input type="text" class="df" id="si-hero-title"/></div>
+          <div class="fg f-full"><label>Hero Sub-headline</label><input type="text" class="df" id="si-hero-sub"/></div>
+          <div class="fg"><label>Primary CTA</label><input type="text" class="df" id="si-cta1"/></div>
+          <div class="fg"><label>Secondary CTA</label><input type="text" class="df" id="si-cta2"/></div>
+          <div class="fg"><label>Stat 1</label><input type="text" class="df" id="si-s1"/></div>
+          <div class="fg"><label>Stat 2</label><input type="text" class="df" id="si-s2"/></div>
+          <div class="fg"><label>Stat 3</label><input type="text" class="df" id="si-s3"/></div>
+          <div class="fg"><label>Stat 4</label><input type="text" class="df" id="si-s4"/></div>
+          <div class="fg"><label>Announcement Bar Text</label><input type="text" class="df" id="si-announce"/></div>
+          <div class="fg"><label>Contact Email</label><input type="email" class="df" id="si-email"/></div>
+        </div>
+        <button class="btn-a btn-a-pri" onclick="saveSiteContent()"><i class="fa-solid fa-floppy-disk"></i> Save & Apply to Site</button>
+      </div>
+      <div class="a-card">
+        <h4>Feature <em>Toggles</em></h4>
+        <div class="tr-row"><span>AI Design Studio</span><div class="a-tgl" id="tgl-ai" onclick="toggleSetting('aiStudioActive',this)"></div></div>
+        <div class="tr-row"><span>Seller Registration Open</span><div class="a-tgl" id="tgl-selreg" onclick="toggleSetting('sellerRegOpen',this)"></div></div>
+        <div class="tr-row"><span>Customer Reviews</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>Cash on Delivery</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>Loyalty Programme</span><div class="a-tgl" id="tgl-loyalty" onclick="toggleSetting('loyaltyActive',this)"></div></div>
+        <div class="tr-row"><span>Announcement Bar <span style="font-size:.68rem;color:rgba(255,255,255,.35)">(top strip on all pages)</span></span><div class="a-tgl" id="tgl-ann" onclick="toggleSetting('announcementActive',this);showToast(this.classList.contains('on')?'Announcement bar is now LIVE on site ':'Announcement bar hidden from site')"></div></div>
+        <div class="tr-row"><span>Sale Banner</span><div class="a-tgl" id="tgl-sale" onclick="toggleSetting('saleBannerActive',this)"></div></div>
+        <div class="tr-row"><span>Maintenance Mode</span><div class="a-tgl" id="tgl-maint" onclick="toggleSetting('maintenanceMode',this);showToast(this.classList.contains('on')?'!️ Maintenance mode ON':'Site back online ')"></div></div>
+      </div>
+    </div>
+
+    <!-- ═══ BANNERS ═══ -->
+    <div id="panel-banners" class="a-panel">
+      <div class="a-card">
+        <h4>Sale <em>Banner</em> Editor</h4>
+        <div class="f2">
+          <div class="fg"><label>Banner Text</label><input type="text" class="df" id="ban-text" oninput="updateBanPreview()"/></div>
+          <div class="fg"><label>Sub-text</label><input type="text" class="df" id="ban-sub" oninput="updateBanPreview()"/></div>
+          <div class="fg"><label>Background Style</label>
+            <select class="df" id="ban-bg" onchange="updateBanPreview()">
+              <option value="linear-gradient(135deg,#c9956b,#c9a84c)">Gold Gradient</option>
+              <option value="linear-gradient(135deg,#2d1f1a,#6b4c3b)">Dark Brown</option>
+              <option value="linear-gradient(135deg,#c4b0d8,#e8a0b4)">Lavender Pink</option>
+              <option value="linear-gradient(135deg,#1a237e,#283593)">Royal Blue</option>
+              <option value="linear-gradient(135deg,#880e4f,#c62828)">Deep Red</option>
+            </select>
+          </div>
+          <div class="fg"><label>CTA Button</label><input type="text" class="df" id="ban-cta" value="Shop Now"/></div>
+        </div>
+        <div class="ban-prev" id="ban-prev" style="background:linear-gradient(135deg,#c9956b,#c9a84c)">
+          <h3 id="ban-prev-h"> Grand Summer Sale – Up to 40% Off!</h3>
+          <p id="ban-prev-p">Free shipping above ₹999 · Code: SUMMER40</p>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn-a btn-a-pri" onclick="saveBanner()"><i class="fa-solid fa-floppy-disk"></i> Publish Banner</button>
+          <button class="btn-a btn-a-danger" onclick="showToast('Banner removed')"><i class="fa-solid fa-xmark"></i> Remove Banner</button>
+        </div>
+      </div>
+      <div class="a-card">
+        <h4>Discount <em>Codes</em></h4>
+        <div class="tbl" style="margin-bottom:.9rem"><table><thead><tr><th>Code</th><th>Discount</th><th>Uses</th><th>Expiry</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td style="color:#e8b4a0;font-weight:600">SUMMER40</td><td>40% off</td><td>1,240 / 5,000</td><td>30 Jun 2026</td><td><span class="bs bs-ok">Active</span></td><td><button class="ab ab-edit" onclick="showToast('Editing…')">Edit</button></td></tr>
+          <tr><td style="color:#e8b4a0;font-weight:600">NEWUSER10</td><td>₹100 off</td><td>888 / ∞</td><td>Never</td><td><span class="bs bs-ok">Active</span></td><td><button class="ab ab-edit" onclick="showToast('Editing…')">Edit</button></td></tr>
+          <tr><td style="color:#e8b4a0;font-weight:600">BRIDE2026</td><td>15% off</td><td>342 / 1,000</td><td>31 Dec 2026</td><td><span class="bs bs-ok">Active</span></td><td><button class="ab ab-edit" onclick="showToast('Editing…')">Edit</button></td></tr>
+          <tr><td style="color:rgba(255,255,255,.3)">DIWALI25</td><td>25% off</td><td>3,412</td><td>15 Nov 2025</td><td><span class="bs bs-err">Expired</span></td><td><button class="ab ab-del" onclick="showToast('Deleted')">Delete</button></td></tr>
+        </tbody></table></div>
+        <button class="btn-a btn-a-out" onclick="openPop('pop-add-code')"><i class="fa-solid fa-plus"></i> Create Code</button>
+      </div>
+    </div>
+
+    <!-- ═══ THEME ═══ -->
+    <div id="panel-theme" class="a-panel">
+      <div class="a-card">
+        <h4>Brand <em>Colours</em></h4>
+        <div class="f2">
+          <div class="fg">
+            <label>Primary Accent</label>
+            <div style="display:flex;align-items:center;gap:.7rem">
+              <input type="color" value="#c9956b" id="c-primary" style="width:3rem;height:2.4rem;border:none;border-radius:8px;cursor:pointer;background:none" onchange="previewTheme()"/>
+              <input type="text" class="df" id="c-primary-hex" value="#c9956b" style="flex:1" oninput="document.getElementById('c-primary').value=this.value;previewTheme()"/>
+            </div>
+          </div>
+          <div class="fg">
+            <label>Gold Accent</label>
+            <div style="display:flex;align-items:center;gap:.7rem">
+              <input type="color" value="#c9a84c" id="c-gold" style="width:3rem;height:2.4rem;border:none;border-radius:8px;cursor:pointer;background:none" onchange="previewTheme()"/>
+              <input type="text" class="df" id="c-gold-hex" value="#c9a84c" style="flex:1" oninput="document.getElementById('c-gold').value=this.value;previewTheme()"/>
+            </div>
+          </div>
+        </div>
+        <div style="margin-bottom:1.1rem">
+          <label style="font-size:.73rem;color:rgba(255,255,255,.42);display:block;margin-bottom:.5rem">Quick Presets</label>
+          <div class="sw-row">
+            <div class="sw sel" style="background:linear-gradient(135deg,#c9956b,#c9a84c)" title="Rose Gold" onclick="applyPreset('#c9956b','#c9a84c',this)"></div>
+            <div class="sw" style="background:linear-gradient(135deg,#880e4f,#c62828)" title="Royal Crimson" onclick="applyPreset('#880e4f','#c62828',this)"></div>
+            <div class="sw" style="background:linear-gradient(135deg,#1a237e,#4527a0)" title="Sapphire" onclick="applyPreset('#1a237e','#4527a0',this)"></div>
+            <div class="sw" style="background:linear-gradient(135deg,#1b5e20,#2e7d32)" title="Emerald" onclick="applyPreset('#1b5e20','#2e7d32',this)"></div>
+            <div class="sw" style="background:linear-gradient(135deg,#4a148c,#7b1fa2)" title="Royal Purple" onclick="applyPreset('#4a148c','#7b1fa2',this)"></div>
+            <div class="sw" style="background:linear-gradient(135deg,#212121,#424242)" title="Elegant Black" onclick="applyPreset('#212121','#424242',this)"></div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.05);border-radius:12px;padding:.9rem;margin-bottom:.9rem">
+          <div style="display:flex;gap:.6rem;align-items:center">
+            <div id="prev-btn" style="background:linear-gradient(135deg,#c9956b,#c9a84c);color:white;padding:.45rem 1.1rem;border-radius:30px;font-size:.8rem;font-weight:500">Shop Now</div>
+            <div id="prev-link" style="color:#c9956b;font-size:.8rem">View Collection →</div>
+          </div>
+          <div id="prev-bar" style="width:3rem;height:3px;background:linear-gradient(90deg,#c9956b,#c9a84c);border-radius:2px;margin-top:.6rem"></div>
+        </div>
+        <button class="btn-a btn-a-pri" onclick="applyTheme()"><i class="fa-solid fa-paint-roller"></i> Apply Theme to Site</button>
+      </div>
+      <div class="a-card">
+        <h4>Typography & <em>Fonts</em></h4>
+        <div class="f2">
+          <div class="fg"><label>Display Font</label><select class="df" onchange="showToast('Font updated!')"><option>Cormorant Garamond (current)</option><option>Playfair Display</option><option>EB Garamond</option><option>Lora</option></select></div>
+          <div class="fg"><label>Body Font</label><select class="df" onchange="showToast('Font updated!')"><option>Jost (current)</option><option>Inter</option><option>DM Sans</option><option>Poppins</option></select></div>
+          <div class="fg"><label>Script Font</label><select class="df"><option>Great Vibes (current)</option><option>Dancing Script</option><option>Pacifico</option></select></div>
+          <div class="fg"><label>Base Font Size</label><select class="df"><option>16px (default)</option><option>14px (compact)</option><option>18px (large)</option></select></div>
+        </div>
+        <button class="btn-a btn-a-pri" onclick="showToast('Typography saved! ')"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+      </div>
+      <div class="a-card">
+        <h4>Site <em>Name & Logo</em></h4>
+        <div class="f2">
+          <div class="fg"><label>Site Name</label><input type="text" class="df" value="Sherin Jumkas"/></div>
+          <div class="fg"><label>Tagline</label><input type="text" class="df" value="Luxury Jewellery Marketplace"/></div>
+          <div class="fg f-full"><div style="border:2px dashed rgba(255,255,255,.14);border-radius:10px;padding:1.4rem;text-align:center;cursor:pointer" onclick="showToast('Logo upload coming soon!')"><div style="font-size:2rem;margin-bottom:.3rem">️</div><div style="font-size:.8rem;color:rgba(255,255,255,.38)">Upload logo (SVG or PNG, min 200×200px)</div></div></div>
+        </div>
+        <button class="btn-a btn-a-pri" onclick="showToast('Branding saved! ')"><i class="fa-solid fa-floppy-disk"></i> Save Branding</button>
+      </div>
+    </div>
+
+    <!-- ═══ LOYALTY ═══ -->
+    <div id="panel-loyalty" class="a-panel">
+      <div class="sec-hd"><h3>Loyalty <em>Tiers</em></h3></div>
+      <div id="tiers-wrap"></div>
+      <button class="btn-a btn-a-pri" onclick="saveLoyalty()"><i class="fa-solid fa-floppy-disk"></i> Save All Tier Settings</button>
+    </div>
+
+    <!-- ═══ SETTINGS ═══ -->
+    <div id="panel-settings" class="a-panel">
+      <div class="a-card">
+        <h4>General <em>Settings</em></h4>
+        <div class="f2">
+          <div class="fg"><label>Platform Commission (%)</label><input type="number" class="df" id="si-comm" value="8" min="0" max="30"/></div>
+          <div class="fg"><label>Free Shipping Threshold (₹)</label><input type="number" class="df" id="si-ship" value="999"/></div>
+          <div class="fg"><label>Max Return Days</label><input type="number" class="df" value="7"/></div>
+          <div class="fg"><label>Payout Cycle</label><select class="df"><option>48 Hours</option><option>Weekly</option><option>Monthly</option></select></div>
+        </div>
+        <button class="btn-a btn-a-pri" onclick="saveSettings()"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+      </div>
+      <div class="a-card">
+        <h4>Security & <em>Access</em></h4>
+        <div class="tr-row"><span>Two-Factor Auth for Admins</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>Login Attempts Limit (5/hr)</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>IP Whitelist for Admin Panel</span><div class="a-tgl" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>Audit Log</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+      </div>
+    </div>
+
+    <!-- ═══ NOTIFICATIONS ═══ -->
+    <!-- ADMIN ACCOUNTS PANEL -->
+    <div id="panel-admins" class="a-panel">
+      <div class="sec-hd"><h3>Admin Accounts</h3></div>
+      <div class="card" style="margin-bottom:1rem">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+          <input id="admin-search" placeholder="Search admins..." style="padding:.5rem .9rem;border:1.5px solid var(--beige);border-radius:8px;font-size:.83rem;width:240px" oninput="renderAdmins()">
+        </div>
+        <div class="tbl-wrap"><table class="a-tbl">
+          <thead><tr><th>ID</th><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Created</th><th>Last Login</th><th>Actions</th></tr></thead>
+          <tbody id="admins-tbody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- AUDIT LOGS PANEL -->
+    <div id="panel-audit" class="a-panel">
+      <div class="sec-hd"><h3>Audit Logs</h3></div>
+      <div class="card" style="margin-bottom:1rem">
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem">
+          <input id="audit-search" placeholder="Search logs..." style="padding:.5rem .9rem;border:1.5px solid var(--beige);border-radius:8px;font-size:.83rem;flex:1;min-width:180px" oninput="renderAuditLogs()">
+          <select id="audit-module" style="padding:.5rem .9rem;border:1.5px solid var(--beige);border-radius:8px;font-size:.83rem" onchange="renderAuditLogs()">
+            <option value="">All Modules</option>
+            <option>Auth</option><option>Users</option><option>Sellers</option>
+            <option>Products</option><option>Orders</option><option>Settings</option>
+          </select>
+        </div>
+        <div class="tbl-wrap"><table class="a-tbl">
+          <thead><tr><th>Time</th><th>Admin</th><th>Action</th><th>Module</th><th>Before</th><th>After</th><th>Device</th></tr></thead>
+          <tbody id="audit-tbody"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div id="panel-notif" class="a-panel">
+      <div class="a-card">
+        <h4>Send <em>Notification</em></h4>
+        <div class="f2">
+          <div class="fg"><label>Target</label><select class="df"><option>All Users</option><option>Buyers Only</option><option>Sellers Only</option></select></div>
+          <div class="fg"><label>Channel</label><select class="df"><option>Push Notification</option><option>Email</option><option>SMS</option><option>All Channels</option></select></div>
+          <div class="fg f-full"><label>Title</label><input type="text" class="df" placeholder="e.g.  New Collection Arrived!"/></div>
+          <div class="fg f-full"><label>Message</label><textarea class="df" rows="4" placeholder="Write your message…"></textarea></div>
+        </div>
+        <button class="btn-a btn-a-pri" onclick="showToast('Notification sent to all users! ')"><i class="fa-solid fa-paper-plane"></i> Send Now</button>
+      </div>
+      <div class="a-card">
+        <h4>Auto <em>Notifications</em></h4>
+        <div class="tr-row"><span>Order Confirmation (to buyer)</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>Shipped Alert (to buyer)</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>New Order (to seller)</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>New Seller Registration (to admin)</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>Low Stock Alert (to seller)</span><div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+        <div class="tr-row"><span>Weekly Revenue Summary</span><div class="a-tgl" onclick="this.classList.toggle('on');showToast('Updated!')"></div></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /wrap -->
+
+<!-- ═══ POPUPS ═══ -->
+<div class="pop-ov" id="pop-add-seller"><div class="pop">
+  <button class="pop-close" onclick="closePop('pop-add-seller')"><i class="fa-solid fa-xmark"></i></button>
+  <h3 style="font-family:var(--font-display);font-weight:300;margin-bottom:1.1rem;font-size:1.3rem">Add <em style="color:#e8b4a0;font-style:italic">Seller</em></h3>
+  <div class="fg"><label>Shop Name</label><input type="text" class="df" placeholder="Priya Jumkas Crafts"/></div>
+  <div class="fg"><label>Owner Email</label><input type="email" class="df" placeholder="owner@shop.com"/></div>
+  <div class="fg"><label>City</label><input type="text" class="df" placeholder="Chennai"/></div>
+  <div class="fg"><label>Status</label><select class="df"><option>approved</option><option>pending</option></select></div>
+  <button class="btn-a btn-a-pri" onclick="addSellerDynamic()"><i class="fa-solid fa-check"></i> Add Seller</button>
+</div></div>
+
+<div class="pop-ov" id="pop-add-product"><div class="pop">
+  <button class="pop-close" onclick="closePop('pop-add-product')"><i class="fa-solid fa-xmark"></i></button>
+  <h3 style="font-family:var(--font-display);font-weight:300;margin-bottom:1.1rem;font-size:1.3rem">Add <em style="color:#e8b4a0;font-style:italic">Product</em></h3>
+  <div class="fg"><label>Product Name</label><input type="text" class="df" id="np-name" placeholder="22K Temple Jumka"/></div>
+  <div class="fg"><label>Category</label><select class="df" id="np-cat"><option>Temple</option><option>Bridal</option><option>Oxidised</option><option>Kundan</option></select></div>
+  <div class="fg"><label>Price (₹)</label><input type="number" class="df" id="np-price" placeholder="1999"/></div>
+  <div class="fg"><label>Stock</label><input type="number" class="df" id="np-stock" placeholder="10"/></div>
+  <button class="btn-a btn-a-pri" onclick="addProductDynamic()"><i class="fa-solid fa-check"></i> Add Product</button>
+</div></div>
+
+<div class="pop-ov" id="pop-add-cat"><div class="pop">
+  <button class="pop-close" onclick="closePop('pop-add-cat')"><i class="fa-solid fa-xmark"></i></button>
+  <h3 style="font-family:var(--font-display);font-weight:300;margin-bottom:1.1rem;font-size:1.3rem">New <em style="color:#e8b4a0;font-style:italic">Category</em></h3>
+  <div class="fg"><label>Category Name</label><input type="text" class="df" id="nc-name" placeholder="e.g. Polki Jumkas"/></div>
+  <div class="fg"><label>Icon (Font Awesome class, e.g. fa-gem)</label><input type="text" class="df" id="nc-icon" placeholder="fa-gem"/></div>
+  <div class="fg"><label>Description</label><textarea class="df" rows="2" id="nc-desc" placeholder="Short description…"></textarea></div>
+  <button class="btn-a btn-a-pri" onclick="addCategoryDynamic()"><i class="fa-solid fa-check"></i> Create Category</button>
+</div></div>
+
+<div class="pop-ov" id="pop-add-code"><div class="pop">
+  <button class="pop-close" onclick="closePop('pop-add-code')"><i class="fa-solid fa-xmark"></i></button>
+  <h3 style="font-family:var(--font-display);font-weight:300;margin-bottom:1.1rem;font-size:1.3rem">New <em style="color:#e8b4a0;font-style:italic">Discount Code</em></h3>
+  <div class="fg"><label>Code</label><input type="text" class="df" placeholder="e.g. FESTIVE25" style="text-transform:uppercase"/></div>
+  <div class="fg"><label>Discount Type</label><select class="df"><option>Percentage (%)</option><option>Fixed Amount (₹)</option></select></div>
+  <div class="fg"><label>Value</label><input type="number" class="df" placeholder="25"/></div>
+  <div class="fg"><label>Max Uses</label><input type="number" class="df" placeholder="1000"/></div>
+  <div class="fg"><label>Expiry Date</label><input type="date" class="df"/></div>
+  <button class="btn-a btn-a-pri" onclick="showToast('Code created! ');closePop('pop-add-code')"><i class="fa-solid fa-check"></i> Create Code</button>
+</div></div>
+
+<script src="auth.js"></script>
+<script>
+// ════ LOGIN ═══════════════════════════════════════════════════
+function togglePw(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  const icon = btn.querySelector('i');
+  if (icon) icon.className = inp.type==='text' ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+}
+
+function toggleAdmPw() {
+  const inp = document.getElementById('adm-p');
+  const icon = document.getElementById('adm-eye');
+  inp.type = inp.type==='password' ? 'text' : 'password';
+  if(icon) icon.className = inp.type==='text' ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+}
+
+async function tryLogin() {
+  const username = document.getElementById('adm-u').value.trim();
+  const password = document.getElementById('adm-p').value;
+  const errEl = document.getElementById('login-err');
+  const btn = document.querySelector('#login-gate .btn-primary');
+  if (!username || !password) { errEl.style.display='block'; errEl.textContent='Please enter username and password.'; return; }
+  if (btn) { btn.disabled=true; btn.textContent='Verifying...'; }
+  try {
+    const admin = await verifyAdminLogin(username, password);
+    if (admin) {
+      errEl.style.display='none';
+      const adminU = {
+        name: admin.name, role:'admin', shop:'',
+        initials: admin.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2),
+        adminVerified: true, adminRole: admin.role, adminId: admin.id
+      };
+      saveUser(adminU);
+      addAuditLog(admin.name, 'Login', 'Auth', '', 'Logged in');
+      initAdmin(admin.name, admin.role);
+    } else {
+      errEl.style.display='block';
+      errEl.textContent='Invalid username or password.';
+      document.getElementById('adm-p').value='';
+      document.getElementById('adm-p').focus();
+    }
+  } finally {
+    if (btn) { btn.disabled=false; btn.textContent='Sign In'; }
+  }
+}
+
+function checkAutoLogin() {
+  const u = getUser();
+  if(u && u.role==='admin' && u.adminVerified) initAdmin(u.name, u.adminRole);
+}
+
+function initAdmin(name, role) {
+  document.getElementById('login-gate').classList.add('hidden');
+  document.getElementById('wrap').style.display='flex';
+  document.getElementById('sb-uname').textContent = name;
+  document.getElementById('sb-av').textContent = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const roleEl = document.getElementById('sb-urole') || document.querySelector('.sb-urole');
+  if (roleEl) roleEl.textContent = role || 'ADMIN';
+  renderAll();
+  renderAdmins();
+  renderAuditLogs();
+}
+
+function adminLogout() {
+  const u = getUser();
+  if (u) addAuditLog(u.name, 'Logout', 'Auth', '', 'Logged out');
+  clearUser();
+  window.location.href = 'index.html';
+}
+
+// ════ PANELS ═════════════════════════════════════════════════
+const panelTitles = {
+  dashboard:'Dashboard <em>Overview</em>',analytics:'Analytics <em>& Insights</em>',
+  users:'User <em>Management</em>',sellers:'Seller <em>Management</em>',
+  products:'Product <em>Catalogue</em>',categories:'Categories <em>& Tags</em>',
+  orders:'Order <em>Management</em>',admins:'Admin <em>Accounts</em>',audit:'Audit <em>Logs</em>',site:'Site <em>Content</em>',
+  banners:'Banners <em>& Promos</em>',theme:'Theme <em>& Branding</em>',
+  loyalty:'Loyalty <em>Tiers</em>',settings:'System <em>Settings</em>',notif:'Push <em>Notifications</em>'
+};
+function showPanel(name, el) {
+  document.querySelectorAll('.a-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  const panel = document.getElementById('panel-'+name);
+  if(panel) panel.classList.add('active');
+  if(el) el.classList.add('active');
+  document.getElementById('page-hd').innerHTML = panelTitles[name]||name;
+  if(window.innerWidth<1024) document.getElementById('sidebar').classList.remove('open');
+}
+
+// ════ RENDER ALL ══════════════════════════════════════════════
+function renderAll() {
+  renderDashStats();
+  renderChart();
+  renderDashOrders();
+  renderUsers();
+  renderSellers();
+  renderProducts();
+  renderOrders();
+  renderCategories();
+  renderLoyalty();
+  renderSiteForm();
+  renderAnalytics();
+  initBanner();
+  renderAdmins();
+  renderAuditLogs();
+}
+
+function renderDashStats() {
+  const orders = getOrders(), sellers = getSellers(), users = getUsers(), prods = getProducts();
+  const revenue = orders.reduce((s,o)=>s+o.amount,0);
+  document.getElementById('sb-users-pill').textContent = users.length;
+  document.getElementById('sb-sellers-pill').textContent = sellers.length;
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="a-stat g"><div class="ico"></div><div class="val">₹${(revenue/100000).toFixed(1)}L</div><div class="lbl">Total Revenue</div><div class="tr up">↑ 22% this month</div></div>
+    <div class="a-stat p"><div class="ico"></div><div class="val">${orders.length}</div><div class="lbl">Total Orders</div><div class="tr up">↑ 12 this week</div></div>
+    <div class="a-stat l"><div class="ico"></div><div class="val">${users.length}</div><div class="lbl">Registered Users</div><div class="tr up">↑ 89 today</div></div>
+    <div class="a-stat r"><div class="ico"></div><div class="val">${sellers.filter(s=>s.status==='active').length}</div><div class="lbl">Active Sellers</div><div class="tr up">${sellers.filter(s=>s.status==='pending').length} pending</div></div>
+    <div class="a-stat g"><div class="ico"></div><div class="val">${prods.filter(p=>p.status==='active').length}</div><div class="lbl">Live Products</div><div class="tr up">↑ 12 this week</div></div>
+    <div class="a-stat p"><div class="ico"></div><div class="val">7.8%</div><div class="lbl">Conversion Rate</div><div class="tr dn">↓ 0.4%</div></div>`;
+}
+
+function renderChart() {
+  const revData = [{m:'Dec',v:1.84},{m:'Jan',v:2.2},{m:'Feb',v:2.18},{m:'Mar',v:2.89},{m:'Apr',v:3.41},{m:'May',v:2.84}];
+  const max = Math.max(...revData.map(r=>r.v));
+  const chart = document.getElementById('dash-chart'), lbl = document.getElementById('dash-chart-lbl');
+  if(chart) chart.innerHTML = revData.map(r=>`<div class="b-col"><div class="b-val">₹${r.v}L</div><div class="b-bar" style="height:${(r.v/max*100)}%" title="₹${r.v}L"></div></div>`).join('');
+  if(lbl) lbl.innerHTML = revData.map(r=>`<div style="flex:1;text-align:center;font-size:.6rem;color:rgba(255,255,255,.32)">${r.m}</div>`).join('');
+}
+
+function renderDashOrders() {
+  const orders = getOrders();
+  const sellers = getSellers().filter(s=>s.status==='pending');
+  const dot = document.getElementById('dash-orders');
+  if(dot) dot.innerHTML = orders.slice(0,4).map(o=>`<tr>
+    <td style="color:#e8b4a0;font-size:.73rem">${o.id}</td><td>${o.customer}</td>
+    <td style="font-weight:500">₹${o.amount.toLocaleString()}</td>
+    <td><span class="bs ${o.status==='Delivered'?'bs-ok':o.status==='Shipped'?'bs-warn':o.status==='Cancelled'?'bs-err':'bs-info'}">${o.status}</span></td>
+  </tr>`).join('');
+  const dp = document.getElementById('dash-pending');
+  if(dp) dp.innerHTML = sellers.length ? sellers.map(s=>`<tr>
+    <td><div style="font-weight:500;font-size:.8rem">${s.shop}</div><div style="font-size:.7rem;color:rgba(255,255,255,.38)">${s.owner}</div></td>
+    <td>${s.city}</td>
+    <td><button class="ab ab-ok" onclick="approveSeller('${s.id}')">Approve</button></td>
+  </tr>`).join('') : '<tr><td colspan="3" style="color:rgba(255,255,255,.3);text-align:center;padding:1rem">No pending sellers</td></tr>';
+}
+
+function renderUsers(list) {
+  const users = list || getUsers();
+  const tb = document.getElementById('users-tbody');
+  if(!tb) return;
+  tb.innerHTML = users.map((u,i)=>`<tr>
+    <td style="color:rgba(255,255,255,.35)">${i+1}</td>
+    <td style="font-weight:500">${u.name}</td>
+    <td style="color:rgba(255,255,255,.45);font-size:.76rem">${u.email||'—'}</td>
+    <td><span class="bs ${u.role==='seller'?'bs-gold':u.role==='admin'?'bs-ok':'bs-lav'}">${u.role}</span></td>
+    <td>${u.orders||0}</td>
+    <td style="color:rgba(255,255,255,.35);font-size:.76rem">${u.joined||'—'}</td>
+    <td><span class="bs ${u.status==='suspended'?'bs-err':'bs-ok'}">${u.status||'active'}</span></td>
+    <td style="display:flex;gap:.3rem;flex-wrap:wrap">
+      <button class="ab ab-view" onclick="viewUser(${u.id})">View</button>
+      ${u.status==='suspended'
+        ? `<button class="ab ab-ok" onclick="toggleSuspend(${u.id})">Unsuspend</button>`
+        : `<button class="ab ab-edit" onclick="toggleSuspend(${u.id})">Suspend</button>`
+      }
+      <button class="ab ab-del" onclick="deleteUser(${u.id})">Delete</button>
+    </td>
+  </tr>`).join('');
+}
+
+function filterUsers(search, role) {
+  let users = getUsers();
+  const s = (search !== null && search !== undefined) ? search : (document.querySelector('.users-search')?.value||'');
+  const r = role !== undefined ? role : (document.querySelector('.users-role-filter')?.value||'All Roles');
+  if(s) users = users.filter(u=>u.name.toLowerCase().includes(s.toLowerCase())||(u.email||'').toLowerCase().includes(s.toLowerCase()));
+  if(r && r!=='All Roles') users = users.filter(u=>u.role===r);
+  renderUsers(users);
+}
+
+function toggleSuspend(id) {
+  const users = getUsers();
+  const u = users.find(x=>x.id===id);
+  if(!u) return;
+  const wasSuspended = u.status === 'suspended';
+  u.status = wasSuspended ? 'active' : 'suspended';
+  saveUsers(users);
+  renderUsers();
+  showToast(wasSuspended ? u.name + ' has been unsuspended ' : u.name + ' has been suspended');
+}
+
+function deleteUser(id) {
+  const users = getUsers();
+  const u = users.find(x=>x.id===id);
+  if(!u) return;
+  if(!confirm('Permanently delete account for ' + u.name + '? This cannot be undone.')) return;
+  const updated = users.filter(x=>x.id!==id);
+  saveUsers(updated);
+  renderUsers();
+  showToast('Account deleted: ' + u.name);
+}
+
+function viewUser(id) {
+  const users = getUsers();
+  const u = users.find(x=>x.id===id);
+  if(!u) return;
+  showToast(' ' + u.name + ' | ' + u.role + ' | ' + (u.email||'No email') + ' | Status: ' + (u.status||'active'));
+}
+
+function banUser(id) { toggleSuspend(id); }
+
+function renderSellers() {
+  const sellers = getSellers();
+  const tb = document.getElementById('sellers-tbody');
+  if(!tb) return;
+  tb.innerHTML = sellers.map((s,i)=>`<tr>
+    <td style="color:rgba(255,255,255,.35)">${i+1}</td>
+    <td style="font-weight:500">${s.shop}</td><td>${s.owner}</td><td>${s.city}</td>
+    <td>${s.products||0}</td>
+    <td>${s.revenue>0?'₹'+Math.floor(s.revenue/1000)+'K':'₹0'}</td>
+    <td>${s.rating>0?s.rating+'':'—'}</td>
+    <td><span class="bs ${s.status==='active'?'bs-ok':'bs-warn'}">${s.status}</span></td>
+    <td style="display:flex;gap:.3rem;flex-wrap:wrap">
+      ${s.status==='pending'?`<button class="ab ab-ok" onclick="approveSeller(${s.id})">Approve</button>`:''}
+      <button class="ab ab-edit" onclick="showToast('Editing ${s.shop}…')">Edit</button>
+      <button class="ab ab-del" onclick="removeSeller(${s.id})">Remove</button>
+    </td>
+  </tr>`).join('');
+}
+
+function approveSeller(id) {
+  const sellers = getSellers();
+  const s = sellers.find(x=>x.id==id);
+  if(s){s.status='active';saveSellers(sellers);renderSellers();renderDashOrders();showToast('Seller approved! ');}
+}
+function removeSeller(id) {
+  const sellers = getSellers().filter(s=>s.id!=id);
+  saveSellers(sellers); renderSellers(); renderDashStats(); showToast('Seller removed');
+}
+
+function addSellerDynamic() {
+  showToast('Seller added! '); closePop('pop-add-seller');
+  renderSellers(); renderDashStats();
+}
+
+function renderProducts() {
+  const prods = getProducts();
+  const tb = document.getElementById('products-tbody');
+  if(!tb) return;
+  tb.innerHTML = prods.map((p,i)=>`<tr>
+    <td style="color:rgba(255,255,255,.35)">${i+1}</td>
+    <td style="font-weight:500;max-width:150px">${p.name}</td>
+    <td style="color:rgba(255,255,255,.45);font-size:.76rem">${p.seller}</td>
+    <td>${p.category}</td>
+    <td style="color:#e8b4a0;font-weight:500">₹${p.price.toLocaleString()}</td>
+    <td>${p.status==='removed'?'<span style="color:#f48fb1">Removed</span>':10}</td>
+    <td>${p.reviews||0}</td>
+    <td><span class="bs ${p.status==='active'?'bs-ok':'bs-warn'}">${p.status}</span></td>
+    <td style="display:flex;gap:.3rem">
+      <button class="ab ab-edit" onclick="showToast('Editing…')">Edit</button>
+      <button class="ab ab-del" onclick="removeProduct(${p.id})">Remove</button>
+    </td>
+  </tr>`).join('');
+}
+
+function removeProduct(id) {
+  const prods = getProducts();
+  const p = prods.find(x=>x.id===id);
+  if(p){p.status='removed';saveProducts(prods);renderProducts();showToast('Product removed');}
+}
+function addProductDynamic() {
+  const name=document.getElementById('np-name').value.trim()||'New Product';
+  const prods=getProducts();
+  prods.push({id:Date.now(),name,seller:'Admin Added',price:parseInt(document.getElementById('np-price').value)||999,original:1500,discount:33,rating:0,reviews:0,category:document.getElementById('np-cat').value,icon:'fa-gem',tag:'New',status:'active'});
+  saveProducts(prods); renderProducts(); renderDashStats(); closePop('pop-add-product');
+  showToast(`"${name}" added! `);
+}
+
+function renderOrders() {
+  const orders = getOrders();
+  const tb = document.getElementById('orders-tbody');
+  if(!tb) return;
+  tb.innerHTML = orders.map(o=>`<tr>
+    <td style="color:#e8b4a0;font-weight:500">${o.id}</td>
+    <td>${o.customer}</td>
+    <td style="color:rgba(255,255,255,.45);font-size:.76rem">${o.seller}</td>
+    <td>${o.product}</td>
+    <td style="font-weight:500">₹${o.amount.toLocaleString()}</td>
+    <td><span class="bs ${o.status==='Delivered'?'bs-ok':o.status==='Shipped'?'bs-warn':o.status==='Cancelled'?'bs-err':'bs-info'}">${o.status}</span></td>
+    <td style="color:rgba(255,255,255,.35);font-size:.75rem">${o.date}</td>
+    <td><button class="ab ab-view" onclick="showToast('Viewing ${o.id}…')">View</button></td>
+  </tr>`).join('');
+}
+
+function renderCategories() {
+  const cats = getCategories();
+  const grid = document.getElementById('cat-grid');
+  if(!grid) return;
+  grid.innerHTML = cats.map(c=>`<div class="cat-chip">
+    <div class="cat-info"><span style="font-size:1.3rem"><i class="fa-solid ${c.icon}" style="color:var(--rg)"></i></span>
+      <div><div style="font-weight:500;font-size:.8rem">${c.name}</div><div style="font-size:.7rem;color:rgba(255,255,255,.38)">ID: ${c.id}</div></div>
+    </div>
+    <div style="display:flex;gap:.4rem;align-items:center">
+      <div class="a-tgl on" onclick="this.classList.toggle('on');showToast('Updated!')"></div>
+      <button class="ab ab-del" onclick="removeCat(${c.id})">x</button>
+    </div>
+  </div>`).join('');
+}
+
+function addCategoryDynamic() {
+  const name=document.getElementById('nc-name').value.trim();
+  if(!name){showToast('Enter category name');return;}
+  const cats=getCategories();
+  cats.push({id:Date.now(),name,icon:document.getElementById('nc-icon').value.trim()||'fa-gem'});
+  saveCategories(cats); renderCategories(); closePop('pop-add-cat');
+  showToast(`Category "${name}" added! `);
+}
+function removeCat(id) {
+  const cats = getCategories().filter(c=>c.id!==id);
+  saveCategories(cats); renderCategories(); showToast('Category removed');
+}
+
+function renderLoyalty() {
+  const tiers = getLoyaltyTiers();
+  const icons=['fa-medal','fa-trophy','fa-gem'];
+  const tw = document.getElementById('tiers-wrap');
+  if(!tw) return;
+  tw.innerHTML = tiers.map((t,i)=>`<div class="tier-card">
+    <div class="tier-hd">
+      <i class="fa-solid ${icons[i]}" style="font-size:1.5rem;color:#e8b4a0"></i>
+      <span style="font-family:var(--font-display);font-size:1.1rem">${t.tier}</span>
+      <span style="margin-left:auto;font-size:.73rem;background:rgba(255,255,255,.07);border-radius:20px;padding:.18rem .65rem;color:rgba(255,255,255,.45)">${t.range}</span>
+    </div>
+    <div class="tier-form">
+      <div class="fg"><label>Point Range</label><input type="text" class="df" value="${t.range}" style="font-size:.8rem" onchange="updateTier(${i},'range',this.value)"/></div>
+      <div class="fg"><label>Points Min</label><input type="number" class="df" value="${t.pointMin}" style="font-size:.8rem" onchange="updateTier(${i},'pointMin',parseInt(this.value))"/></div>
+      <div class="fg"><label>Points Max</label><input type="number" class="df" value="${t.pointMax}" style="font-size:.8rem" onchange="updateTier(${i},'pointMax',parseInt(this.value))"/></div>
+    </div>
+    <div class="fg" style="margin-top:.5rem"><label>Description</label><textarea class="df" rows="2" style="font-size:.8rem" onchange="updateTier(${i},'desc',this.value)">${t.desc}</textarea></div>
+  </div>`).join('');
+}
+
+function updateTier(idx, key, val) {
+  const tiers = getLoyaltyTiers();
+  if(tiers[idx]) { tiers[idx][key]=val; saveLoyaltyTiers(tiers); }
+}
+function saveLoyalty() { showToast('Loyalty tiers saved! '); }
+
+// ── SITE CONTENT FORM ────────────────────────────────────────
+function renderSiteForm() {
+  const s = getSiteSettings();
+  const set = (id, val) => { const el=document.getElementById(id); if(el) el.value=val; };
+  set('si-hero-title', s.heroTitle||'');
+  set('si-hero-sub', s.heroSub||'');
+  set('si-cta1', s.heroCta1||'');
+  set('si-cta2', s.heroCta2||'');
+  set('si-s1', (s.stat1||'')+(s.stat1Label?' '+s.stat1Label:''));
+  set('si-s2', (s.stat2||'')+(s.stat2Label?' '+s.stat2Label:''));
+  set('si-s3', (s.stat3||'')+(s.stat3Label?' '+s.stat3Label:''));
+  set('si-s4', (s.stat4||'')+(s.stat4Label?' '+s.stat4Label:''));
+  set('si-announce', s.announcementBar||'');
+  set('si-comm', s.commission||8);
+  set('si-ship', s.freeShippingMin||999);
+  // Toggles
+  const setTgl = (id, val) => { const el=document.getElementById(id); if(el){el.classList.toggle('on',!!val);} };
+  setTgl('tgl-ai', s.aiStudioActive);
+  setTgl('tgl-selreg', s.sellerRegOpen);
+  setTgl('tgl-loyalty', s.loyaltyActive);
+  setTgl('tgl-ann', s.announcementActive);
+  setTgl('tgl-sale', s.saleBannerActive);
+  setTgl('tgl-maint', s.maintenanceMode);
+}
+
+function toggleSetting(key, el) {
+  el.classList.toggle('on');
+  const s = getSiteSettings();
+  s[key] = el.classList.contains('on');
+  saveSiteSettings(s);
+  showToast('Setting updated!');
+}
+
+function saveSiteContent() {
+  const s = getSiteSettings();
+  s.heroTitle = document.getElementById('si-hero-title').value;
+  s.heroSub = document.getElementById('si-hero-sub').value;
+  s.heroCta1 = document.getElementById('si-cta1').value;
+  s.heroCta2 = document.getElementById('si-cta2').value;
+  s.announcementBar = document.getElementById('si-announce').value;
+  saveSiteSettings(s);
+  showToast('Site content saved & applied! ');
+}
+
+function saveSettings() {
+  const s = getSiteSettings();
+  s.commission = parseInt(document.getElementById('si-comm').value)||8;
+  s.freeShippingMin = parseInt(document.getElementById('si-ship').value)||999;
+  saveSiteSettings(s);
+  showToast('Settings saved! ');
+}
+
+// ── ANALYTICS ───────────────────────────────────────────────
+function renderAnalytics() {
+  const ca = document.getElementById('cat-analytics');
+  if(ca) {
+    const data = [['Temple Jumkas','₹2.4L',84],['Bridal Jumkas','₹3.1L',100],['Oxidised Silver','₹1.2L',39],['Kundan','₹0.9L',29],['Chandbali','₹1.8L',58]];
+    ca.innerHTML = data.map(d=>`<div style="display:flex;align-items:center;gap:.8rem">
+      <div style="width:130px;font-size:.8rem;color:rgba(255,255,255,.65)">${d[0]}</div>
+      <div style="flex:1;background:rgba(255,255,255,.08);border-radius:4px;height:7px;overflow:hidden"><div style="width:${d[2]}%;height:100%;background:linear-gradient(90deg,var(--rg),var(--gold));border-radius:4px"></div></div>
+      <div style="width:55px;text-align:right;font-size:.8rem;color:#e8b4a0;font-weight:500">${d[1]}</div>
+    </div>`).join('');
+  }
+  const tf = document.getElementById('traffic');
+  if(tf) {
+    const src = [['Organic Search','48%',48],['Direct','22%',22],['Social Media','18%',18],['Referral','8%',8],['Paid Ads','4%',4]];
+    tf.innerHTML = src.map(s=>`<div style="display:flex;align-items:center;gap:.8rem">
+      <div style="width:130px;font-size:.8rem;color:rgba(255,255,255,.65)">${s[0]}</div>
+      <div style="flex:1;background:rgba(255,255,255,.08);border-radius:4px;height:7px;overflow:hidden"><div style="width:${s[2]}%;height:100%;background:linear-gradient(90deg,var(--lav),var(--pink));border-radius:4px"></div></div>
+      <div style="width:40px;text-align:right;font-size:.8rem;color:rgba(255,255,255,.5)">${s[1]}</div>
+    </div>`).join('');
+  }
+}
+
+// ── BANNER ──────────────────────────────────────────────────
+function initBanner() {
+  const s = getSiteSettings();
+  const bt = document.getElementById('ban-text');
+  const bs = document.getElementById('ban-sub');
+  if(bt) bt.value = s.saleBannerText||' Grand Summer Sale – Up to 40% Off!';
+  if(bs) bs.value = 'Free shipping above ₹999 · Code: SUMMER40';
+  updateBanPreview();
+}
+function updateBanPreview() {
+  const t=document.getElementById('ban-text')?.value||'';
+  const sub=document.getElementById('ban-sub')?.value||'';
+  const bg=document.getElementById('ban-bg')?.value||'';
+  const ph=document.getElementById('ban-prev-h'),pp=document.getElementById('ban-prev-p'),pv=document.getElementById('ban-prev');
+  if(ph) ph.textContent=t;
+  if(pp) pp.textContent=sub;
+  if(pv&&bg) pv.style.background=bg;
+}
+function saveBanner() {
+  const s=getSiteSettings();
+  s.saleBannerText=document.getElementById('ban-text')?.value||'';
+  s.saleBannerActive=true;
+  saveSiteSettings(s);
+  showToast('Banner saved and live! ');
+}
+
+// ── THEME ────────────────────────────────────────────────────
+function previewTheme() {
+  const p=document.getElementById('c-primary').value;
+  const g=document.getElementById('c-gold').value;
+  document.getElementById('c-primary-hex').value=p;
+  document.getElementById('c-gold-hex').value=g;
+  document.getElementById('prev-btn').style.background=`linear-gradient(135deg,${p},${g})`;
+  document.getElementById('prev-link').style.color=p;
+  document.getElementById('prev-bar').style.background=`linear-gradient(90deg,${p},${g})`;
+}
+function applyPreset(p,g,el) {
+  document.querySelectorAll('.sw').forEach(s=>s.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('c-primary').value=p;
+  document.getElementById('c-gold').value=g;
+  previewTheme();
+}
+function applyTheme() {
+  const p=document.getElementById('c-primary').value;
+  const g=document.getElementById('c-gold').value;
+  const s=getSiteSettings();
+  s.primaryColor=p; s.goldColor=g;
+  saveSiteSettings(s);
+  document.documentElement.style.setProperty('--rg',p);
+  document.documentElement.style.setProperty('--gold',g);
+  showToast('Theme applied to site! ');
+}
+
+// ── POPUPS ───────────────────────────────────────────────────
+function openPop(id){document.getElementById(id).classList.add('open');}
+function closePop(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.pop-ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closePop(o.id);}));
+
+// ── TOAST (standalone, no shared.css on this page) ──────────
+let _tt;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),3200);}
+
+// ── INIT ─────────────────────────────────────────────────────
+checkAutoLogin();
+// ── RENDER ADMIN ACCOUNTS ────────────────────────────────
+function renderAdmins() {
+  const admins = getAdminAccounts() || [];
+  const q = (document.getElementById('admin-search')?.value||'').toLowerCase();
+  const filtered = q ? admins.filter(a=>a.name.toLowerCase().includes(q)||a.username.toLowerCase().includes(q)) : admins;
+  const tbody = document.getElementById('admins-tbody');
+  if (!tbody) return;
+  if (!filtered.length) { tbody.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--soft);padding:2rem">No admin accounts found</td></tr>'; return; }
+  tbody.innerHTML = filtered.map(a=>`<tr>
+    <td><code style="font-size:.75rem">${a.id}</code></td>
+    <td><strong>${a.name}</strong></td>
+    <td>${a.username}</td>
+    <td><span class="tag tag-gold">${a.role}</span></td>
+    <td><span style="color:${a.status==='active'?'#2e7d32':'#c62828'};font-weight:500">${a.status}</span></td>
+    <td style="color:var(--soft);font-size:.8rem">${a.created||'–'}</td>
+    <td style="color:var(--soft);font-size:.8rem">${a.lastLogin||'Never'}</td>
+    <td>
+      <button onclick="toggleAdminStatus('${a.id}')" style="font-size:.75rem;padding:.25rem .6rem;border-radius:6px;border:1px solid var(--beige);background:var(--cream);cursor:pointer;color:var(--mid)">${a.status==='active'?'Disable':'Enable'}</button>
+    </td>
+  </tr>`).join('');
+}
+
+function toggleAdminStatus(id) {
+  const admins = getAdminAccounts() || [];
+  const a = admins.find(x=>x.id===id);
+  if (!a) return;
+  if (a.role==='SUPER_ADMIN') { showToast('Cannot disable Super Admin'); return; }
+  a.status = a.status==='active'?'disabled':'active';
+  localStorage.setItem('sj_admins', JSON.stringify(admins));
+  const current = getUser();
+  addAuditLog(current?.name||'Admin', 'Admin Status Changed', 'Admins', a.status==='active'?'disabled':'active', a.status);
+  renderAdmins();
+  showToast('Admin status updated');
+}
+
+// ── RENDER AUDIT LOGS ─────────────────────────────────────
+function renderAuditLogs() {
+  const logs = getAuditLogs();
+  const q = (document.getElementById('audit-search')?.value||'').toLowerCase();
+  const mod = document.getElementById('audit-module')?.value||'';
+  let filtered = logs;
+  if (q) filtered = filtered.filter(l=>l.adminName.toLowerCase().includes(q)||l.action.toLowerCase().includes(q)||l.module.toLowerCase().includes(q));
+  if (mod) filtered = filtered.filter(l=>l.module===mod);
+  const tbody = document.getElementById('audit-tbody');
+  if (!tbody) return;
+  if (!filtered.length) { tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--soft);padding:2rem">No logs found</td></tr>'; return; }
+  tbody.innerHTML = filtered.slice(0,100).map(l=>`<tr>
+    <td style="font-size:.76rem;white-space:nowrap;color:var(--soft)">${l.timestamp}</td>
+    <td><strong style="font-size:.82rem">${l.adminName}</strong></td>
+    <td>${l.action}</td>
+    <td><span class="tag tag-gold" style="font-size:.68rem">${l.module}</span></td>
+    <td style="font-size:.78rem;color:var(--soft);max-width:120px;overflow:hidden;text-overflow:ellipsis">${l.prev||'–'}</td>
+    <td style="font-size:.78rem;color:var(--mid);max-width:120px;overflow:hidden;text-overflow:ellipsis">${l.next||'–'}</td>
+    <td style="font-size:.75rem;color:var(--soft)">${l.device||'–'}</td>
+  </tr>`).join('');
+}
+
+</script>
+</body>
+</html>

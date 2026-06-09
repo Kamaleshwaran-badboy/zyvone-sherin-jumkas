@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sherin Jumkas – Luxury AI Jewellery Marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+/* INDEX-SPECIFIC */
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#fdf6ee 0%,#faf0f4 40%,#f5ece8 70%,#fdf8f0 100%);z-index:0}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none}
+.hero-orb-1{width:600px;height:600px;background:radial-gradient(circle,var(--pink2),transparent);top:-100px;right:-100px}
+.hero-orb-2{width:400px;height:400px;background:radial-gradient(circle,var(--gold2),transparent);bottom:-50px;left:-80px}
+.hero-orb-3{width:300px;height:300px;background:radial-gradient(circle,var(--lav2),transparent);top:40%;left:30%}
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:100px}
+.hero-inner{max-width:1400px;margin:0 auto;padding:3rem 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1}
+.hero-content{display:flex;flex-direction:column;gap:1.5rem}
+.hero-tag{display:flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.7);border:1px solid var(--gold2);border-radius:30px;padding:.4rem 1rem;width:fit-content;font-size:.8rem;color:var(--gold);flex-wrap:wrap}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.4rem,4.5vw,4.5rem);font-weight:300;line-height:1.1;color:var(--dark)}
+.hero-title em{font-style:italic;color:var(--rg)}
+.hero-subtitle{font-size:1rem;color:var(--soft);line-height:1.7;max-width:460px}
+.hero-ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:1.5rem;padding-top:.5rem;flex-wrap:wrap}
+.hero-stat{display:flex;flex-direction:column}
+.hero-stat .num{font-family:var(--font-display);font-size:1.6rem;font-weight:600;color:var(--dark)}
+.hero-stat .lbl{font-size:.75rem;color:var(--soft)}
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-card-main{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(253,240,244,.85));border:1px solid rgba(255,255,255,.8);border-radius:24px;padding:2rem;box-shadow:0 20px 60px rgba(180,100,80,.15);width:300px;animation:floatCard 4s ease-in-out infinite}
+@keyframes floatCard{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-16px) rotate(1deg)}}
+.hero-card-img{width:100%;height:200px;border-radius:16px;background:linear-gradient(135deg,var(--pink3),var(--gold3));display:flex;align-items:center;justify-content:center;font-size:5rem;margin-bottom:1rem}
+.hero-card-badge{display:inline-block;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-size:.7rem;padding:.3rem .8rem;border-radius:20px;letter-spacing:.08em;margin-bottom:.5rem}
+.hero-card-name{font-family:var(--font-display);font-size:1.2rem;margin-bottom:.3rem}
+.hero-card-price{font-size:1.1rem;font-weight:600;color:var(--rg)}
+.hero-mini-cards{position:absolute;display:flex;flex-direction:column;gap:1rem}
+.hero-mini-cards.left{left:-65px;top:50%;transform:translateY(-50%)}
+.hero-mini-cards.right{right:-65px;top:50%;transform:translateY(-50%)}
+.mini-card{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:.7rem 1rem;box-shadow:var(--shadow2);font-size:.75rem;color:var(--mid);white-space:nowrap;animation:floatMini 3s ease-in-out infinite}
+.mini-card:nth-child(2){animation-delay:1s}
+@keyframes floatMini{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+.hero-mini-cards.right .mini-card{animation-name:floatMiniR}
+@keyframes floatMiniR{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+/* CATEGORIES */
+#categories{background:linear-gradient(135deg,var(--cream),var(--pink3))}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:1rem}
+.cat-card{background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:1.3rem 1rem;text-align:center;cursor:pointer;transition:var(--transition);box-shadow:var(--shadow2)}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);background:white}
+.cat-icon{font-size:2rem;margin-bottom:.5rem}
+.cat-name{font-size:.8rem;font-weight:500;color:var(--mid)}
+/* REVIEWS */
+#reviews{background:var(--pink3)}
+.reviews-carousel{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.3rem;margin-top:2.5rem}
+.review-card{background:white;border-radius:20px;padding:1.5rem;box-shadow:var(--shadow2)}
+.review-header{display:flex;gap:.8rem;align-items:center;margin-bottom:1rem}
+.review-avatar{width:2.5rem;height:2.5rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));display:flex;align-items:center;justify-content:center;color:white;font-weight:600;font-size:.9rem;flex-shrink:0}
+/* PAGE NAV STRIP */
+.page-nav-strip{background:linear-gradient(135deg,var(--dark),#3d2a20);padding:1.5rem;text-align:center}
+.page-nav-strip h3{font-family:var(--font-display);font-size:1.3rem;color:white;margin-bottom:.8rem}
+.page-nav-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.page-nav-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.4rem;border-radius:50px;font-size:.85rem;font-weight:500;transition:var(--transition);text-decoration:none;border:1.5px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85)}
+.page-nav-btn:hover{background:rgba(255,255,255,.1);border-color:var(--rg2);color:white;transform:translateY(-2px)}
+.page-nav-btn.primary{background:linear-gradient(135deg,var(--rg),var(--gold));border-color:transparent;color:white}
+/* FLOATING JEWELS */
+.floating-jewels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.jewel{position:absolute;font-size:1.4rem;opacity:.4;animation:jewelfloat 8s ease-in-out infinite}
+@keyframes jewelfloat{0%{transform:translate(0,0) rotate(0deg);opacity:.2}25%{transform:translate(15px,-22px) rotate(90deg);opacity:.5}50%{transform:translate(-10px,-38px) rotate(180deg);opacity:.25}75%{transform:translate(20px,-22px) rotate(270deg);opacity:.5}100%{transform:translate(0,0) rotate(360deg);opacity:.2}}
+/* ACCOUNT MODAL */
+.admin-stat-card{background:linear-gradient(135deg,var(--cream),var(--pink3));border-radius:14px;padding:1.2rem;text-align:center}
+.admin-stat-card .num{font-family:var(--font-display);font-size:1.8rem;font-weight:600;color:var(--rg)}
+.admin-stat-card .lbl{font-size:.72rem;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:2rem 1rem;text-align:center}
+  .hero-content{align-items:center}
+  .hero-ctas{justify-content:center}
+  .hero-stats{justify-content:center}
+  .hero-visual{justify-content:center}
+  .hero-card-main{width:min(280px,85vw)}
+  .hero-mini-cards{display:none}
+  .cat-grid{grid-template-columns:repeat(auto-fill,minmax(90px,1fr))}
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="toast"></div>
+<!-- ═══ ANNOUNCE BAR ═══ -->
+<div id="announce-bar" style="display:none;background:linear-gradient(135deg,var(--dark),var(--mid));color:rgba(255,255,255,.85);text-align:center;padding:.4rem 1rem;font-size:.78rem;letter-spacing:.04em;position:relative;z-index:1001">
+  <span id="announce-text">Free delivery on orders above ₹999 · COD available · 7-day easy returns</span>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="nav-logo">
+      <span class="script">Sherin Jumkas</span>
+      <span class="label">Luxury Jewellery Marketplace</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link" data-page="home">Home</a>
+      <a href="collections.html" class="nav-link" data-page="collections">Collections</a>
+      <a href="design-studio.html" class="nav-link" data-page="design">Design Studio</a>
+      <a href="admin.html" class="nav-link" id="nav-admin-link" data-page="admin" style="display:none"><i class="fa-solid fa-shield-halved" style="font-size:.78rem;margin-right:.2rem"></i>Admin</a>
+      <a href="seller.html" class="nav-link nav-sell-link" id="nav-sell-link" style="display:none" data-page="seller">Sell</a>
+    </div>
+    <div class="nav-search">
+      <i class="fa-solid fa-magnifying-glass" style="color:var(--soft);font-size:.85rem"></i>
+      <input type="text" placeholder="Search jumkas…" id="nav-search-input"/>
+    </div>
+    <div class="nav-actions">
+      <div style="position:relative">
+        <button class="btn-icon" onclick="toggleFav()" title="Favourites" style="color:var(--soft)"><i class="fa-regular fa-heart" style="font-size:1.1rem"></i></button>
+        <div class="fav-badge" id="fav-count" style="display:none">0</div>
+      </div>
+      <div style="position:relative">
+        <button class="btn-icon" onclick="toggleCart()" title="Cart" style="color:var(--soft)"><i class="fa-solid fa-bag-shopping" style="font-size:1.1rem"></i></button>
+        <div class="badge" id="cart-count">0</div>
+      </div>
+      <button id="nav-login-btn" class="btn btn-primary" onclick="openModal('auth-modal')" style="padding:.5rem 1.1rem;font-size:.8rem"><i class="fa-regular fa-user" style="margin-right:.3rem"></i>Login</button>
+      <div id="nav-account-wrap" style="position:relative;display:none">
+        <div class="account-avatar" id="nav-avatar" onclick="toggleAccountMenu()">U</div>
+        <div id="account-menu">
+          <div class="acct-header">
+            <div class="acct-avatar-lg" id="acct-avatar-lg">U</div>
+            <div>
+              <div class="acct-name" id="acct-name">User</div>
+              <div class="acct-role-badge" id="acct-role-badge">Buyer</div>
+            </div>
+          </div>
+          <div id="acct-buyer-items">
+            <div class="acct-item" onclick="openAccountSection('profile')"><i class="fa-regular fa-user"></i> My Profile</div>
+            <div class="acct-item" onclick="openAccountSection('orders')"><i class="fa-solid fa-box"></i> My Orders</div>
+            <div class="acct-item" onclick="toggleFav();toggleAccountMenu()"><i class="fa-regular fa-heart"></i> Favourites</div>
+            <div class="acct-item" onclick="openAccountSection('loyalty')"><i class="fa-solid fa-award"></i> Loyalty Points</div>
+            <div class="acct-divider"></div>
+            <button class="acct-switch" onclick="switchToSeller()"><i class="fa-solid fa-store" style="color:var(--gold)"></i> Switch to Seller</button>
+            <div class="acct-divider"></div>
+          </div>
+          <div id="acct-seller-items" style="display:none">
+            <div class="acct-item" onclick="openAccountSection('profile')"><i class="fa-regular fa-user"></i> My Profile</div>
+            <div class="acct-item" onclick="openAccountSection('orders')"><i class="fa-solid fa-box"></i> My Orders</div>
+            <div class="acct-item" onclick="window.location.href='seller.html'"><i class="fa-solid fa-store"></i> Seller Dashboard</div>
+            <div class="acct-item" onclick="openAccountSection('products')"><i class="fa-solid fa-gem"></i> My Listings</div>
+            <div class="acct-item" onclick="openAccountSection('earnings')"><i class="fa-solid fa-chart-line"></i> Earnings</div>
+            <div class="acct-item" onclick="toggleFav();toggleAccountMenu()"><i class="fa-regular fa-heart"></i> Favourites</div>
+            <div class="acct-divider"></div>
+            <button class="acct-switch" onclick="switchToBuyer()"><i class="fa-solid fa-bag-shopping" style="color:var(--rg)"></i> Switch to Buyer</button>
+            <div class="acct-divider"></div>
+          </div>
+          <div id="acct-admin-item" style="display:none" class="acct-item" onclick="window.location.href='admin.html'"><i class="fa-solid fa-shield-halved"></i> Admin Panel</div>
+          <div class="acct-item" style="color:#c62828" onclick="logoutUser()"><i class="fa-solid fa-right-from-bracket" style="color:#c62828"></i> Sign Out</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div id="mobile-menu-backdrop" onclick="toggleMobileMenu()"></div>
+<div id="mobile-menu">
+  <div class="mobile-menu-header">
+    <span class="script" style="font-size:1.5rem;color:var(--rg)">Sherin Jumkas</span>
+    <button onclick="toggleMobileMenu()" style="font-size:1.1rem;background:var(--pink3);border:none;cursor:pointer;width:2rem;height:2rem;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--mid)"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="mobile-menu-body">
+    <!-- NAV LINKS -->
+    <div class="mobile-section-label">Navigation</div>
+    <a href="index.html" class="mobile-link"><i class="fa-solid fa-house" style="color:var(--rg)"></i>Home</a>
+    <a href="collections.html" class="mobile-link"><i class="fa-solid fa-gem" style="color:var(--rg)"></i>Collections</a>
+    <a href="design-studio.html" class="mobile-link"><i class="fa-solid fa-palette" style="color:var(--rg)"></i>Design Studio</a>
+    <a href="admin.html" class="mobile-link" id="mobile-admin-link" style="display:none"><i class="fa-solid fa-shield-halved" style="color:var(--rg)"></i>Admin Panel</a>
+    <a href="seller.html" class="mobile-link" id="mobile-sell-link" style="display:none"><i class="fa-solid fa-store" style="color:var(--rg)"></i>Seller Portal</a>
+
+    <div class="mobile-divider"></div>
+
+    <!-- NOT LOGGED IN -->
+    <div id="mobile-auth-section">
+      <button class="btn btn-primary w-full" style="justify-content:center;margin-top:.5rem" onclick="openModal('auth-modal');toggleMobileMenu()"><i class="fa-regular fa-user" style="margin-right:.4rem"></i>Login / Register</button>
+    </div>
+
+    <!-- LOGGED IN -->
+    <div id="mobile-user-section" style="display:none">
+      <div class="mobile-user-card">
+        <div class="account-avatar" style="width:2.6rem;height:2.6rem;font-size:1rem" id="mobile-avatar">U</div>
+        <div>
+          <div style="font-weight:600;font-size:.9rem" id="mobile-user-name">User</div>
+          <div class="acct-role-badge" id="mobile-role-badge">Buyer</div>
+        </div>
+      </div>
+      <div class="mobile-section-label">My Account</div>
+      <a href="#" class="mobile-link" onclick="openAccountSection('profile');toggleMobileMenu()"><i class="fa-regular fa-user" style="color:var(--soft)"></i>My Profile</a>
+      <a href="#" class="mobile-link" onclick="openAccountSection('orders');toggleMobileMenu()"><i class="fa-solid fa-box" style="color:var(--soft)"></i>My Orders</a>
+      <a href="#" class="mobile-link" onclick="toggleFav();toggleMobileMenu()"><i class="fa-regular fa-heart" style="color:var(--soft)"></i>Favourites</a>
+      <a href="#" class="mobile-link" onclick="openAccountSection('loyalty');toggleMobileMenu()"><i class="fa-solid fa-award" style="color:var(--soft)"></i>Loyalty Points</a>
+      <!-- SELLER ONLY -->
+      <a href="seller.html" class="mobile-link" id="mobile-seller-dashboard" style="display:none"><i class="fa-solid fa-gauge" style="color:var(--soft)"></i>Seller Dashboard</a>
+      <a href="#" class="mobile-link" id="mobile-my-listings" style="display:none" onclick="openAccountSection('products');toggleMobileMenu()"><i class="fa-solid fa-gem" style="color:var(--soft)"></i>My Listings</a>
+      <a href="#" class="mobile-link" id="mobile-earnings" style="display:none" onclick="openAccountSection('earnings');toggleMobileMenu()"><i class="fa-solid fa-chart-line" style="color:var(--soft)"></i>Earnings</a>
+      <div style="margin-top:.5rem">
+        <button id="mobile-switch-btn" class="acct-switch" style="margin:0;width:100%;border-radius:10px" onclick="switchToSeller()"><i class="fa-solid fa-store" style="color:var(--gold)"></i>Switch to Seller</button>
+      </div>
+      <a href="#" class="mobile-link" onclick="logoutUser()" style="color:#c62828;margin-top:.3rem"><i class="fa-solid fa-right-from-bracket" style="color:#c62828"></i>Sign Out</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="floating-jewels" id="floating-jewels"></div>
+  <div class="hero-inner">
+    <div class="hero-content animate-fadeInUp">
+      <div class="hero-tag">
+        <i class="fa-solid fa-sparkles" style="color:var(--gold)"></i>
+        <span style="font-weight:600" id="hero-tag-text">New Bridal 2025 Collection Arrived</span>
+        <span class="tag tag-ai">AI Styled</span>
+      </div>
+      <h1 class="hero-title" id="hero-title-text">Where Every Jumka<br/>Tells a <em>Story of Grace</em></h1>
+      <p class="hero-subtitle" id="hero-sub-text">Discover 50,000+ handcrafted jumkas from 500+ artisan sellers. Powered by AI recommendations, custom design studio, and real-time order tracking.</p>
+      <div class="hero-ctas">
+        <a href="collections.html" class="btn btn-primary" style="font-size:.95rem;padding:.8rem 2rem" id="hero-cta1-btn">Explore Collections <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="design-studio.html" class="btn btn-outline"><i class="fa-solid fa-palette"></i> <span id="hero-cta2-text">Custom Design</span></a>
+        <button class="btn btn-ghost" id="hero-login-btn" onclick="openModal('auth-modal')"><i class="fa-regular fa-user"></i> Login</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="num" id="hs1">50K+</span><span class="lbl" id="hs1l">Products</span></div>
+        <div class="hero-stat"><span class="num" id="hs2">500+</span><span class="lbl" id="hs2l">Artisan Sellers</span></div>
+        <div class="hero-stat"><span class="num" id="hs3">2M+</span><span class="lbl" id="hs3l">Happy Customers</span></div>
+        <div class="hero-stat"><span class="num" id="hs4">4.9<i class="fa-solid fa-star" style="font-size:.8rem;color:var(--gold)"></i></span><span class="lbl" id="hs4l">Avg Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual animate-fadeInUp anim-delay-2">
+      <div class="hero-mini-cards left">
+        <div class="mini-card"><i class="fa-solid fa-trophy" style="color:var(--gold);margin-right:.3rem"></i>#1 Jumka Platform</div>
+        <div class="mini-card"><i class="fa-solid fa-truck" style="color:var(--rg);margin-right:.3rem"></i>Free Delivery ₹499+</div>
+      </div>
+      <div class="hero-card-main">
+        <div class="hero-card-img"><i class="fa-solid fa-ring" style="font-size:5rem;color:var(--rg)"></i></div>
+        <div class="hero-card-badge"><i class="fa-solid fa-star" style="font-size:.6rem"></i> Bestseller</div>
+        <div class="hero-card-name">Royal Kundan Bridal Set</div>
+        <div class="hero-card-price">₹2,499 <span style="font-size:.8rem;color:var(--soft);font-weight:400;text-decoration:line-through">₹4,999</span></div>
+        <button class="btn btn-primary w-full" style="margin-top:.8rem;justify-content:center" onclick="addToCart({name:'Royal Kundan Bridal Set',price:2499,icon:'fa-ring'})"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
+      </div>
+      <div class="hero-mini-cards right">
+        <div class="mini-card"><i class="fa-solid fa-palette" style="color:var(--rg);margin-right:.3rem"></i>Custom Designs</div>
+        <div class="mini-card"><i class="fa-solid fa-certificate" style="color:var(--gold);margin-right:.3rem"></i>Certified Quality</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CATEGORIES ═══ -->
+<div id="categories" style="padding:3rem 0">
+  <div class="section" style="padding-top:2rem;padding-bottom:2rem">
+    <div class="section-header reveal">
+      <span class="label">Browse by Style</span>
+      <h2 class="section-title">Explore <em style="font-style:italic;color:var(--rg)">Collections</em></h2>
+      <p class="section-sub">From traditional temple pieces to contemporary fusion designs</p>
+    </div>
+    <div class="cat-grid reveal" id="cat-grid"></div>
+  </div>
+</div>
+
+<!-- ═══ FEATURED PRODUCTS ═══ -->
+<section class="section" id="products-section">
+  <div class="section-header reveal">
+    <span class="label">Handpicked for You</span>
+    <h2 class="section-title">Trending <em style="font-style:italic;color:var(--rg)">Jumkas</em></h2>
+    <p class="section-sub">AI-curated picks based on current trends and style preferences</p>
+  </div>
+  <div class="product-grid reveal" id="product-grid"></div>
+  <div style="text-align:center;margin-top:2.5rem">
+    <a href="collections.html" class="btn btn-primary" style="font-size:1rem;padding:.9rem 2.5rem">View All Collections <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews" style="padding:4rem 1.5rem">
+  <div style="max-width:1400px;margin:0 auto">
+    <div class="section-header reveal">
+      <span class="label">Customer Love</span>
+      <h2 class="section-title">What Our <em style="font-style:italic;color:var(--rg)">Customers Say</em></h2>
+    </div>
+    <div class="reviews-carousel reveal" id="reviews-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ LOYALTY ═══ -->
+<section id="loyalty">
+  <div class="loyalty-inner">
+    <div class="section-header reveal" style="align-items:center">
+      <span class="label" style="color:rgba(255,255,255,.45)">Sherin Jumkas Rewards</span>
+      <h2 class="section-title" style="color:white">Jewellery <em style="color:var(--rg2);font-style:italic">Loyalty Program</em></h2>
+    </div>
+    <div class="loyalty-grid reveal" id="loyalty-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ PAGE NAV STRIP ═══ -->
+<div class="page-nav-strip">
+  <h3>Explore More of Sherin Jumkas</h3>
+  <div class="page-nav-btns">
+    <a href="collections.html" class="page-nav-btn primary"><i class="fa-solid fa-gem"></i> Full Collections</a>
+    <a href="design-studio.html" class="page-nav-btn"><i class="fa-solid fa-palette"></i> Design Studio</a>
+    <a href="seller.html" class="page-nav-btn" id="pns-sell-btn" style="display:none"><i class="fa-solid fa-store"></i> Seller Portal</a>
+    <a href="admin.html" class="page-nav-btn" id="pns-admin-btn" style="display:none"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="script" style="font-size:2rem;color:var(--rg2)">Sherin Jumkas</div>
+        <p>India's premier luxury jumka marketplace, connecting artisan sellers with jewellery lovers across the country.</p>
+        <div class="footer-social">
+          <div class="social-btn"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="social-btn"><i class="fa-brands fa-instagram"></i></div>
+          <div class="social-btn"><i class="fa-brands fa-x-twitter"></i></div>
+          <div class="social-btn"><i class="fa-brands fa-pinterest"></i></div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="collections.html">All Collections</a>
+        <a href="collections.html">Bridal Jumkas</a>
+        <a href="collections.html">Temple Jewellery</a>
+        <a href="design-studio.html">Custom Design</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Blog & Trends</a>
+        <a href="seller.html">Sell with Us</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Centre</a>
+        <a href="#">Track Order</a>
+        <a href="#">Returns & Refunds</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Sherin Jumkas. All rights reserved.</span>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <span><i class="fa-solid fa-lock"></i> SSL Secured</span>
+        <span><i class="fa-solid fa-box"></i> PAN India Delivery</span>
+        <span><i class="fa-solid fa-credit-card"></i> 10+ Payment Methods</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ CART SIDEBAR ═══ -->
+<div id="cart-sidebar">
+  <div class="cart-header">
+    <h3><i class="fa-solid fa-bag-shopping" style="color:var(--rg);margin-right:.4rem"></i>Your Cart</h3>
+    <button onclick="toggleCart()" style="background:var(--pink3);border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-size:.9rem;border:none;cursor:pointer"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-list"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="coupon-row">
+      <input type="text" placeholder="Coupon code" id="coupon-input"/>
+      <button class="btn btn-outline" style="padding:.4rem .9rem;font-size:.8rem" onclick="applyCoupon()">Apply</button>
+    </div>
+    <div class="cart-total"><span>Total</span><span id="cart-total-price">₹0</span></div>
+    <button class="btn btn-primary w-full" style="justify-content:center" onclick="showToast('Redirecting to checkout…')">Proceed to Checkout <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</div>
+<div id="cart-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:1499;display:none" onclick="toggleCart()"></div>
+
+<!-- ═══ FAV SIDEBAR ═══ -->
+<div id="fav-sidebar">
+  <div class="fav-header">
+    <h3><i class="fa-solid fa-heart" style="color:#e84393;margin-right:.4rem"></i>Favourites</h3>
+    <button onclick="toggleFav()" style="background:var(--pink3);border-radius:50%;width:2rem;height:2rem;display:flex;align-items:center;justify-content:center;font-size:.9rem;border:none;cursor:pointer"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="fav-items" id="fav-items-list"></div>
+</div>
+<div id="fav-backdrop" style="position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:1499;display:none" onclick="toggleFav()"></div>
+
+<!-- ═══ AUTH MODAL ═══ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-close" onclick="closeModal('auth-modal')"><i class="fa-solid fa-xmark"></i></div>
+    <h2>Welcome to Sherin Jumkas <i class="fa-solid fa-gem" style="color:var(--rg);font-size:1.1rem"></i></h2>
+    <div style="display:flex;gap:.4rem;background:var(--cream);border-radius:30px;padding:.3rem;width:fit-content;margin:0 auto 1.4rem">
+      <button onclick="authTab('login')" id="tab-login" style="padding:.45rem 1.4rem;border-radius:24px;font-size:.82rem;font-weight:500;cursor:pointer;border:none;background:white;color:var(--rg);box-shadow:var(--shadow2)">Sign In</button>
+      <button onclick="authTab('register')" id="tab-register" style="padding:.45rem 1.4rem;border-radius:24px;font-size:.82rem;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--soft)">Register</button>
+    </div>
+    <div id="auth-login-pane">
+      <div class="form-group"><label>Email / Phone</label><input type="text" id="login-email" placeholder="Enter your email or mobile"/></div>
+      <div class="form-group"><label>Password</label><div style="position:relative">
+        <input type="password" id="login-pass" placeholder="Enter password" style="padding-right:2.8rem;width:100%"/>
+        <button type="button" onclick="togglePw('login-pass',this)" style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--soft);padding:.25rem" aria-label="Toggle password">
+          <i class="fa-regular fa-eye" style="font-size:.95rem"></i></button></div></div>
+      <button class="btn btn-primary w-full" style="justify-content:center;margin-top:.3rem" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+      <div style="text-align:center;margin-top:.8rem;font-size:.8rem;color:var(--soft)">No account? <a href="#" style="color:var(--rg)" onclick="authTab('register')">Register here</a></div>
+      <div class="divider">or</div>
+      <div style="display:flex;gap:.7rem">
+        <button class="btn btn-outline w-full" style="justify-content:center;font-size:.82rem" onclick="socialLogin('Google')"><i class="fa-brands fa-google"></i> Google</button>
+        <button class="btn btn-outline w-full" style="justify-content:center;font-size:.82rem" onclick="socialLogin('Facebook')"><i class="fa-brands fa-facebook-f"></i> Facebook</button>
+      </div>
+    </div>
+    <div id="auth-register-pane" style="display:none">
+      <div class="role-selector">
+        <div class="role-btn" id="role-buyer" onclick="selectRole('buyer')"><i class="fa-solid fa-bag-shopping"></i><strong>Buyer</strong><span>Shop &amp; discover</span></div>
+        <div class="role-btn" id="role-seller" onclick="selectRole('seller')"><i class="fa-solid fa-store"></i><strong>Seller</strong><span>List &amp; sell</span></div>
+      </div>
+      <div id="register-buyer-form" style="display:none">
+        <div class="form-group">
+          <label>Full Name <span style="color:#c62828">*</span></label>
+          <input type="text" id="reg-name" placeholder="e.g. Priya Sharma" oninput="clearErr('err-reg-name')"/>
+          <span class="field-err" id="err-reg-name"></span>
+        </div>
+        <div class="form-group">
+          <label>Email Address <span style="color:#c62828">*</span></label>
+          <input type="email" id="reg-email" placeholder="priya@gmail.com" oninput="clearErr('err-reg-email')"/>
+          <span class="field-err" id="err-reg-email"></span>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number <span style="color:#c62828">*</span></label>
+          <input type="tel" id="reg-mobile" placeholder="9876543210 (10 digits)" maxlength="10" oninput="clearErr('err-reg-mobile')"/>
+          <span class="field-err" id="err-reg-mobile"></span>
+        </div>
+        <div class="form-group">
+          <label>Password <span style="color:#c62828">*</span></label>
+          <div style="position:relative">
+          <input type="password" id="reg-pass" placeholder="Minimum 6 characters" oninput="clearErr('err-reg-pass')" style="padding-right:2.8rem;width:100%"/>
+          <button type="button" onclick="togglePw('reg-pass',this)" style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--soft);padding:.25rem" aria-label="Toggle password">
+            <i class="fa-regular fa-eye" style="font-size:.95rem"></i></button></div>
+          <span class="field-err" id="err-reg-pass"></span>
+        </div>
+        <button class="btn btn-primary w-full" style="justify-content:center;margin-top:.3rem" onclick="doRegister('buyer')"><i class="fa-solid fa-user-plus"></i> Create Buyer Account</button>
+      </div>
+      <div id="register-seller-form" style="display:none">
+        <div class="form-group">
+          <label>Full Name <span style="color:#c62828">*</span></label>
+          <input type="text" id="reg-seller-name" placeholder="e.g. Lakshmi Devi" oninput="clearErr('err-sel-name')"/>
+          <span class="field-err" id="err-sel-name"></span>
+        </div>
+        <div class="form-group">
+          <label>Shop Name <span style="color:#c62828">*</span></label>
+          <input type="text" id="reg-shop" placeholder="e.g. Lakshmi Jewels" oninput="clearErr('err-sel-shop')"/>
+          <span class="field-err" id="err-sel-shop"></span>
+        </div>
+        <div class="form-group">
+          <label>Email Address <span style="color:#c62828">*</span></label>
+          <input type="email" id="reg-seller-email" placeholder="business@gmail.com" oninput="clearErr('err-sel-email')"/>
+          <span class="field-err" id="err-sel-email"></span>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number <span style="color:#c62828">*</span></label>
+          <input type="tel" id="reg-seller-mobile" placeholder="9876543210 (10 digits)" maxlength="10" oninput="clearErr('err-sel-mobile')"/>
+          <span class="field-err" id="err-sel-mobile"></span>
+        </div>
+        <div class="form-group">
+          <label>Password <span style="color:#c62828">*</span></label>
+          <div style="position:relative">
+          <input type="password" id="reg-seller-pass" placeholder="Minimum 6 characters" oninput="clearErr('err-sel-pass')" style="padding-right:2.8rem;width:100%"/>
+          <button type="button" onclick="togglePw('reg-seller-pass',this)" style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--soft);padding:.25rem" aria-label="Toggle password">
+            <i class="fa-regular fa-eye" style="font-size:.95rem"></i></button></div>
+          <span class="field-err" id="err-sel-pass"></span>
+        </div>
+        <button class="btn btn-primary w-full" style="justify-content:center;margin-top:.3rem" onclick="doRegister('seller')"><i class="fa-solid fa-store"></i> Create Seller Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ACCOUNT MODAL ═══ -->
+<div class="modal-overlay" id="account-modal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-close" onclick="closeModal('account-modal')"><i class="fa-solid fa-xmark"></i></div>
+    <div id="account-modal-content"></div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN CREDENTIAL MODAL ═══ -->
+<div class="modal-overlay" id="admin-cred-modal">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <div class="modal-close" onclick="closeModal('admin-cred-modal')"><i class="fa-solid fa-xmark"></i></div>
+    <div style="width:3.5rem;height:3.5rem;background:linear-gradient(135deg,var(--rg),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem">
+      <i class="fa-solid fa-shield-halved" style="color:white;font-size:1.4rem"></i>
+    </div>
+    <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.3rem">Admin Access</h2>
+    <p style="color:var(--soft);font-size:.83rem;margin-bottom:1.4rem">Enter your admin credentials to continue</p>
+    <div class="form-group" style="text-align:left">
+      <label>Username</label>
+      <input type="text" id="adm-modal-user" placeholder="Admin username" autocomplete="off" onkeydown="if(event.key==='Enter')document.getElementById('adm-modal-pass').focus()"/>
+    </div>
+    <div class="form-group" style="text-align:left">
+      <label>Password</label>
+      <div style="position:relative">
+      <input type="password" id="adm-modal-pass" placeholder="Admin password" onkeydown="if(event.key==='Enter')doAdminCredLogin()" style="padding-right:2.8rem;width:100%"/>
+      <button type="button" onclick="togglePw('adm-modal-pass',this)" style="position:absolute;right:.7rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--soft);padding:.25rem" aria-label="Toggle password">
+        <i class="fa-regular fa-eye" style="font-size:.95rem"></i></button></div>
+    </div>
+    <div id="adm-modal-err" style="display:none;color:#c62828;font-size:.8rem;margin-bottom:.8rem;background:#fce4ec;padding:.5rem .8rem;border-radius:8px;text-align:left">
+      <i class="fa-solid fa-triangle-exclamation"></i> Invalid credentials. Please try again.
+    </div>
+    <button class="btn btn-primary w-full" style="justify-content:center" onclick="doAdminCredLogin()">
+      <i class="fa-solid fa-lock-open"></i> Access Admin Panel
+    </button>
+    <a href="#" onclick="closeModal('admin-cred-modal');return false;" style="display:block;margin-top:.9rem;font-size:.78rem;color:var(--soft)">← Back to Sign In</a>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+window._activePage = 'home';
+
+// ── LOCAL CART & FAV ──────────────────────────────────────────
+let cart = [], favorites = [], cartOpen = false, favOpen = false;
+let selectedRole = '';
+
+function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('.modal-overlay').forEach(o => o.addEventListener('click', e => { if(e.target===o) closeModal(o.id); }));
+
+// ── VALIDATION HELPERS ────────────────────────────────────────
+function setErr(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  // mark the sibling input red
+  const inp = el.previousElementSibling;
+  if (inp) { if (msg) inp.classList.add('input-error'); else inp.classList.remove('input-error'); }
+}
+function clearErr(id) { setErr(id, ''); }
+
+function isValidEmail(e) {
+  const email = e.trim();
+  // Must have exactly one @, local part, domain with at least one dot, valid TLD 2+ chars
+  // Also reject consecutive dots, starting/ending dots, spaces
+  if (!email) return false;
+  const parts = email.split('@');
+  if (parts.length !== 2) return false;
+  const local = parts[0], domain = parts[1];
+  if (!local || !domain) return false;
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  if (!domain.includes('.')) return false;
+  const domParts = domain.split('.');
+  const tld = domParts[domParts.length - 1];
+  if (tld.length < 2 || tld.length > 6) return false;
+  // Only allow letters, numbers and limited special chars
+  if (!/^[a-zA-Z0-9._%+\-]+$/.test(local)) return false;
+  if (!/^[a-zA-Z0-9.\-]+$/.test(domain)) return false;
+  return true;
+}
+function isValidMobile(m) {
+  // Indian: exactly 10 digits, starts with 6-9, no letters
+  const cleaned = m.trim().replace(/[\s\-\+]/g,'');
+  return /^[6-9]\d{9}$/.test(cleaned);
+}
+function isValidName(n) {
+  // At least 2 chars, only letters, spaces, hyphens, apostrophes (supports Indian names)
+  const name = n.trim();
+  return name.length >= 2 && name.length <= 60 && /^[A-Za-z\u0900-\u097F\s'\-\.]+$/.test(name);
+}
+
+// ── AUTH ──────────────────────────────────────────────────────
+function authTab(tab) {
+  document.getElementById('auth-login-pane').style.display = tab==='login'?'block':'none';
+  document.getElementById('auth-register-pane').style.display = tab==='register'?'block':'none';
+  const tl=document.getElementById('tab-login'),tr=document.getElementById('tab-register');
+  tl.style.background=tab==='login'?'white':'transparent'; tl.style.color=tab==='login'?'var(--rg)':'var(--soft)'; tl.style.boxShadow=tab==='login'?'var(--shadow2)':'none';
+  tr.style.background=tab==='register'?'white':'transparent'; tr.style.color=tab==='register'?'var(--rg)':'var(--soft)'; tr.style.boxShadow=tab==='register'?'var(--shadow2)':'none';
+}
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('role-buyer').classList.toggle('selected', role==='buyer');
+  document.getElementById('role-seller').classList.toggle('selected', role==='seller');
+  document.getElementById('register-buyer-form').style.display = role==='buyer'?'block':'none';
+  document.getElementById('register-seller-form').style.display = role==='seller'?'block':'none';
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  if (!email) { showToast('Please enter your email or mobile number'); return; }
+  if (!pass)  { showToast('Please enter your password'); return; }
+
+  // Secret admin trigger — typing ZyvOne opens admin credential modal
+  if (email === 'ZyvOne') {
+    closeModal('auth-modal');
+    document.getElementById('adm-modal-user').value = '';
+    document.getElementById('adm-modal-pass').value = '';
+    document.getElementById('adm-modal-err').style.display = 'none';
+    openModal('admin-cred-modal');
+    setTimeout(() => document.getElementById('adm-modal-user').focus(), 100);
+    return;
+  }
+
+  // Check registered users list
+  const users = typeof getUsers === 'function' ? getUsers() : [];
+  const match = users.find(u => u.email && u.email.toLowerCase() === email.toLowerCase());
+  if (match) {
+    loginAs(match.name, match.role, match.shop || '');
+    closeModal('auth-modal');
+    showToast('Welcome back, ' + match.name + '!');
+    setTimeout(() => { buildNavbar('home'); updateHeroForUser(); updatePageNavStrip(); }, 100);
+  } else {
+    showToast('Account not found. Please register first or check your email.');
+  }
+}
+
+async function doAdminCredLogin() {
+  const username = document.getElementById('adm-modal-user').value.trim();
+  const password = document.getElementById('adm-modal-pass').value;
+  const errEl = document.getElementById('adm-modal-err');
+  const btn = document.querySelector('#admin-cred-modal .btn-primary');
+  if (!username || !password) { errEl.style.display='block'; return; }
+  if (btn) { btn.disabled=true; btn.textContent='Verifying...'; }
+  try {
+    const admin = await verifyAdminLogin(username, password);
+    if (admin) {
+      errEl.style.display = 'none';
+      const adminU = { name: admin.name, role:'admin', shop:'', initials: admin.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2), adminVerified:true, adminRole:admin.role };
+      saveUser(adminU);
+      closeModal('admin-cred-modal');
+      showToast('Welcome, ' + admin.name + '!');
+      setTimeout(() => { buildNavbar('home'); updateHeroForUser(); updatePageNavStrip(); }, 100);
+      setTimeout(() => { window.location.href = 'admin.html'; }, 600);
+    } else {
+      errEl.style.display = 'block';
+      document.getElementById('adm-modal-pass').value = '';
+      document.getElementById('adm-modal-pass').focus();
+    }
+  } finally {
+    if (btn) { btn.disabled=false; btn.textContent='Sign In as Admin'; }
+  }
+}
+
+function doRegister(role) {
+  let valid = true;
+
+  if (role === 'buyer') {
+    const name   = document.getElementById('reg-name').value.trim();
+    const email  = document.getElementById('reg-email').value.trim();
+    const mobile = document.getElementById('reg-mobile').value.trim().replace(/\s/g,'');
+    const pass   = document.getElementById('reg-pass').value;
+
+    if (!isValidName(name)) {
+      setErr('err-reg-name', 'Enter a valid full name (letters only, min 2 characters)');
+      valid = false;
+    }
+    if (!isValidEmail(email)) {
+      setErr('err-reg-email', 'Enter a valid email address (e.g. name@gmail.com)');
+      valid = false;
+    }
+    if (!isValidMobile(mobile)) {
+      setErr('err-reg-mobile', 'Enter a valid 10-digit Indian mobile number (starts with 6-9)');
+      valid = false;
+    }
+    if (pass.length < 6) {
+      setErr('err-reg-pass', 'Password must be at least 6 characters');
+      valid = false;
+    }
+    if (!valid) return;
+
+    // Check duplicates BEFORE creating account
+    const users = typeof getUsers === 'function' ? getUsers() : [];
+    const emailExists = users.find(u => u.email && u.email.toLowerCase() === email.toLowerCase());
+    if (emailExists) {
+      setErr('err-reg-email', 'This email is already registered. Please sign in instead.');
+      return;
+    }
+    const nameExists = users.find(u => u.name.toLowerCase() === name.toLowerCase());
+    if (nameExists) {
+      setErr('err-reg-name', 'An account with this name already exists. Use a different name or sign in.');
+      return;
+    }
+
+    // Save new user with all details FIRST, then log in
+    const newUser = {
+      id: Date.now(), name, email, mobile,
+      role: 'buyer', shop: '', status: 'active', orders: 0,
+      joined: new Date().toLocaleDateString('en-IN', {month:'short', year:'numeric'})
+    };
+    users.push(newUser);
+    if (typeof saveUsers === 'function') saveUsers(users);
+
+    loginAs(name, 'buyer', '');
+    closeModal('auth-modal');
+    showToast('Welcome to Sherin Jumkas, ' + name + '!');
+    setTimeout(() => { buildNavbar('home'); updateHeroForUser(); updatePageNavStrip(); }, 100);
+
+  } else {
+    const name   = document.getElementById('reg-seller-name').value.trim();
+    const shop   = document.getElementById('reg-shop').value.trim();
+    const email  = document.getElementById('reg-seller-email').value.trim();
+    const mobile = document.getElementById('reg-seller-mobile').value.trim().replace(/\s/g,'');
+    const pass   = document.getElementById('reg-seller-pass').value;
+
+    if (!isValidName(name)) {
+      setErr('err-sel-name', 'Enter a valid full name (letters only, min 2 characters)');
+      valid = false;
+    }
+    if (shop.trim().length < 2) {
+      setErr('err-sel-shop', 'Shop name must be at least 2 characters');
+      valid = false;
+    }
+    if (!isValidEmail(email)) {
+      setErr('err-sel-email', 'Enter a valid email address (e.g. business@gmail.com)');
+      valid = false;
+    }
+    if (!isValidMobile(mobile)) {
+      setErr('err-sel-mobile', 'Enter a valid 10-digit Indian mobile number (starts with 6-9)');
+      valid = false;
+    }
+    if (pass.length < 6) {
+      setErr('err-sel-pass', 'Password must be at least 6 characters');
+      valid = false;
+    }
+    if (!valid) return;
+
+    // Check duplicates BEFORE creating account
+    const users = typeof getUsers === 'function' ? getUsers() : [];
+    const emailExists = users.find(u => u.email && u.email.toLowerCase() === email.toLowerCase());
+    if (emailExists) {
+      setErr('err-sel-email', 'This email is already registered. Please sign in instead.');
+      return;
+    }
+    const nameExists = users.find(u => u.name.toLowerCase() === name.toLowerCase());
+    if (nameExists) {
+      setErr('err-sel-name', 'An account with this name already exists. Use a different name or sign in.');
+      return;
+    }
+
+    // Save new user with all details FIRST, then log in
+    const newUser = {
+      id: Date.now(), name, email, mobile,
+      role: 'seller', shop, status: 'active', orders: 0,
+      joined: new Date().toLocaleDateString('en-IN', {month:'short', year:'numeric'})
+    };
+    users.push(newUser);
+    if (typeof saveUsers === 'function') saveUsers(users);
+
+    loginAs(name, 'seller', shop);
+    closeModal('auth-modal');
+    showToast('Seller account created! Welcome, ' + name + '!');
+    setTimeout(() => { buildNavbar('home'); updateHeroForUser(); updatePageNavStrip(); window.location.href='seller.html'; }, 200);
+  }
+}
+
+function socialLogin(p) { loginAs('Priya Sharma','buyer',''); closeModal('auth-modal'); showToast('Signed in with '+p+'!'); setTimeout(() => { buildNavbar('home'); updateHeroForUser(); updatePageNavStrip(); }, 100); }
+
+// Password visibility toggle
+function togglePw(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const isHidden = inp.type === 'password';
+  inp.type = isHidden ? 'text' : 'password';
+  const icon = btn.querySelector('i');
+  if (icon) { icon.className = isHidden ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'; }
+}
+
+function updateHeroForUser() {
+  const u = getUser();
+  const lb = document.getElementById('hero-login-btn');
+  if (lb) lb.style.display = u ? 'none' : '';
+  // Apply hero content from settings
+  const s = getSiteSettings();
+  const ht = document.getElementById('hero-title-text');
+  if (ht && s.heroTitle) ht.innerHTML = s.heroTitle.replace('Story of Grace', '<em>Story of Grace</em>');
+  const hs = document.getElementById('hero-sub-text');
+  if (hs && s.heroSub) hs.textContent = s.heroSub;
+}
+
+function updatePageNavStrip() {
+  const u = getUser();
+  const isSeller = u?.role === 'seller';
+  const isAdmin = u?.role === 'admin';
+  const pnsSell = document.getElementById('pns-sell-btn');
+  const pnsAdmin = document.getElementById('pns-admin-btn');
+  if (pnsSell) pnsSell.style.display = (isSeller || isAdmin) ? '' : 'none';
+  if (pnsAdmin) pnsAdmin.style.display = isAdmin ? '' : 'none';
+}
+
+function openAccountSection(section) {
+  toggleAccountMenu();
+  const titles = {profile:'My Profile',orders:'My Orders',loyalty:'Loyalty Rewards',products:'My Listings',earnings:'Earnings'};
+  const u = getUser();
+  let body = '';
+  const orders = getOrders();
+  if (section==='profile' && u) {
+    body = `<div style="text-align:center;padding:1rem 0 1.5rem">
+      <div style="width:5rem;height:5rem;border-radius:50%;background:linear-gradient(135deg,var(--rg),var(--gold));color:white;font-size:2rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem">${u.initials}</div>
+      <div style="font-weight:600;font-size:1.1rem">${u.name}</div>
+      <div class="acct-role-badge ${u.role==='seller'?'seller':''}" style="margin:.3rem auto 0">${u.role}</div></div>
+      <div class="form-group"><label>Full Name</label><input type="text" value="${u.name}"/></div>
+      <div class="form-group"><label>Email</label><input type="email" value="user@example.com"/></div>
+      <button class="btn btn-primary w-full" style="justify-content:center" onclick="showToast('Profile saved!')"><i class="fa-solid fa-floppy-disk"></i> Save</button>`;
+  } else if (section==='orders') {
+    body = `<div style="display:flex;flex-direction:column;gap:.8rem">${orders.slice(0,3).map(o=>`<div style="background:var(--cream);border-radius:12px;padding:1rem;display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:500;font-size:.88rem">${o.product}</div><div style="font-size:.75rem;color:var(--soft)">${o.id}</div></div><div style="text-align:right"><div style="font-weight:600;color:var(--rg)">₹${o.amount.toLocaleString()}</div><span style="font-size:.7rem;background:#e8f5e9;color:#2e7d32;border-radius:10px;padding:.1rem .4rem">${o.status}</span></div></div>`).join('')}</div>`;
+  } else if (section==='loyalty') {
+    body = `<div style="text-align:center;padding:1rem 0"><div style="font-size:3rem;margin-bottom:.5rem"></div><div style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:.3rem">Silver Member</div><div style="font-size:.85rem;color:var(--soft);margin-bottom:1rem">1,240 / 5,000 pts to Gold</div><div style="background:var(--cream);border-radius:10px;height:10px;margin-bottom:1rem"><div style="height:100%;background:linear-gradient(90deg,var(--rg),var(--gold));border-radius:10px;width:25%"></div></div></div>`;
+  } else if (section==='products') {
+    body = `<p style="color:var(--soft);font-size:.88rem;margin-bottom:1rem">Your active listings</p><div style="background:var(--cream);border-radius:12px;padding:1rem;display:flex;align-items:center;gap:1rem"><div style="font-size:1.5rem"></div><div style="flex:1"><div style="font-weight:500;font-size:.88rem">Kundan Chandbali Set</div><div style="font-size:.75rem;color:var(--soft)">₹1,899 · 47 sold</div></div></div><a href="seller.html" class="btn btn-primary" style="margin-top:1rem;font-size:.82rem;display:inline-flex"><i class="fa-solid fa-gauge"></i> Go to Seller Dashboard</a>`;
+  } else if (section==='earnings') {
+    body = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem"><div class="admin-stat-card"><div class="num">₹48K</div><div class="lbl">Total Earned</div></div><div class="admin-stat-card"><div class="num">234</div><div class="lbl">Orders</div></div></div><a href="seller.html" class="btn btn-primary" style="margin-top:1rem;font-size:.82rem;display:inline-flex"><i class="fa-solid fa-chart-line"></i> Full Earnings Report</a>`;
+  }
+  document.getElementById('account-modal-content').innerHTML = `<h2 style="margin-bottom:1.3rem">${titles[section]||'Account'}</h2>${body}`;
+  openModal('account-modal');
+}
+
+// ── CART ──────────────────────────────────────────────────────
+function addToCart(item) {
+  const ex = cart.find(c=>c.name===item.name);
+  if(ex) ex.qty=(ex.qty||1)+1; else cart.push({...item,qty:1});
+  renderCart(); showToast('Added to cart!');
+  if(!cartOpen) toggleCart();
+}
+function renderCart() {
+  const list=document.getElementById('cart-items-list'), footer=document.getElementById('cart-footer'), count=document.getElementById('cart-count');
+  const totalItems=cart.reduce((s,c)=>s+c.qty,0);
+  count.textContent=totalItems;
+  if(!cart.length){list.innerHTML=`<div style="text-align:center;padding:3rem 1rem;color:var(--soft)"><i class="fa-solid fa-bag-shopping" style="font-size:3rem;margin-bottom:1rem;display:block;color:var(--beige)"></i><p>Your cart is empty</p><a href="collections.html" class="btn btn-primary" style="margin-top:1rem;display:inline-flex">Browse Collections</a></div>`;footer.style.display='none';return;}
+  footer.style.display='block';let total=0;
+  list.innerHTML=cart.map((c,i)=>{total+=c.price*c.qty;return`<div class="cart-item"><div class="cart-item-img"><i class="fa-solid ${c.icon||'fa-ring'}" style="color:var(--rg)"></i></div><div class="cart-item-info"><div class="cart-item-name">${c.name}</div><div class="cart-item-price">₹${(c.price*c.qty).toLocaleString()}</div><div class="cart-item-qty"><div class="qty-btn" onclick="updateQty(${i},-1)">−</div><span>${c.qty}</span><div class="qty-btn" onclick="updateQty(${i},1)">+</div><button onclick="removeItem(${i})" style="margin-left:.5rem;font-size:.72rem;color:var(--soft);background:none;border:none;cursor:pointer"><i class="fa-solid fa-trash"></i></button></div></div></div>`;}).join('');
+  document.getElementById('cart-total-price').textContent='₹'+total.toLocaleString();
+}
+function updateQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderCart();}
+function removeItem(i){cart.splice(i,1);renderCart();}
+function toggleCart(){cartOpen=!cartOpen;document.getElementById('cart-sidebar').classList.toggle('open',cartOpen);document.getElementById('cart-backdrop').style.display=cartOpen?'block':'none';}
+function applyCoupon(){showToast('Coupon applied! 10% off');}
+
+// ── FAVOURITES ────────────────────────────────────────────────
+function addToFav(item) {
+  const ex=favorites.find(f=>f.name===item.name);
+  if(ex){favorites=favorites.filter(f=>f.name!==item.name);showToast('Removed from favourites');}
+  else{favorites.push(item);showToast('Added to favourites!');}
+  renderFav(); renderProducts();
+}
+function renderFav() {
+  const list=document.getElementById('fav-items-list'), badge=document.getElementById('fav-count');
+  badge.textContent=favorites.length; badge.style.display=favorites.length>0?'flex':'none';
+  if(!favorites.length){list.innerHTML=`<div style="text-align:center;padding:3rem 1rem;color:var(--soft)"><i class="fa-regular fa-heart" style="font-size:3rem;margin-bottom:1rem;display:block;color:var(--pink)"></i><p>No favourites yet</p></div>`;return;}
+  list.innerHTML=favorites.map((f,i)=>`<div class="fav-item"><div class="fav-item-img"><i class="fa-solid ${f.icon||'fa-ring'}" style="color:var(--rg)"></i></div><div class="fav-item-info"><div class="fav-item-name">${f.name}</div><div class="fav-item-price">₹${f.price.toLocaleString()}</div></div><div style="display:flex;flex-direction:column;gap:.4rem"><button class="btn btn-primary" style="padding:.35rem .75rem;font-size:.72rem" onclick="addToCart({name:'${f.name}',price:${f.price},icon:'${f.icon||'fa-ring'}'})" ><i class="fa-solid fa-bag-shopping"></i></button><button style="background:var(--pink3);border-radius:8px;padding:.35rem .75rem;border:none;cursor:pointer;color:#e84393" onclick="favorites.splice(${i},1);renderFav();renderProducts()"><i class="fa-solid fa-heart-crack"></i></button></div></div>`).join('');
+}
+function toggleFav(){favOpen=!favOpen;document.getElementById('fav-sidebar').classList.toggle('open',favOpen);document.getElementById('fav-backdrop').style.display=favOpen?'block':'none';}
+
+// ── RENDER CATEGORIES ─────────────────────────────────────────
+function renderCategories() {
+  const grid=document.getElementById('cat-grid'); if(!grid) return;
+  const cats=getCategories();
+  grid.innerHTML=cats.slice(0,20).map(c=>`<div class="cat-card" onclick="window.location.href='collections.html?cat=${encodeURIComponent(c.name)}'"><div class="cat-icon"><i class="fa-solid ${c.icon}" style="color:var(--rg)"></i></div><div class="cat-name">${c.name}</div></div>`).join('');
+}
+
+// ── RENDER PRODUCTS ───────────────────────────────────────────
+function renderProducts() {
+  const grid=document.getElementById('product-grid'); if(!grid) return;
+  const prods=getProducts().filter(p=>p.status!=='removed').slice(0,8);
+  grid.innerHTML=prods.map(p=>{
+    const isFav=favorites.some(f=>f.name===p.name);
+    return `<div class="product-card"><div class="pc-image"><i class="fa-solid ${p.icon}" style="font-size:4rem;color:var(--rg)"></i>${p.tag?`<div class="pc-tag"><span class="tag tag-gold">${p.tag}</span></div>`:''}<button class="pc-wishlist ${isFav?'active':''}" onclick="addToFav({name:'${p.name}',price:${p.price},icon:'${p.icon}'})"><i class="fa-${isFav?'solid':'regular'} fa-heart" style="color:${isFav?'#e84393':'var(--soft)'}"></i></button><div class="pc-actions"><button class="btn btn-primary" style="flex:1;justify-content:center;font-size:.78rem;padding:.5rem" onclick="addToCart({name:'${p.name}',price:${p.price},icon:'${p.icon}'})"><i class="fa-solid fa-bag-shopping"></i> Add</button></div></div><div class="pc-body"><div class="pc-name">${p.name}</div><div class="pc-seller">by ${p.seller}</div><div class="pc-rating"><i class="fa-solid fa-star" style="color:var(--gold)"></i> ${p.rating} <span style="color:var(--soft)">(${p.reviews})</span></div><div class="pc-price"><span class="current">₹${p.price.toLocaleString()}</span><span class="original">₹${p.original.toLocaleString()}</span><span class="discount">${p.discount}% off</span></div></div></div>`;
+  }).join('');
+}
+
+// ── RENDER REVIEWS ────────────────────────────────────────────
+const reviews=[
+  {avatar:'P',name:'Priya Sharma',location:'Mumbai',rating:5,text:'Absolutely stunning quality! The kundan jumkas I ordered were even more beautiful than the photos.'},
+  {avatar:'A',name:'Anjali Reddy',location:'Hyderabad',rating:5,text:'The AI recommendation suggested the perfect temple jumkas for my saree. Like having a personal stylist!'},
+  {avatar:'M',name:'Meena Iyer',location:'Chennai',rating:5,text:'Ordered custom jumkas for my wedding and they turned out PERFECT. Sherin Jumkas is truly magical!'},
+  {avatar:'S',name:'Sunita Patel',location:'Ahmedabad',rating:5,text:'The oxidized jumkas are handcrafted beautifully. Got so many compliments at the festival!'},
+  {avatar:'D',name:'Deepa Nair',location:'Kochi',rating:5,text:'Amazing collection and super quick delivery to Kerala. The packaging was gorgeous!'},
+  {avatar:'R',name:'Rekha Gupta',location:'Delhi',rating:5,text:'Had an issue and customer service resolved it within 2 hours! Amazing team.'},
+];
+function renderReviews() {
+  const grid=document.getElementById('reviews-grid'); if(!grid) return;
+  grid.innerHTML=reviews.map(r=>`<div class="review-card"><div class="review-header"><div class="review-avatar">${r.avatar}</div><div><div style="font-weight:500;font-size:.9rem">${r.name}</div><div style="font-size:.75rem;color:var(--soft)"><i class="fa-solid fa-location-dot" style="color:var(--rg);font-size:.7rem"></i> ${r.location}</div></div><div style="margin-left:auto;font-size:.72rem;color:var(--soft)">Verified <i class="fa-solid fa-circle-check" style="color:#2eb56a"></i></div></div><div style="color:var(--gold);font-size:.9rem;margin-bottom:.5rem">${'<i class="fa-solid fa-star"></i>'.repeat(r.rating)}</div><div style="font-size:.85rem;color:var(--mid);line-height:1.6;font-style:italic">"${r.text}"</div></div>`).join('');
+}
+
+// ── RENDER LOYALTY ────────────────────────────────────────────
+function renderLoyalty() {
+  const grid=document.getElementById('loyalty-grid'); if(!grid) return;
+  const tiers=getLoyaltyTiers();
+  grid.innerHTML=tiers.map(t=>`<div class="loyalty-card"><div style="font-size:2.5rem;margin-bottom:1rem"><i class="fa-solid ${t.icon}" style="color:var(--rg2)"></i></div><div style="font-family:var(--font-display);font-size:1.4rem;font-weight:300;margin-bottom:.5rem">${t.tier}</div><div style="font-size:.78rem;background:rgba(255,255,255,.1);border-radius:6px;padding:.2rem .6rem;width:fit-content;margin:.3rem auto .8rem;color:rgba(255,255,255,.6)">${t.range}</div><div style="font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.6">${t.desc}</div></div>`).join('');
+}
+
+// ── FLOATING JEWELS ───────────────────────────────────────────
+function initJewels() {
+  const jewels=['','','','','','','⭐','','','🪷'];
+  const c=document.getElementById('floating-jewels'); if(!c) return;
+  for(let i=0;i<14;i++){const d=document.createElement('div');d.className='jewel';d.textContent=jewels[Math.floor(Math.random()*jewels.length)];d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=Math.random()*6+'s';d.style.animationDuration=(6+Math.random()*6)+'s';d.style.fontSize=(1+Math.random()*.8)+'rem';c.appendChild(d);}
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  buildNavbar('home');
+  updateHeroForUser();
+  updatePageNavStrip();
+  renderCategories();
+  renderProducts();
+  renderReviews();
+  renderLoyalty();
+  renderCart();
+  renderFav();
+  initJewels();
+});
+</script>
+</body>
+</html>
